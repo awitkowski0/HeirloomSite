@@ -13,7 +13,10 @@ const Q: Record<string, string> = {
   q3WomanOwned: `Heirloom Cribs & More is a woman-owned business.`,
 };
 
-// 'Our story': Phil's own words (Q1), kept word for word from the #25 package.
+// 'Our story': Phil's own words (Q1) from the #25 package (6870905179).
+// Paragraph 3 uses "beautifully made" (HS a9a9bec, #243 consistency) in place of
+// the package wording that used the later-banned adjective; other paragraphs
+// stay word for word. The remaining gap is a one-line Phil decision via CoS.
 const OUR_STORY = [
   `When we found out we were going to become grandparents, we began searching for a crib for our first grandchild. We wanted something special: beautiful, well-made, and built to last for generations.`,
   `Twenty-eight years ago, when we were expecting our own daughter, we found a solid wood crib that became a cherished part of our family's story. As we searched for that same quality for our grandson, we realized how difficult it was to find heirloom-quality nursery furniture in the Lehigh Valley.`,
