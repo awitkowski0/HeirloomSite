@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { jsonLdScript, returnPolicyPageJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Returns, Cancellations & Refunds',
@@ -12,6 +13,10 @@ export const metadata: Metadata = {
 export default function ReturnsPage() {
   return (
     <div className="container doc-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(returnPolicyPageJsonLd()) }}
+      />
       <p className="label-caps text-on-surface-variant">Legal</p>
       <h1 className="headline-xl">Returns, Cancellations &amp; Refunds</h1>
       <p className="body-md text-on-surface-variant">Last updated: October 2026</p>
@@ -98,16 +103,16 @@ export default function ReturnsPage() {
       <section>
         <h2 className="headline-md">Contact</h2>
         <p>
-          Heirloom Cribs and More ·{' '}
+          Heirloom Cribs &amp; More ·{' '}
           <a href="tel:+14842931840" className="doc-link">
             (484) 293-1840
           </a>{' '}
           ·{' '}
           <a href="mailto:heirloomcribs.care@heirloomcribsandmore.com" className="doc-link">
-            heirloomcribs.care@heirloomcribsandmore.com
+            HeirloomCribs.Care@HeirloomCribsandMore.com
           </a>
         </p>
-        <p>421 Manor Dr, Nazareth, PA 18064 (business office: mail only, no showroom)</p>
+        <p>Orders ship from our warehouse in Bethlehem, Pennsylvania.</p>
       </section>
     </div>
   );

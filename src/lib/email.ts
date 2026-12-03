@@ -85,17 +85,19 @@ export function looksLikeEmail(value: unknown): value is string {
  * All recipients go in `to`, not `bcc` - these are colleagues, and seeing who
  * else was notified is useful rather than a disclosure.
  */
-function notificationRecipients(): string[] {
-  const raw = process.env.ORDER_NOTIFICATION_EMAIL;
-  if (!raw) return [];
+function notificationRecipients(
+  envVar = 'ORDER_NOTIFICATION_EMAIL',
+  always: string[] = []
+): string[] {
+  const raw = process.env[envVar] ?? '';
 
   const seen = new Set<string>();
   const recipients: string[] = [];
-  for (const part of raw.split(',')) {
+  for (const part of [...always, ...raw.split(',')]) {
     const address = part.trim();
     if (!address) continue;
     if (!LOOKS_LIKE_EMAIL.test(address)) {
-      console.error(`ORDER_NOTIFICATION_EMAIL: skipping malformed address "${address}".`);
+      console.error(`${envVar}: skipping malformed address "${address}".`);
       continue;
     }
     const key = address.toLowerCase();
@@ -106,7 +108,7 @@ function notificationRecipients(): string[] {
 
   if (recipients.length > MAX_RECIPIENTS) {
     console.error(
-      `ORDER_NOTIFICATION_EMAIL lists ${recipients.length} addresses; Resend accepts ` +
+      `${envVar} lists ${recipients.length} addresses; Resend accepts ` +
         `${MAX_RECIPIENTS} per send. The rest will not be notified.`
     );
     return recipients.slice(0, MAX_RECIPIENTS);
@@ -251,7 +253,7 @@ export function sendQuoteConfirmation(
   /* Sentences rather than paragraphs, so the deposit path can continue the
      first one instead of opening a second block to add one clause to it. */
   const invoiceIsComing = `To get production started, we&rsquo;ll email you a secure Stripe
-    invoice within 48 hours of the order.`;
+    invoice within 48 hours of your order.`;
 
   /* Identical in all three paths: Affirm decides the terms, we never do, and
      neither this email nor the checkout may imply otherwise. */
@@ -534,6 +536,27 @@ export function sendWelcomeCoupon(
   return send(email, 'A welcome gift for your nursery', html);
 }
 
+/**
+ * Tells the shop someone joined the mailing list. Called from /api/subscribe
+ * after addToAudience() succeeds.
+ *
+ * Always goes to SUPPORT_INBOX, plus anyone in SIGNUP_NOTIFICATION_EMAIL
+ * (comma-separated, same parsing as ORDER_NOTIFICATION_EMAIL). Extra
+ * recipients live in the env var rather than here because this repo is
+ * public and they are personal addresses.
+ *
+ * Fails soft: the contact is already durable in the audience, so a missed
+ * alert loses nothing and must not turn a real signup into an error.
+ */
+export function sendSubscribeAlert(email: string): Promise<boolean> {
+  const to = notificationRecipients('SIGNUP_NOTIFICATION_EMAIL', [SUPPORT_INBOX]);
+  const html = `
+    <p><strong>New mailing list signup</strong></p>
+    <p>${esc(email.trim().toLowerCase())} was added to the audience.</p>
+  `;
+  return send(to, `New subscriber: ${email.trim().toLowerCase()}`, html);
+}
+
 // ---------------------------------------------------------------------------
 // Contact inquiries (POST /api/inquiry)
 // ---------------------------------------------------------------------------
@@ -559,6 +582,10 @@ export interface InquiryDetails {
   zip?: string;
   interest?: string;
   timing?: string;
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  utm_content?: string;
 }
 
 /**
@@ -578,6 +605,10 @@ export function sendInquiryAlert(inquiry: InquiryDetails): Promise<boolean> {
     inquiry.zip ? `<p><strong>Delivery ZIP:</strong> ${esc(inquiry.zip)}</p>` : '',
     inquiry.interest ? `<p><strong>Considering:</strong> ${esc(inquiry.interest)}</p>` : '',
     inquiry.timing ? `<p><strong>Timing:</strong> ${esc(inquiry.timing)}</p>` : '',
+    inquiry.utm_source ? `<p><strong>utm_source:</strong> ${esc(inquiry.utm_source)}</p>` : '',
+    inquiry.utm_medium ? `<p><strong>utm_medium:</strong> ${esc(inquiry.utm_medium)}</p>` : '',
+    inquiry.utm_campaign ? `<p><strong>utm_campaign:</strong> ${esc(inquiry.utm_campaign)}</p>` : '',
+    inquiry.utm_content ? `<p><strong>utm_content:</strong> ${esc(inquiry.utm_content)}</p>` : '',
   ]
     .filter(Boolean)
     .join('\n');
@@ -611,7 +642,7 @@ export function sendInquiryAck(inquiry: InquiryDetails): Promise<boolean> {
   const html = `
     <p>Hi ${esc(first)},</p>
 
-    <p>Thank you for contacting Heirloom Cribs and More. We received your message
+    <p>Thank you for contacting Heirloom Cribs &amp; More. We received your message
     and a real person on our team will follow up.</p>
 
     <p>To help us reply with exact options and timing, you can answer any of these
@@ -634,17 +665,17 @@ export function sendInquiryAck(inquiry: InquiryDetails): Promise<boolean> {
 
     <p>
       Browse cribs: <a href="https://heirloomcribsandmore.com/products/cribs">https://heirloomcribsandmore.com/products/cribs</a><br>
-      Safety &amp; certifications: <a href="https://heirloomcribsandmore.com/safety">https://heirloomcribsandmore.com/safety</a>
+      Our Safety page: <a href="https://heirloomcribsandmore.com/safety">https://heirloomcribsandmore.com/safety</a>
     </p>
 
     <p>If your question is urgent, reply to this email with &ldquo;URGENT&rdquo; in the
     first line and your phone number.</p>
 
     <p>
-      &mdash; Heirloom Cribs and More<br>
+      &mdash; Heirloom Cribs &amp; More<br>
       Nazareth / Lehigh Valley, Pennsylvania<br>
-      Women-owned &middot; Solid hardwood &middot; Made in the USA
+      Women-owned &middot; Made to order by independent builders
     </p>
   `;
-  return send(inquiry.email, 'Thanks for reaching out ΓÇö next step for your crib', html, replyToAddress());
+  return send(inquiry.email, 'Thanks for reaching out: your next step', html, replyToAddress());
 }

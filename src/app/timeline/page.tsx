@@ -23,9 +23,7 @@ export default function TimelinePage() {
       <section>
         <h2 className="headline-md">Made to order vs. in stock</h2>
         <p>
-          Each hardwood crib we offer is made to order by Amish and independent US craftspeople —
-          Heirloom Cribs and More is the reseller, not the factory. Nothing is pulled from a
-          finished-goods warehouse for your configuration.
+          Each crib we offer is made to order by independent builders. Heirloom Cribs &amp; More is the reseller, not the factory. Nothing is pulled from a finished-goods warehouse for your configuration.
         </p>
         <p>
           Because each piece is built after Confirm Order and deposit, timing depends on the
@@ -43,9 +41,9 @@ export default function TimelinePage() {
         <ol className="doc-list">
           <li>
             <strong>01 Choose and Customize.</strong> Pick the silhouette first; hardwood and
-            finish follow. Every crib converts through four stages and arrives with the rails to do
-            it. Most styles offer wood and stain options on the product page. If you&rsquo;re unsure
-            which finish will match your room, ask us before you place an order — share inspiration
+            finish follow. Conversion kits for the toddler bed and full-size bed are listed on each
+            product page. Most styles offer wood and stain options on the product page. If you&rsquo;re unsure
+            which finish to choose for your nursery, ask us before you place an order — share inspiration
             photos through <Link href="/contact" className="doc-link">Get Personal Assistance</Link>.
           </li>
           <li>
@@ -53,22 +51,21 @@ export default function TimelinePage() {
             you place an order. We read it, check the details with you, and only then ask for
             anything. No card is taken at checkout — the order is a commitment, not a charge. We
             call to confirm the stain, the kit list, and the delivery before anything is built. A
-            secure Stripe invoice follows within 48 hours of the order. Custom orders require a{' '}
+            secure Stripe invoice follows within 48 hours of your order. Custom orders require a{' '}
             <strong>50% deposit</strong>. You can pay by credit card or Affirm.
           </li>
           <li>
-            <strong>03 Built and Finishing by Hand.</strong> Your piece is cut, joined, and
-            finished to order in solid American hardwood by Amish and independent US craftspeople.
-            Lead times are estimates confirmed at order time: Old Town Oak about 6–8 weeks, Kids
-            Comfort about 8 weeks, Fisher&rsquo;s 10–14 weeks. The remaining balance must be paid{' '}
+            <strong>03 Made to Order.</strong> Every piece is made to order. Lead times are
+            estimates that we confirm when you order: Old Town Oak about 6–8 weeks, Kids Comfort
+            about 8 weeks, and Fisher&rsquo;s 10–14 weeks. We&rsquo;ll collect the remaining balance{' '}
             <strong>before we schedule final delivery</strong>.
           </li>
           <li>
             <strong>04 Delivered to Your Nursery.</strong> You choose Curbside (to the curb) or
             White Glove (into your home, with unpacking, assembly and placement). White Glove
             includes up to 3 flights of stairs. We deliver in{' '}
-            <strong>PA, NJ (excluding the New York City / North Jersey metro area) and MD</strong>;
-            confirm your zip with us if you&rsquo;re unsure. See{' '}
+            <strong>Pennsylvania, New Jersey and Maryland</strong>. Delivery to some Newark, NJ ZIP
+            codes is quoted individually. See{' '}
             <Link href="/shipping" className="doc-link">Delivery</Link>.
           </li>
         </ol>
@@ -106,31 +103,29 @@ export default function TimelinePage() {
         <ol className="doc-list">
           <li>Preferred crib style (or a few you&rsquo;re comparing).</li>
           <li>Wood / stain ideas if you have them.</li>
-          <li>Delivery zip code — we serve PA, NJ (excluding the New York City / North Jersey
-            metro area) and MD.</li>
+          <li>Delivery ZIP code: we deliver in Pennsylvania, New Jersey and Maryland, and some
+            Newark, NJ ZIP codes are quoted individually.</li>
           <li>Ideal delivery window; a month is fine.</li>
           <li>What&rsquo;s included for your SKU (rails / conversion parts — check the product page;
             we&rsquo;ll confirm the kit list on the Confirm Order call).</li>
         </ol>
         <p>
           For finish and long-term ownership guidance, see our <Link href="/care" className="doc-link">Care
-          guide</Link>. For product standards and setup, see <Link href="/safety" className="doc-link">Safety
-          &amp; Certifications</Link>.
+          guide</Link>. For standards and setup details, see our <Link href="/safety" className="doc-link">Safety page</Link>.
         </p>
       </section>
 
       <section>
         <h2 className="headline-md">Common questions</h2>
         <h3>Is the crib really made after I order?</h3>
-        <p>Yes. Makers build it to order in solid American hardwood after Confirm Order and deposit
-          — not pulled from stock.</p>
+        <p>Yes. The builder makes it to order after Confirm Order and deposit; it is not pulled from stock.</p>
         <h3>Can I hit a specific month?</h3>
         <p>Tell us the target month before you order. We&rsquo;ll tell you if it&rsquo;s realistic for the
           style and finish you want.</p>
         <h3>Are conversion kits included?</h3>
-        <p>Homepage: every crib arrives with the rails for the four-stage path. Safety page: some
-          conversion parts are sold separately so you can buy them when you reach that stage. Check
-          your product page; we&rsquo;ll confirm the kit list on Confirm Order.</p>
+        <p>Conversion kits are listed on each product page, and some are sold separately so you can
+          buy them when you reach that stage. Check your product page, and we&rsquo;ll confirm the kit
+          list on your Confirm Order call.</p>
       </section>
     </div>
   );

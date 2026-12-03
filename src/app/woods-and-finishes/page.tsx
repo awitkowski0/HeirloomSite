@@ -4,7 +4,7 @@ import Link from 'next/link';
 // Q#-dependent copy, one place each (Woods: Q7 x3 blocks, Q8 KC range).
 const Q = {
   q7Lists: `For a wood or finish from these lists that isn't on our product pages, contact us with what you have in mind.`,
-  q7Designer: `Interior designers, and families working with one, can contact us with the full vision for a custom order: the pieces, the wood, the finish and the room it's going into. A real person follows up with options.`,
+  q7Designer: `Interior designers, and families working with one, can contact us with the full vision for a custom order: the pieces, the wood, the finish, and the room it's going into. A real person follows up with options.`,
   q7Babylist: `Pieces on our site can be added to a Babylist registry, and we can also create a custom order that can be added to your personal Babylist registry.`,
   q8Kc: `Kids Comfort pieces aren't listed on our site yet; they are available on request.`,
 };
@@ -36,7 +36,7 @@ export default function WoodsAndFinishesPage() {
           <p className="builder-header__contact">
             <a href="tel:+14842931840">(484) 293-1840</a>
             {` · `}
-            <a href="mailto:heirloomcribs.care@heirloomcribsandmore.com">heirloomcribs.care@heirloomcribsandmore.com</a>
+            <a href="mailto:heirloomcribs.care@heirloomcribsandmore.com">HeirloomCribs.Care@HeirloomCribsandMore.com</a>
           </p>
         </div>
         <figure className="builder-header__media">
@@ -63,7 +63,7 @@ export default function WoodsAndFinishesPage() {
             {`Brown maple is the wood we list on this site. Kids Comfort's catalog names brown maple; Old Town Oak's lists "Brown Soft Maple"; Fisher's catalog shows its pieces in "Maple Wood."`}
           </p>
           <p>
-            {`The stain is the color you pick, and brown maple is the wood under it. If you're matching a room or an existing piece, ask us before you order.`}
+            {`The stain is the color you pick, and brown maple is the wood under it. If you're unsure which finish to choose for your nursery, ask us before you order.`}
           </p>
         </section>
 
@@ -113,7 +113,7 @@ export default function WoodsAndFinishesPage() {
             {` its catalog says the Haven style "is popular in brown maple wood but also available in any other native wood species."`}
           </p>
           <p>
-            <strong>Stains, from the January 2023 catalog (26 Ohio Certified Stains):</strong>
+            <strong>Stains, from the January 2023 catalog (26 Ohio stains):</strong>
             {` `}
             {KC_STAINS}
           </p>
@@ -138,9 +138,9 @@ export default function WoodsAndFinishesPage() {
         </section>
 
         <section>
-          <h2 className="headline-md">Matching a room you've already planned</h2>
+          <h2 className="headline-md">For a room you've already planned</h2>
           <p>
-            {`If you have a nursery in your head or on a mood board, tell us about it. Use Get Personal Assistance to share inspiration photos, the style you like, your finish ideas, your ZIP code and your timing. A real person follows up with options. We reply the same or next business day.`}
+            {`If you have a nursery in your head or on a mood board, tell us about it. Use Get Personal Assistance to share inspiration photos, the style you like, your finish ideas, your ZIP code, and your timing. A real person follows up with options. We reply the same or next business day.`}
           </p>
         </section>
 
@@ -160,7 +160,7 @@ export default function WoodsAndFinishesPage() {
           {` · `}
           <a href="tel:+14842931840" className="doc-link">(484) 293-1840</a>
           {` · `}
-          <a href="mailto:heirloomcribs.care@heirloomcribsandmore.com" className="doc-link">heirloomcribs.care@heirloomcribsandmore.com</a>
+          <a href="mailto:heirloomcribs.care@heirloomcribsandmore.com" className="doc-link">HeirloomCribs.Care@HeirloomCribsandMore.com</a>
         </p>
       </div>
     </div>

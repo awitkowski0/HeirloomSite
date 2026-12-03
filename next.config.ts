@@ -42,6 +42,30 @@ const posthogOrigins = [
 const META_SCRIPT_ORIGIN = 'https://connect.facebook.net';
 const META_CONNECT_ORIGINS = 'https://www.facebook.com https://connect.facebook.net';
 
+/*
+ * The origins Google Analytics 4 (gtag.js) is reached on.
+ *
+ * www.googletagmanager.com serves gtag.js, so it needs script-src (the Google
+ * Analytics hosts are named there too, as the #384 spec asks);
+ * www.google-analytics.com is the collect endpoint and region1.google-analytics.com
+ * is the regional one Google routes some properties to, so both need
+ * connect-src. All three are also named in img-src: gtag falls back to an image
+ * beacon when fetch is unavailable. (img-src already allows https:, so that
+ * entry documents intent rather than widening anything.)
+ *
+ * Named unconditionally rather than gated on NEXT_PUBLIC_GA_MEASUREMENT_ID, for
+ * the same reason as the Meta origins above: the variable is unset outside
+ * production, and a policy that only permits the tag where it runs cannot be
+ * tested before it ships.
+ */
+const GA_SCRIPT_ORIGIN = 'https://www.googletagmanager.com';
+const GA_COLLECT_ORIGINS =
+  'https://www.google-analytics.com https://region1.google-analytics.com';
+
+// HeyCatch sends events to this host and loads a helper script from it, so it
+// needs both script-src and connect-src.
+const HEYCATCH_ORIGIN = 'https://in.heycatch.ai';
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
 
@@ -106,8 +130,30 @@ const nextConfig: NextConfig = {
               destination: 'https://heirloomcribsandmore.com/:path*',
               permanent: true,
             },
+            /*
+             * www -> apex. The canonical tags already name the apex, but
+             * www.heirloomcribsandmore.com answered 200 on every URL (checked
+             * Oct 28), so it was a second indexable copy of the site. Same
+             * production-only gate as above. Exact host match (dots escaped),
+             * so it can never match the apex itself (no loop), a preview
+             * host, or localhost. If the www -> apex redirect is later set in
+             * the Vercel domain settings instead, Vercel answers before this
+             * rule runs and it simply stops being reached.
+             */
+            {
+              source: '/:path*',
+              has: [{ type: 'host' as const, value: 'www\\.heirloomcribsandmore\\.com' }],
+              destination: 'https://heirloomcribsandmore.com/:path*',
+              permanent: true,
+            },
           ]
         : []),
+      // HeyCatch short links: /a-/z and /0-/9 are reserved for campaign URLs.
+      {
+        source: '/:l([a-z0-9])',
+        destination: '/?utm_source=heycatch&utm_campaign=:l',
+        statusCode: 302,
+      },
       {
         /*
          * /gallery is retired: it showed six of the sixteen cribs - the ones
@@ -118,6 +164,17 @@ const nextConfig: NextConfig = {
          */
         source: '/gallery',
         destination: '/products/cribs',
+        permanent: true,
+      },
+      {
+        /*
+         * Pricing App #38 Q1: /about 404s on live; the about page lives at
+         * /about-heirloom. Permanent 308 so Google consolidates to the
+         * destination. Not gated on VERCEL_ENV: the preview must serve this
+         * redirect for proof. /about is omitted from the sitemap.
+         */
+        source: '/about',
+        destination: '/about-heirloom',
         permanent: true,
       },
       /*
@@ -172,7 +229,7 @@ const nextConfig: NextConfig = {
        * Redirects for URLs left behind by the retired Shopify storefront
        * (old /products/<handle>, /pages/*, /policies/*, /collections/all etc.).
        * Kept in src/lib/shopify-redirects.ts as plain data so the table can be
-       * unit-tested; see that file for the status (308 vs 307) rationale and the
+       * unit-tested; see that file for the status rationale (every one is a 308) and the
        * URLs deliberately left as 404.
        */
       ...SHOPIFY_REDIRECTS,
@@ -213,10 +270,10 @@ const nextConfig: NextConfig = {
       // 'unsafe-inline' is required by the JSON-LD blocks and Next's inline
       // bootstrap. A nonce would need middleware, which would opt every route
       // out of static prerendering - the one thing this site cannot trade away.
-      `script-src 'self' 'unsafe-inline' https://babylist.com ${posthogOrigins} https://challenges.cloudflare.com ${META_SCRIPT_ORIGIN}`,
+      `script-src 'self' 'unsafe-inline' https://babylist.com ${posthogOrigins} https://challenges.cloudflare.com ${META_SCRIPT_ORIGIN} ${GA_SCRIPT_ORIGIN} ${GA_COLLECT_ORIGINS} ${HEYCATCH_ORIGIN}`,
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com data:",
-      "img-src 'self' data: blob: https:",
+      `img-src 'self' data: blob: https: ${GA_SCRIPT_ORIGIN} ${GA_COLLECT_ORIGINS}`,
       // No api.stripe.com: the browser never talks to Stripe. The server does,
       // from /api/quotes, which a page CSP has no say over.
       // api.radar.io is the checkout address lookup - a plain fetch with a
@@ -232,7 +289,7 @@ const nextConfig: NextConfig = {
       // SDK never reaches that path - but turning it on there is a dashboard
       // click with no diff, and the replays would break silently. Add
       // `worker-src blob:` at the same time, not afterwards.
-      `connect-src 'self' ${posthogOrigins} https://api.radar.io ${META_CONNECT_ORIGINS}`,
+      `connect-src 'self' ${posthogOrigins} https://api.radar.io ${META_CONNECT_ORIGINS} ${GA_SCRIPT_ORIGIN} ${GA_COLLECT_ORIGINS} ${HEYCATCH_ORIGIN}`,
       // Stripe.js is gone with the card form: nothing embeds a Stripe iframe
       // any more, and payment happens on Stripe's own hosted invoice page.
       "frame-src https://challenges.cloudflare.com",

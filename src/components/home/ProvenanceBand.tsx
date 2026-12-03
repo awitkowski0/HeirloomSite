@@ -27,7 +27,7 @@
  * Grows As They Grow -> replaces the previous "16 crib styles" claim, which
  * was a weaker fit for this pillar than the crib's actual convertibility.
  * Substantiated by HomeHero's own subcopy and ConversionDiagram's 4-stage
- * crib -> toddler bed -> daybed -> full bed sequence.
+ * crib -> toddler bed -> full bed sequence.
  */
 
 const COLUMNS = [
@@ -44,12 +44,12 @@ const COLUMNS = [
   {
     icon: 'local_shipping',
     label: 'Personal delivery guidance',
-    lines: ['Curbside or white-glove delivery', 'by our trusted partners.'],
+    lines: ['Curbside or White Glove delivery', 'by our trusted partners.'],
   },
   {
     icon: 'sync_alt',
     label: 'Grows with your child',
-    lines: ['One crib converts to a toddler', 'bed, a daybed and a full bed.'],
+    lines: ['One crib converts to', 'a toddler bed and a full-size bed.'],
   },
 ];
 
@@ -57,7 +57,7 @@ export default function ProvenanceBand() {
   return (
     <section className="home-band">
       <p className="label-caps home-band-line">
-        Not vintage. Newly crafted to current standards.
+        Not vintage. Newly built to current standards.
       </p>
 
       <ul className="home-band-cols">

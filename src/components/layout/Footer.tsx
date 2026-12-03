@@ -1,6 +1,14 @@
 import Link from 'next/link';
 import CookieSettingsLink from '@/components/consent/CookieSettingsLink';
 import { hasGuides } from '@/content/guides';
+import {
+  FACEBOOK_URL,
+  INSTAGRAM_URL,
+  PUBLISHED_EMAIL,
+  PUBLISHED_PHONE,
+  PUBLISHED_PHONE_TEL,
+  WAREHOUSE_FOOTER_LINE,
+} from '@/lib/published-contact';
 
 export default function Footer() {
   return (
@@ -8,10 +16,30 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <span className="footer-brand">Heirloom</span>
+            <span className="footer-brand">Heirloom Cribs &amp; More</span>
             <p className="body-md text-on-surface-variant footer-tagline">
-              Solid hardwood nursery furniture, crafted forest-to-family with white-glove care.
+              Solid hardwood nursery furniture, made to order. Choose Curbside or White Glove delivery.
             </p>
+            <p className="body-md text-on-surface-variant footer-contact">
+              <a href={`tel:${PUBLISHED_PHONE_TEL}`}>{PUBLISHED_PHONE}</a>
+              {' · '}
+              <a href={`mailto:${PUBLISHED_EMAIL}`}>{PUBLISHED_EMAIL}</a>
+            </p>
+            <p className="body-md text-on-surface-variant footer-contact">{WAREHOUSE_FOOTER_LINE}</p>
+            {INSTAGRAM_URL ? (
+              <p className="body-md text-on-surface-variant footer-social">
+                <a href={INSTAGRAM_URL} rel="me noopener noreferrer" target="_blank">
+                  Instagram
+                </a>
+              </p>
+            ) : null}
+            {FACEBOOK_URL ? (
+              <p className="body-md text-on-surface-variant footer-social">
+                <a href={FACEBOOK_URL} rel="me noopener noreferrer" target="_blank">
+                  Facebook
+                </a>
+              </p>
+            ) : null}
           </div>
           <div>
             <h2 className="label-caps text-primary footer-heading">Shop</h2>
@@ -51,7 +79,10 @@ export default function Footer() {
               <li>
                 <Link href="/timeline">Timeline</Link>
               </li>
-              {/* Only once at least one guide exists: until then /guides is a 404. */}
+              <li>
+                <Link href="/guides/how-to-clean-a-wooden-crib">How to Clean a Wooden Crib</Link>
+              </li>
+              {/* Only once at least one registry guide exists: until then /guides is a 404. */}
               {hasGuides() ? (
                 <li>
                   <Link href="/guides">All guides</Link>
@@ -110,7 +141,7 @@ export default function Footer() {
               </li>
             </ul>
             <p className="body-md text-on-surface-variant footer-copyright">
-              © {new Date().getFullYear()} Heirloom Cribs and More. All Rights Reserved.
+              © {new Date().getFullYear()} Heirloom Cribs &amp; More. All Rights Reserved.
             </p>
           </div>
         </div>

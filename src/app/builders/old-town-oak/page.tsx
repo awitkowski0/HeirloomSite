@@ -26,7 +26,7 @@ export default function OldTownOakPage() {
           <p className="label-caps text-on-surface-variant">Our builders</p>
           <h1 className="headline-xl">Old Town Oak</h1>
           <p className="body-lg builder-header__sub">
-            {`A furniture business in Topeka, Indiana, that specializes in baby furniture. Its 2026 catalog says it has been in business for 21 years. You order through Heirloom Cribs & More, and we handle the call, the invoice and the delivery.`}
+            {`A furniture business in Topeka, Indiana, that specializes in baby furniture. Its 2026 catalog says it has been in business for 21 years. You order through Heirloom Cribs & More, and we handle the call, the invoice, and the delivery.`}
           </p>
           <Link href="/contact" className="button-primary">Get Personal Assistance</Link>
           <p className="builder-header__contact">
@@ -96,7 +96,7 @@ export default function OldTownOakPage() {
             {`The statements below are Old Town Oak's own, quoted from its 2026 catalog (PDF pages 3 and 4). Heirloom Cribs & More does not build furniture and makes no safety claims of its own.`}
           </p>
           <p>
-            {`Old Town Oak states: "All cribs conform to Consumer Product Safety Commission (CPSC) 16CFR1219 and ASTM F1169-19 standards and are up to date with all regulations tested through certified third party labs."`}
+            {`Old Town Oak states: "All cribs conform to Consumer Product Safety Commission (CPSC) 16CFR1219 and ASTM F1169-19 standards and are up to date with all regulations tested through third party labs."`}
           </p>
           <p>
             {`Old Town Oak states: "For the compliancy and safety sake for our customers and each and every one of us, we chose to use a rear mount interlock system along with counterweights as needed to be fully compliant while still maintaining a full extension drawer. Warning and extension labels are applied as needed. A General Certificate of Conformity is filed as we test each style per wood species."`}
@@ -122,7 +122,7 @@ export default function OldTownOakPage() {
 
         <section>
           <h2 className="headline-md">Old Town Oak on our site</h2>
-          <p>{`Five collections, each with a crib, a dresser and a nightstand:`}</p>
+          <p>{`Five collections, each with a crib, a dresser, and a nightstand:`}</p>
           <ul>
             <li><Link href="/collections/addison" className="doc-link">Addison</Link></li>
             <li><Link href="/collections/french-country" className="doc-link">French Country</Link></li>
@@ -140,7 +140,7 @@ export default function OldTownOakPage() {
         <section>
           <h2 className="headline-md">What we handle on an Old Town Oak order</h2>
           <ul>
-            <li>{`Before anything is built, we call to confirm your stain, the kit list and your delivery.`}</li>
+            <li>{`Before anything is built, we call to confirm your stain, the kit list, and your delivery.`}</li>
             <li>{`We send a Stripe invoice for the 50% deposit. The build starts when the deposit is in.`}</li>
             <li>
               {`When the furniture is ready, we contact you to schedule delivery, Curbside or White Glove. Shipping is charged by cart subtotal; see `}

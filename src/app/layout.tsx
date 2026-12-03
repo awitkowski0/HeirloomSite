@@ -6,7 +6,7 @@ import { Providers } from './providers';
 import Header from '@/components/layout/Header';
 import BottomNav from '@/components/layout/BottomNav';
 import Footer from '@/components/layout/Footer';
-import { SITE_NAME, SITE_URL } from '@/lib/seo';
+import { SITE_NAME, SITE_URL, DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_URL, organizationJsonLd, jsonLdScript } from '@/lib/seo';
 
 /*
  * GFS Didot is the classical Didone serif the editorial look is built on now:
@@ -48,8 +48,8 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    'Solid hardwood nursery furniture, forest to family, delivered white-glove and built to ' +
-    'grow with your child.',
+    'Solid hardwood nursery furniture, made to order and designed to grow with your child. ' +
+    'Delivery is charged separately, with Curbside and White Glove options.',
   applicationName: SITE_NAME,
   openGraph: {
     type: 'website',
@@ -57,14 +57,16 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: '/',
     title: 'Heirloom Cribs — Built to Grow Up.',
-    description: 'Forest-to-family hardwood nursery furniture, built to grow with your child.',
-    images: [{ url: '/logo-wide.png', width: 1200, height: 630, alt: SITE_NAME }],
+    description:
+      'Solid hardwood nursery furniture, made to order and designed to grow with your child. ' +
+      'Delivery is charged separately, with Curbside and White Glove options.',
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Heirloom Cribs — Built to Grow Up.',
-    description: 'Forest-to-family hardwood nursery furniture, built to grow with your child.',
-    images: ['/logo-wide.png'],
+    description: 'Solid hardwood nursery furniture, made to order and designed to grow with your child.',
+    images: [DEFAULT_OG_IMAGE_URL],
   },
   icons: {
     icon: [
@@ -106,6 +108,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLdScript(organizationJsonLd()) }}
+        />
         <Providers>
           {/* Keyboard users previously had to tab the entire header and nav on
               every page to reach content. */}

@@ -63,30 +63,44 @@ test('return policy: made-to-order goods cannot be returned (MerchantReturnNotPe
   assert.match(String(policy.merchantReturnLink), /\/returns$/);
 });
 
-test('shipping details are kept: Curbside rate for the page price, PA/NJ/MD, builder handling window', () => {
-  const ship = ld({ priceDollars: 2500 }).offers.shippingDetails as {
-    shippingRate: { value: number; currency: string };
+test('shipping details list Curbside and White Glove for PA/NJ/MD with handling and transit, and no dollar shippingRate', () => {
+  type Ship = {
+    name: string;
+    shippingRate?: unknown;
     shippingDestination: { addressRegion: string[] };
-    deliveryTime: { handlingTime: { minValue: number; maxValue: number }; transitTime?: unknown };
+    deliveryTime: {
+      handlingTime: { minValue: number; maxValue: number };
+      transitTime: { minValue: number; maxValue: number; unitCode: string };
+    };
   };
-  assert.equal(ship.shippingRate.value, 325);
-  assert.equal(ship.shippingRate.currency, 'USD');
-  assert.deepEqual(ship.shippingDestination.addressRegion, ['PA', 'NJ', 'MD']);
+  const ships = ld({ priceDollars: 2500 }).offers.shippingDetails as Ship[];
+  assert.equal(ships.length, 2);
+  assert.equal(ships[0].name, 'Curbside');
+  assert.equal(ships[1].name, 'White Glove');
+  assert.equal(ships[0].shippingRate, undefined);
+  assert.equal(ships[1].shippingRate, undefined);
+  assert.deepEqual(ships[0].shippingDestination.addressRegion, ['PA', 'NJ', 'MD']);
+  assert.deepEqual(ships[1].shippingDestination.addressRegion, ['PA', 'NJ', 'MD']);
   assert.deepEqual(
-    [ship.deliveryTime.handlingTime.minValue, ship.deliveryTime.handlingTime.maxValue],
+    [ships[0].deliveryTime.handlingTime.minValue, ships[0].deliveryTime.handlingTime.maxValue],
     [30, 40]
   );
-  assert.equal(ship.deliveryTime.transitTime, undefined);
-  const fisher = ld({ sku: 'FQP-101', priceDollars: 2000 }).offers.shippingDetails as typeof ship;
+  assert.equal(ships[0].deliveryTime.transitTime.minValue, 1);
+  assert.equal(ships[0].deliveryTime.transitTime.maxValue, 10);
+  assert.equal(ships[0].deliveryTime.transitTime.unitCode, 'DAY');
+  const fisher = ld({ sku: 'FQP-101', priceDollars: 2000 }).offers.shippingDetails as Ship[];
+  assert.equal(fisher[0].shippingRate, undefined);
   assert.deepEqual(
-    [fisher.deliveryTime.handlingTime.minValue, fisher.deliveryTime.handlingTime.maxValue],
+    [fisher[0].deliveryTime.handlingTime.minValue, fisher[0].deliveryTime.handlingTime.maxValue],
     [50, 70]
   );
+  assert.equal(fisher[0].deliveryTime.transitTime.minValue, 1);
+  assert.equal(fisher[0].deliveryTime.transitTime.maxValue, 10);
 });
 
 test('no invented identifiers, ratings or business address', () => {
   const json = JSON.stringify(ld());
-  for (const k of ['aggregateRating', 'review', 'gtin', 'mpn', 'priceValidUntil', 'transitTime', 'LocalBusiness', 'streetAddress']) {
+  for (const k of ['aggregateRating', 'review', 'gtin', 'mpn', 'priceValidUntil', 'shippingRate', 'LocalBusiness', 'streetAddress']) {
     assert.ok(!json.includes(`"${k}"`) && !json.includes(`"@type":"${k}"`), `unexpected ${k}`);
   }
   assert.ok(BRAND_SITE_URL.startsWith('https://'));
@@ -94,7 +108,7 @@ test('no invented identifiers, ratings or business address', () => {
 
 test('return policy text is the exact /returns wording (returns + cancellation), nothing invented', async () => {
   const { readFileSync } = await import('node:fs');
-  const { RETURNS_POLICY_TEXT, CANCELLATION_POLICY_TEXT } = await import('../src/lib/seo');
+  const { RETURNS_POLICY_TEXT, CANCELLATION_POLICY_TEXT, DEPOSIT_POLICY_TEXT, DEPOSIT_NON_REFUNDABLE_TEXT } = await import('../src/lib/seo');
   const page = readFileSync(new URL('../src/app/returns/page.tsx', import.meta.url), 'utf8')
     .replace(/\{' '\}/g, ' ')
     .replace(/<[^>]+>/g, ' ')
@@ -102,7 +116,10 @@ test('return policy text is the exact /returns wording (returns + cancellation),
   assert.ok(page.includes(RETURNS_POLICY_TEXT), 'returns sentence not on /returns');
   assert.ok(page.includes(`Cancelling: ${CANCELLATION_POLICY_TEXT}`), 'cancellation wording not on /returns');
   const policy = ld().offers.hasMerchantReturnPolicy as Record<string, unknown>;
-  assert.equal(policy.description, `${RETURNS_POLICY_TEXT} Cancelling: ${CANCELLATION_POLICY_TEXT}`);
+  assert.equal(
+    policy.description,
+    `${RETURNS_POLICY_TEXT} Cancelling: ${CANCELLATION_POLICY_TEXT} ${DEPOSIT_POLICY_TEXT} ${DEPOSIT_NON_REFUNDABLE_TEXT}`
+  );
   for (const k of ['merchantReturnDays', 'returnFees', 'returnMethod', 'refundType', 'returnShippingFeesAmount']) {
     assert.ok(!(k in policy), `no ${k} for a no-returns policy`);
   }

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SITE_NAME } from '@/lib/seo';
 import Link from 'next/link';
 
 /*
@@ -19,11 +20,24 @@ import Link from 'next/link';
  * does, accurately, which is the part engineering can be responsible for.
  */
 
+const TITLE = 'Privacy';
+const DESCRIPTION = 'What we collect, who we share it with, and how to change your tracking choices.';
+
+/* Next merges metadata shallowly: a page's openGraph replaces the layout's
+   whole object, so everything the share card needs is restated here. */
 export const metadata: Metadata = {
-  title: 'Privacy',
-  description:
-    'What we collect, who we share it with, and how to change your tracking choices.',
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: '/privacy' },
+  openGraph: {
+    type: 'website',
+    siteName: SITE_NAME,
+    locale: 'en_US',
+    url: '/privacy',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: '/logo-wide.png', width: 1200, height: 630, alt: SITE_NAME }],
+  },
 };
 
 export default function PrivacyPage() {
@@ -31,7 +45,7 @@ export default function PrivacyPage() {
     <div className="container doc-page">
       <p className="label-caps text-on-surface-variant">Legal</p>
       <h1 className="headline-xl">Privacy</h1>
-      <p className="body-md text-on-surface-variant">Last updated: September 1, 2026</p>
+      <p className="body-md text-on-surface-variant">Last updated: November 8, 2026</p>
       <p className="body-lg doc-lede">
         What we collect, who processes it on our behalf, and how to change your mind. We sell
         furniture; we do not sell data.
@@ -41,8 +55,7 @@ export default function PrivacyPage() {
         <h2 className="headline-md">What we collect</h2>
         <ul className="doc-list">
           <li>
-            <strong>What you tell us.</strong> When you request a quote we collect your name,
-            email address, shipping address and phone number, along with the items you configured.
+            <strong>What you tell us.</strong> When you place an order, we collect your name, email address, shipping address and phone number, along with the items you configured.
             When you subscribe to our list we collect your email address and nothing else.
           </li>
           <li>
@@ -72,8 +85,19 @@ export default function PrivacyPage() {
             blocklists; the data goes to the same place either way.
           </li>
           <li>
-            <strong>Meta (Facebook) Pixel</strong> — tells us which of our ads led to a quote, and
-            lets Meta show our ads to people who have visited. This is the one on this list that
+            <strong>HeyCatch</strong> — product analytics: pages viewed, clicks and form
+            submissions, and which campaign link brought you here. It does not record sessions or
+            read what you type into form fields.
+          </li>
+          <li>
+            <strong>Google Analytics</strong> — measures which pages are viewed and how people
+            move through the site, so we can improve it. It loads only after you accept
+            analytics, sets Google&rsquo;s own cookies (_ga and a session cookie
+            beginning _ga_) in your browser, and is used for measurement only: we
+            switch off Google&rsquo;s advertising features and ad personalisation for it.
+          </li>
+          <li>
+            <strong>Meta (Facebook) Pixel</strong> — tells us which of our ads led to an order and lets Meta show our ads to people who have visited. This is the one on this list that
             is genuinely advertising rather than operations, and it is the reason the consent
             banner exists.
           </li>
@@ -86,7 +110,7 @@ export default function PrivacyPage() {
             <strong>Resend</strong> — order emails, and the mailing list if you subscribe.
           </li>
           <li>
-            <strong>Cloudflare Turnstile</strong> — checks that quote requests and list signups
+            <strong>Cloudflare Turnstile</strong> — checks that checkout submissions and list signups
             come from a person rather than a script.
           </li>
           <li>
@@ -212,7 +236,11 @@ export default function PrivacyPage() {
           <a href="mailto:heirloomcribs.care@heirloomcribsandmore.com" className="doc-link">
             heirloomcribs.care@heirloomcribsandmore.com
           </a>
-          , or write to us at 421 Manor Dr, Nazareth, PA 18064, United States.
+          , or write to us using our{' '}
+          <Link href="/contact#contact-us-form" className="doc-link">
+            Contact Us
+          </Link>{' '}
+          form.
         </p>
       </section>
     </div>

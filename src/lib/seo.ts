@@ -1,7 +1,8 @@
 import type { InventoryItem } from '@/types';
 import type { ProductIndexItem } from './content';
-import { SHIPPABLE_STATE_CODES, deliveryChargeFor } from './order-terms';
-import { fromCents, toCents } from './format';
+import { SHIPPABLE_STATE_CODES, deliveryChargeFor, type ShippingMethodId } from './order-terms';
+import { toCents } from './format';
+import { PUBLISHED_EMAIL, PUBLISHED_PHONE } from './published-contact';
 
 /**
  * Canonical origin. Server-only values are fine here: sitemap.ts, robots.ts and
@@ -43,12 +44,28 @@ export const SITE_URL =
   usablePublicOrigin(process.env.NEXT_PUBLIC_SITE_URL) ||
   (isLocalDevelopment() ? 'http://localhost:3000' : BRAND_SITE_URL);
 
-export const SITE_NAME = 'Heirloom Cribs and More';
+export const SITE_NAME = 'Heirloom Cribs & More';
 
 export function absoluteUrl(path: string): string {
   if (/^https?:\/\//i.test(path)) return path;
   return `${SITE_URL}${path.startsWith('/') ? '' : '/'}${path}`;
 }
+
+/**
+ * Site-wide default Open Graph image (1200x630). Crop of a real Mackenzie
+ * Crib (Slat Back) catalog photo already published at
+ * https://heirloomcribsandmore.com/data/products/Mackenzie%20Crib%20(Slat%20Back)/mackenzie_crib_slat_back_12.jpg
+ * (product: https://heirloomcribsandmore.com/product/mackenzie-crib-slat-back).
+ * Always the brand host, never a *.vercel.app URL (L-20261123-7).
+ */
+export const DEFAULT_OG_IMAGE_PATH = '/og-default.jpg';
+export const DEFAULT_OG_IMAGE_URL = `${BRAND_SITE_URL}${DEFAULT_OG_IMAGE_PATH}`;
+export const DEFAULT_OG_IMAGE = {
+  url: DEFAULT_OG_IMAGE_URL,
+  width: 1200,
+  height: 630,
+  alt: 'Mackenzie Crib (Slat Back), Heirloom Cribs & More',
+} as const;
 
 /**
  * Google truncates description snippets around 155-160 characters. The
@@ -67,7 +84,7 @@ export function truncate(text: string | null | undefined, max = 155): string {
 
 /** Strips a trailing site-name suffix already baked into product.json titles. */
 export function stripSiteSuffix(title: string): string {
-  return title.replace(/\s*[—–-]\s*Heirloom Cribs( and More)?\s*$/i, '').trim();
+  return title.replace(/\s*[—–-]\s*Heirloom Cribs( (and|&) More)?\s*$/i, '').trim();
 }
 
 export function priceRange(configurations: InventoryItem[]): { low: number; high: number } {
@@ -111,22 +128,33 @@ export function organizationJsonLd(): JsonLd {
     url: SITE_URL,
     logo: absoluteUrl('/logo-wide.png'),
     description:
-      'Heirloom builds solid hardwood nursery furniture, forest to family, with white-glove ' +
-      'delivery and finishes built to grow with your child.',
+      'Online retailer of hardwood nursery furniture. The Bethlehem location is a warehouse and fulfillment site and is not open to the public. No showroom or walk-in shopping. We deliver in Pennsylvania, New Jersey, and Maryland.',
+    telephone: PUBLISHED_PHONE,
+    email: PUBLISHED_EMAIL,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Bethlehem',
+      addressRegion: 'PA',
+      postalCode: '18020',
+      addressCountry: 'US',
+    },
+    areaServed: [
+      { '@type': 'State', name: 'Pennsylvania' },
+      { '@type': 'State', name: 'New Jersey' },
+      { '@type': 'State', name: 'Maryland' },
+    ],
   };
 }
 
 export function webSiteJsonLd(): JsonLd {
+  // SearchAction / potentialAction omitted on purpose (Pricing App #55 a5):
+  // the search box is JS-only, /search is noindex and robots-blocked, and
+  // Google retired the sitelinks search box. Keep WebSite name and url.
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: SITE_NAME,
     url: SITE_URL,
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: { '@type': 'EntryPoint', urlTemplate: `${SITE_URL}/search?q={search_term_string}` },
-      'query-input': 'required name=search_term_string',
-    },
   };
 }
 
@@ -173,12 +201,56 @@ export function handlingBusinessDays(
 }
 
 /**
- * Curbside charge for a product's price, in cents. Falls back to the $175
- * floor when the price is missing.
+ * Delivery charge for a product's price, in cents. Defaults to Curbside.
+ * Falls back to that method's opening-band floor when the price is missing.
  */
-export function productShippingCents(priceDollars: number): number {
-  if (!Number.isFinite(priceDollars) || priceDollars < 0) return deliveryChargeFor(0, 'threshold');
-  return deliveryChargeFor(toCents(priceDollars), 'threshold');
+export function productShippingCents(
+  priceDollars: number,
+  method: ShippingMethodId = 'threshold',
+): number {
+  if (!Number.isFinite(priceDollars) || priceDollars < 0) return deliveryChargeFor(0, method);
+  return deliveryChargeFor(toCents(priceDollars), method);
+}
+
+function offerShippingDetails(
+  handling: { minValue: number; maxValue: number },
+  name: string,
+) {
+  // shippingRate (dollar amounts) is deliberately omitted. Phil does not
+  // publish shipping rates (fuel charges change); account-level Merchant
+  // Center shipping now carries the rates. Google Search Central's merchant
+  // listing docs require shippingRate, shippingDestination, and deliveryTime
+  // for the shipping details enhancement, so these offer-level details will
+  // not be eligible for that enhancement. We still emit destination and
+  // deliveryTime (handling + 1–10 business day transit) so the markup names
+  // the area and the time window without hardcoded dollars.
+  // https://developers.google.com/search/docs/appearance/structured-data/merchant-listing
+  return {
+    '@type': 'OfferShippingDetails',
+    name,
+    shippingDestination: {
+      '@type': 'DefinedRegion',
+      addressCountry: 'US',
+      addressRegion: [...SHIPPABLE_STATE_CODES],
+    },
+    deliveryTime: {
+      '@type': 'ShippingDeliveryTime',
+      handlingTime: {
+        '@type': 'QuantitativeValue',
+        minValue: handling.minValue,
+        maxValue: handling.maxValue,
+        unitCode: 'DAY',
+        unitText: 'business days',
+      },
+      transitTime: {
+        '@type': 'QuantitativeValue',
+        minValue: 1,
+        maxValue: 10,
+        unitCode: 'DAY',
+        unitText: 'business days',
+      },
+    },
+  };
 }
 
 /** The returns page `hasMerchantReturnPolicy` points at. */
@@ -202,6 +274,19 @@ export const CANCELLATION_POLICY_TEXT =
   'writing. After the deposit is received, the order cannot be cancelled.';
 
 /**
+ * The deposit wording, quoted verbatim from the site's own pages (#34, CoS
+ * research /workspace/hcc-43/recommendation.md section 6):
+ *  - DEPOSIT_POLICY_TEXT is the /terms "Deposit." sentence.
+ *  - DEPOSIT_NON_REFUNDABLE_TEXT is the /returns sentence in "How an order
+ *    becomes final".
+ * tests/product-jsonld.test.ts reads both pages and fails if either drifts.
+ * No cancellation window is stated or implied: after the deposit the order
+ * cannot be cancelled (Phil has not decided on a window).
+ */
+export const DEPOSIT_POLICY_TEXT = 'Custom orders require a 50% deposit of the order total.';
+export const DEPOSIT_NON_REFUNDABLE_TEXT = 'The deposit is non-refundable.';
+
+/**
  * schema.org MerchantReturnPolicy for the made-to-order furniture.
  *
  * MerchantReturnNotPermitted: custom-built pieces cannot be returned. Delivery
@@ -216,7 +301,26 @@ export function merchantReturnPolicyJsonLd(): Record<string, unknown> {
     applicableCountry: 'US',
     returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
     merchantReturnLink: absoluteUrl(RETURNS_PATH),
-    description: `${RETURNS_POLICY_TEXT} Cancelling: ${CANCELLATION_POLICY_TEXT}`,
+    description:
+      `${RETURNS_POLICY_TEXT} Cancelling: ${CANCELLATION_POLICY_TEXT} ` +
+      `${DEPOSIT_POLICY_TEXT} ${DEPOSIT_NON_REFUNDABLE_TEXT}`,
+  };
+}
+
+/**
+ * Policy markup for /returns and /shipping: the store as an Organization that
+ * carries the same hasMerchantReturnPolicy the product Offers carry (Google
+ * reads return policy at Organization level as well as Offer level). Name and
+ * url match organizationJsonLd(); nothing else is added, so no address,
+ * rating, shipping dollars or delivery claims ride in this block.
+ */
+export function returnPolicyPageJsonLd(): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE_NAME,
+    url: SITE_URL,
+    hasMerchantReturnPolicy: merchantReturnPolicyJsonLd(),
   };
 }
 
@@ -228,7 +332,8 @@ export function merchantReturnPolicyJsonLd(): Record<string, unknown> {
  * sells rather than the whole product family. A colour page is its own
  * product: its name carries the colour, `sku` is that colour's SKU (the same
  * value the Merchant Center feed sends as `g:id`) and `url` / `offers.url`
- * are the page's own canonical URL.
+ * are this landing-page URL (the pre-selected variant), which may differ
+ * from the HTML rel=canonical Search-index URL.
  *
  * `brand` is the furniture builder, from the same BUILDERS table the feed's
  * `g:brand` reads; Heirloom is the seller, not the manufacturer. A SKU with no
@@ -237,7 +342,9 @@ export function merchantReturnPolicyJsonLd(): Record<string, unknown> {
  * Deliberately absent: aggregateRating / review (there are none), gtin (the
  * builders publish none), mpn (the SKU is the store's code, not a confirmed
  * manufacturer part number), priceValidUntil (prices have no end date) and
- * transitTime (the site quotes a handling window only).
+ * shippingRate dollars (fuel charges change; Merchant Center carries rates).
+ * transitTime is set under offers.shippingDetails.deliveryTime (1–10
+ * business days after the piece is ready), not as a product-level field.
  */
 export function productJsonLd(opts: {
   /** Display name for this page: "Newport Crib", or "Newport Crib in Carbon" on a colour page. */
@@ -285,37 +392,14 @@ export function productJsonLd(opts: {
       itemCondition: 'https://schema.org/NewCondition',
       seller: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
       /*
-       * shippingRate is the Curbside charge for this page's price, not a flat
-       * figure and not 0. Advertising free shipping and then charging for
-       * delivery is a promise we would not keep. A multi-item cart can land in
-       * a higher band at checkout, where the charge is recomputed from the
-       * cart. A missing price falls back to the $175 Curbside floor. See
-       * deliveryChargeFor in src/lib/order-terms.ts. Same rate the feed sends.
+       * shippingDetails names both checkout services and the PA/NJ/MD area,
+       * with builder handling and 1–10 business day transit. Dollar
+       * shippingRate values are omitted (see offerShippingDetails).
        */
-      shippingDetails: {
-        '@type': 'OfferShippingDetails',
-        shippingRate: {
-          '@type': 'MonetaryAmount',
-          value: fromCents(productShippingCents(opts.priceDollars)),
-          currency: 'USD',
-        },
-        // US regions PA, NJ, MD — the same list checkout delivers to.
-        shippingDestination: {
-          '@type': 'DefinedRegion',
-          addressCountry: 'US',
-          addressRegion: [...SHIPPABLE_STATE_CODES],
-        },
-        deliveryTime: {
-          '@type': 'ShippingDeliveryTime',
-          handlingTime: {
-            '@type': 'QuantitativeValue',
-            minValue: handling.minValue,
-            maxValue: handling.maxValue,
-            unitCode: 'DAY',
-            unitText: 'business days',
-          },
-        },
-      },
+      shippingDetails: [
+        offerShippingDetails(handling, 'Curbside'),
+        offerShippingDetails(handling, 'White Glove'),
+      ],
       hasMerchantReturnPolicy: merchantReturnPolicyJsonLd(),
     },
   };
