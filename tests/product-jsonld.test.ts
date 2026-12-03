@@ -107,7 +107,7 @@ test('no invented identifiers, ratings or business address', () => {
 
 test('return policy text is the exact /returns wording (returns + cancellation), nothing invented', async () => {
   const { readFileSync } = await import('node:fs');
-  const { RETURNS_POLICY_TEXT, CANCELLATION_POLICY_TEXT } = await import('../src/lib/seo');
+  const { RETURNS_POLICY_TEXT, CANCELLATION_POLICY_TEXT, DEPOSIT_POLICY_TEXT, DEPOSIT_NON_REFUNDABLE_TEXT } = await import('../src/lib/seo');
   const page = readFileSync(new URL('../src/app/returns/page.tsx', import.meta.url), 'utf8')
     .replace(/\{' '\}/g, ' ')
     .replace(/<[^>]+>/g, ' ')
@@ -115,7 +115,10 @@ test('return policy text is the exact /returns wording (returns + cancellation),
   assert.ok(page.includes(RETURNS_POLICY_TEXT), 'returns sentence not on /returns');
   assert.ok(page.includes(`Cancelling: ${CANCELLATION_POLICY_TEXT}`), 'cancellation wording not on /returns');
   const policy = ld().offers.hasMerchantReturnPolicy as Record<string, unknown>;
-  assert.equal(policy.description, `${RETURNS_POLICY_TEXT} Cancelling: ${CANCELLATION_POLICY_TEXT}`);
+  assert.equal(
+    policy.description,
+    `${RETURNS_POLICY_TEXT} Cancelling: ${CANCELLATION_POLICY_TEXT} ${DEPOSIT_POLICY_TEXT} ${DEPOSIT_NON_REFUNDABLE_TEXT}`
+  );
   for (const k of ['merchantReturnDays', 'returnFees', 'returnMethod', 'refundType', 'returnShippingFeesAmount']) {
     assert.ok(!(k in policy), `no ${k} for a no-returns policy`);
   }

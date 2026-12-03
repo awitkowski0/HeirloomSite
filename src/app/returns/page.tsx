@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { jsonLdScript, returnPolicyPageJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Returns, Cancellations & Refunds',
@@ -12,6 +13,10 @@ export const metadata: Metadata = {
 export default function ReturnsPage() {
   return (
     <div className="container doc-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(returnPolicyPageJsonLd()) }}
+      />
       <p className="label-caps text-on-surface-variant">Legal</p>
       <h1 className="headline-xl">Returns, Cancellations &amp; Refunds</h1>
       <p className="body-md text-on-surface-variant">Last updated: October 2026</p>
