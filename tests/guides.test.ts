@@ -395,7 +395,13 @@ test('sitemap: no guide entries while the registry is empty; each guide gets its
   assert.deepEqual(guideSitemapEntries([]), []);
   const urls = sitemap().map(e => e.url);
   if (!hasGuides()) {
-    assert.ok(!urls.some(u => /\/guides(\/|$)/.test(u)), 'sitemap lists /guides while there are no guides');
+    // The /guides index must not be listed while the registry is empty. A
+    // standalone article already on dev (/guides/how-to-clean-a-wooden-crib)
+    // stays in the static sitemap; it is not a registry entry.
+    assert.ok(
+      !urls.some(u => /\/guides$/.test(u)),
+      'sitemap lists /guides while there are no registry guides',
+    );
   } else {
     for (const g of GUIDES) {
       const hits = sitemap().filter(e => e.url.endsWith(`/guides/${g.slug}`));
