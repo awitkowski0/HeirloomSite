@@ -273,6 +273,19 @@ export const CANCELLATION_POLICY_TEXT =
   'writing. After the deposit is received, the order cannot be cancelled.';
 
 /**
+ * The deposit wording, quoted verbatim from the site's own pages (#34, CoS
+ * research /workspace/hcc-43/recommendation.md section 6):
+ *  - DEPOSIT_POLICY_TEXT is the /terms "Deposit." sentence.
+ *  - DEPOSIT_NON_REFUNDABLE_TEXT is the /returns sentence in "How an order
+ *    becomes final".
+ * tests/product-jsonld.test.ts reads both pages and fails if either drifts.
+ * No cancellation window is stated or implied: after the deposit the order
+ * cannot be cancelled (Phil has not decided on a window).
+ */
+export const DEPOSIT_POLICY_TEXT = 'Custom orders require a 50% deposit of the order total.';
+export const DEPOSIT_NON_REFUNDABLE_TEXT = 'The deposit is non-refundable.';
+
+/**
  * schema.org MerchantReturnPolicy for the made-to-order furniture.
  *
  * MerchantReturnNotPermitted: custom-built pieces cannot be returned. Delivery
@@ -287,7 +300,26 @@ export function merchantReturnPolicyJsonLd(): Record<string, unknown> {
     applicableCountry: 'US',
     returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
     merchantReturnLink: absoluteUrl(RETURNS_PATH),
-    description: `${RETURNS_POLICY_TEXT} Cancelling: ${CANCELLATION_POLICY_TEXT}`,
+    description:
+      `${RETURNS_POLICY_TEXT} Cancelling: ${CANCELLATION_POLICY_TEXT} ` +
+      `${DEPOSIT_POLICY_TEXT} ${DEPOSIT_NON_REFUNDABLE_TEXT}`,
+  };
+}
+
+/**
+ * Policy markup for /returns and /shipping: the store as an Organization that
+ * carries the same hasMerchantReturnPolicy the product Offers carry (Google
+ * reads return policy at Organization level as well as Offer level). Name and
+ * url match organizationJsonLd(); nothing else is added, so no address,
+ * rating, shipping dollars or delivery claims ride in this block.
+ */
+export function returnPolicyPageJsonLd(): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE_NAME,
+    url: SITE_URL,
+    hasMerchantReturnPolicy: merchantReturnPolicyJsonLd(),
   };
 }
 
