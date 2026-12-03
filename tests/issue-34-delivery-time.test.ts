@@ -7,9 +7,11 @@ import { getInventory } from '../src/lib/content';
 import { productJsonLd } from '../src/lib/seo';
 
 /*
- * Pricing App #34 M1 S3b (Option B items 3–5): business-day handling plus
- * 1–10 business day transit on /shipping, every feed g:shipping row, and
- * product JSON-LD shippingDetails. Week lines and existing handling stay.
+ * Pricing App #34: business-day handling plus 1–10 business day transit on
+ * /shipping and product JSON-LD shippingDetails. After Option B step 2
+ * (HS #181), the feed no longer emits g:shipping rows; account-level
+ * Merchant Center shipping carries rates and transit 1–10. Week lines and
+ * item-level handling stay.
  */
 
 const shippingPage = readFileSync(resolve(process.cwd(), 'src/app/shipping/page.tsx'), 'utf8');
@@ -38,23 +40,16 @@ test('/shipping and About do not publish a shipping rate table or dollar shippin
   assert.ok(about.includes('Shipping is charged on every order'));
 });
 
-test('every feed g:shipping row has transit 1/10, and the row count is 816', () => {
+test('feed has no g:shipping rows (account-level Merchant Center carries rates and transit)', () => {
   const inventory = getInventory();
   const xml = merchantFeedXml(inventory);
   const items = feedItems(inventory);
+  assert.equal(items.length, 136);
+  assert.equal(xml.includes('<g:shipping>'), false);
+  assert.equal(xml.includes('g:min_transit_time'), false);
+  assert.equal(xml.includes('g:max_transit_time'), false);
   const shippingBlocks = xml.match(/<g:shipping>[\s\S]*?<\/g:shipping>/g) ?? [];
-  assert.equal(shippingBlocks.length, 816, `expected 816 g:shipping rows, got ${shippingBlocks.length}`);
-  assert.equal(shippingBlocks.length, items.length * 2 * 3);
-  for (const block of shippingBlocks) {
-    assert.match(block, /<g:country>US<\/g:country>/);
-    assert.match(block, /<g:region>(PA|NJ|MD)<\/g:region>/);
-    assert.match(block, /<g:service>(Curbside|White Glove)<\/g:service>/);
-    assert.match(block, /<g:price>\d+\.\d{2} USD<\/g:price>/);
-    assert.match(block, /<g:min_transit_time>1<\/g:min_transit_time>/);
-    assert.match(block, /<g:max_transit_time>10<\/g:max_transit_time>/);
-    // Only the transit attributes were added inside the shipping row.
-    assert.equal((block.match(/<g:(?!shipping>)[a-z_]+>/g) ?? []).length, 6);
-  }
+  assert.equal(shippingBlocks.length, 0, `expected 0 g:shipping rows, got ${shippingBlocks.length}`);
 });
 
 test('product JSON-LD shippingDetails keep builder handling and add transitTime 1–10 DAY', () => {
