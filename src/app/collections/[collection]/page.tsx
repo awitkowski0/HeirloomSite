@@ -128,7 +128,7 @@ export default async function CollectionPage({
                     className="doc-link"
                   >
                     {FEATURED_FRENCH_COUNTRY_CRIB.label}
-                  </Link>
+                  </Link>.
                 </p>
                 <ul className="collection-intro-products" aria-label="French Country products">
                   {products

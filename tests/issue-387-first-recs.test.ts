@@ -121,3 +121,14 @@ test('#387 product page renders the guide links and summary only for the brief s
   assert.match(page, /SUMMARY_BY_SLUG\[slug\]/);
   assert.doesNotMatch(page, /aggregateRating/i);
 });
+
+test('#387 Brand edit (HS #187 comment 7379466218): featured lead reads "The slat-style crib is the <crib link>."', () => {
+  assert.equal(FEATURED_FRENCH_COUNTRY_CRIB.lead, 'The slat-style crib is the');
+  assert.equal(
+    `${FEATURED_FRENCH_COUNTRY_CRIB.lead} ${FEATURED_FRENCH_COUNTRY_CRIB.label}.`,
+    'The slat-style crib is the French Country Crib (Slat Style Front).'
+  );
+  const page = read('src/app/collections/[collection]/page.tsx');
+  assert.match(page, /\{FEATURED_FRENCH_COUNTRY_CRIB\.label\}\s*<\/Link>\./);
+  assert.doesNotMatch(page + read('src/lib/first-recs.ts'), /lead:\s*'Start with the crib:'/);
+});

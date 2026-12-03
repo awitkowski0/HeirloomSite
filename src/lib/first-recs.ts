@@ -85,6 +85,10 @@ export const FEATURED_FRENCH_COUNTRY_CRIB = {
   slug: 'french-country-crib-slat-style-front',
   /** The product's own title, unchanged. */
   label: 'French Country Crib (Slat Style Front)',
-  /** Fragment of the approved intro sentence "Start with the crib, then add a dresser...". */
-  lead: 'Start with the crib:',
+  /**
+   * Brand edit (HS #187 comment 7379466218): renders as "The slat-style crib is
+   * the French Country Crib (Slat Style Front)." - "slat-style" is already in
+   * the approved intro; the period follows the link in the collection page.
+   */
+  lead: 'The slat-style crib is the',
 } as const;
