@@ -4561,6 +4561,11 @@ a.product-inline-link:focus-visible {
     flex-direction: column;
     align-items: stretch;
   }
+  /* In a column, the text's `flex: 1 1 320px` basis becomes a 320px HEIGHT and
+     leaves a tall empty gap above the buttons. Size it to its content. */
+  .consent-banner-text {
+    flex: 0 0 auto;
+  }
   .consent-banner-actions {
     justify-content: stretch;
   }

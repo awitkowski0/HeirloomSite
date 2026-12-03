@@ -90,6 +90,13 @@ export default function PrivacyPage() {
             read what you type into form fields.
           </li>
           <li>
+            <strong>Google Analytics</strong> — measures which pages are viewed and how people
+            move through the site, so we can improve it. It loads only after you accept
+            analytics, sets Google&rsquo;s own cookies (_ga and a session cookie
+            beginning _ga_) in your browser, and is used for measurement only: we
+            switch off Google&rsquo;s advertising features and ad personalisation for it.
+          </li>
+          <li>
             <strong>Meta (Facebook) Pixel</strong> — tells us which of our ads led to an order and lets Meta show our ads to people who have visited. This is the one on this list that
             is genuinely advertising rather than operations, and it is the reason the consent
             banner exists.
