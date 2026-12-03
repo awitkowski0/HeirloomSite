@@ -2124,6 +2124,13 @@ main {
 .footer-contact a:hover {
   color: var(--primary);
 }
+/* Warehouse block is secondary: 13px matches .footer-links a, smaller than body-md (1rem). */
+.footer-warehouse {
+  font-family: var(--font-label);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+}
 .footer-social {
   margin: 12px 0 0;
 }

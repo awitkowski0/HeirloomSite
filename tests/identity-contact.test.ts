@@ -24,7 +24,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel: string) => readFileSync(resolve(root, rel), 'utf8');
 
 const WAREHOUSE_FOOTER =
-  "Warehouse: 4651 A Hanoverville Rd, Bethlehem, PA 18020. This is our warehouse, not a showroom, and we don't offer walk-in shopping or pickup. We deliver in Pennsylvania, New Jersey, and Maryland.";
+  'Warehouse: 4651 A Hanoverville Rd, Bethlehem, PA 18020. We deliver in Pennsylvania, New Jersey, and Maryland. For other delivery areas, contact us for details.';
 
 const JSON_LD_DESCRIPTION =
   'Online retailer of hardwood nursery furniture. The Bethlehem location is a warehouse and fulfillment site and is not open to the public. No showroom or walk-in shopping. We deliver in Pennsylvania, New Jersey, and Maryland.';
@@ -56,6 +56,12 @@ test('footer has phone, email, the warehouse line, and the family-owned line; /c
   assert.ok(footer.includes('WAREHOUSE_FOOTER_LINE'), 'footer missing warehouse line');
   assert.ok(footer.includes('FOOTER_FAMILY_OWNED_LINE'), 'footer missing family-owned line');
   assert.equal(WAREHOUSE_FOOTER_LINE, WAREHOUSE_FOOTER);
+  assert.doesNotMatch(WAREHOUSE_FOOTER_LINE, /This is our warehouse/);
+  assert.ok(footer.includes('footer-warehouse'), 'warehouse block missing the smaller secondary type class');
+  assert.doesNotMatch(footer, /className="body-md text-on-surface-variant footer-contact">\{WAREHOUSE_FOOTER_LINE\}/);
+  assert.ok(footer.includes('<Link href="/contact">contact us</Link>'), 'warehouse line missing relative /contact link');
+  assert.doesNotMatch(footer, /vercel\.app/);
+  assert.doesNotMatch(footer, /href="https?:\/\/[^"]*contact/);
   assert.equal(
     FOOTER_FAMILY_OWNED_LINE,
     'Heirloom Cribs & More is a family-owned, women-owned shop.',

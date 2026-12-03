@@ -13,9 +13,9 @@ export const PUBLISHED_EMAIL = 'HeirloomCribs.Care@HeirloomCribsandMore.com';
 export const SERVICE_AREA_LINE =
   'We deliver in Pennsylvania, New Jersey and Maryland.';
 
-/** Approved footer replacement (#269 / 7064327144). Includes the delivery sentence. */
+/** Approved footer replacement (#269 / 7064327144), with Phil t2475u Dec 3 edits. */
 export const WAREHOUSE_FOOTER_LINE =
-  "Warehouse: 4651 A Hanoverville Rd, Bethlehem, PA 18020. This is our warehouse, not a showroom, and we don't offer walk-in shopping or pickup. We deliver in Pennsylvania, New Jersey, and Maryland.";
+  'Warehouse: 4651 A Hanoverville Rd, Bethlehem, PA 18020. We deliver in Pennsylvania, New Jersey, and Maryland. For other delivery areas, contact us for details.';
 
 /**
  * One family-owned line added to the existing footer tagline (Phil t2095u:
