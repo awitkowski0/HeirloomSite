@@ -15,6 +15,14 @@ import { galleryImagesFor } from '@/lib/images';
 import { humanizeWood, stainLabel, variantLabel } from '@/lib/labels';
 import { resolveVariant, variantPathsFor, variantHref, productCanonicalPath } from '@/lib/variants';
 import { TYPED_TITLE_NAMES, productTitleName } from '@/lib/product-title';
+import {
+  DESCRIPTION_LINKS,
+  PAGE_BASE_TITLES,
+  PAGE_H1_NAMES,
+  SUMMARY_BY_SLUG,
+  hasFirstRecsLinks,
+} from '@/lib/first-recs';
+import ProductGuideLinks from '@/components/product/ProductGuideLinks';
 import ProductConfigurator from '@/components/product/ProductConfigurator';
 import ProductFactBlock from '@/components/product/ProductFactBlock';
 import { productFactLines } from '@/lib/product-fact-block';
@@ -27,14 +35,14 @@ import type { ReactNode } from 'react';
 export const dynamicParams = false;
 
 /** Split body copy into paragraphs and auto-link standard phrases (same on every PDP). */
-function renderProductDescription(text: string): ReactNode {
+function renderProductDescription(text: string, slug?: string): ReactNode {
   const paragraphs = text
     .split(/\n\n+/)
     .map((p) => p.replace(/\s+/g, ' ').trim())
     .filter(Boolean);
 
   return paragraphs.map((para, i) => (
-    <p key={i}>{linkifyProductCopy(para)}</p>
+    <p key={i}>{linkifyProductCopy(para, slug)}</p>
   ));
 }
 
@@ -43,11 +51,12 @@ const LINK_RULES: { re: RegExp; href: string }[] = [
   { re: /Safety page/g, href: '/safety' },
 ];
 
-function linkifyProductCopy(text: string): ReactNode[] {
+function linkifyProductCopy(text: string, slug?: string): ReactNode[] {
   // Build match list of non-overlapping standard phrases
   type Hit = { start: number; end: number; href: string; label: string };
   const hits: Hit[] = [];
-  for (const { re, href } of LINK_RULES) {
+  const rules = [...LINK_RULES, ...((slug && DESCRIPTION_LINKS[slug]) || [])];
+  for (const { re, href } of rules) {
     re.lastIndex = 0;
     let m: RegExpExecArray | null;
     while ((m = re.exec(text)) !== null) {
@@ -146,13 +155,13 @@ export async function generateMetadata({
 
   const { product, resolved, stain } = data;
   const primary = product.configurations[0];
-  const displayName = productTitleName(slug, product.productName);
+  const displayName = PAGE_H1_NAMES[slug] ?? productTitleName(slug, product.productName);
 
   // Stored titles already end in "— Heirloom Cribs and More" (all 73 of them),
   // so the layout's "%s | Heirloom Cribs & More" template would double it.
   // A typed name ("Arched Top Crib") wins over the stored title ("Arched
   // Top"), so the base page's <title> and og:title match its H1.
-  const baseTitle = TYPED_TITLE_NAMES[slug] ?? stripSiteSuffix(primary.title || displayName);
+  const baseTitle = PAGE_BASE_TITLES[slug] ?? TYPED_TITLE_NAMES[slug] ?? stripSiteSuffix(primary.title || displayName);
   // Each variant gets its own title and description. Without that, 800 pages
   // would carry 73 distinct titles and read as duplicates.
   // variantLabel joins with a bullet for on-page display; a title tag reads
@@ -205,7 +214,8 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   const primary = product.configurations[0];
   const images = galleryImagesFor(product.configurations);
   const category = primary.category;
-  const displayName = productTitleName(slug, product.productName);
+  const displayName = PAGE_H1_NAMES[slug] ?? productTitleName(slug, product.productName);
+  const summary = SUMMARY_BY_SLUG[slug];
 
   const factLines = productFactLines(product, data.config);
 
@@ -345,7 +355,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
         description={
           primary.description ? (
             <div className="product-description">
-              {renderProductDescription(primary.description)}
+              {renderProductDescription(primary.description, slug)}
             </div>
           ) : null
         }
@@ -353,7 +363,15 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
         initialStain={resolved.stain}
       />
 
+      {summary && (
+        <section className="product-fact-block product-summary" aria-label="Summary">
+          <p className="product-fact-line">{linkifyProductCopy(summary, slug)}</p>
+        </section>
+      )}
+
       <ProductFactBlock lines={factLines} />
+
+      {hasFirstRecsLinks(slug) && <ProductGuideLinks />}
 
       {/*
         "Complete the set" - the matching family, rendered here rather than

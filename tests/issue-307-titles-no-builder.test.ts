@@ -153,5 +153,5 @@ test('#307 base product <title>/og:title use the typed name, matching the H1', (
   // The stored title is "Arched Top"; without this the base page's <title>
   // and og:title say "Arched Top" while its H1 says "Arched Top Crib".
   const page = read('src/app/product/[slug]/[[...variant]]/page.tsx');
-  assert.ok(page.includes('const baseTitle = TYPED_TITLE_NAMES[slug] ?? stripSiteSuffix('));
+  assert.ok(page.includes('const baseTitle = PAGE_BASE_TITLES[slug] ?? TYPED_TITLE_NAMES[slug] ?? stripSiteSuffix('));
 });
