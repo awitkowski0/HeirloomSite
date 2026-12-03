@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SITE_NAME } from '@/lib/seo';
 import Link from 'next/link';
 
 /*
@@ -19,11 +20,24 @@ import Link from 'next/link';
  * does, accurately, which is the part engineering can be responsible for.
  */
 
+const TITLE = 'Privacy';
+const DESCRIPTION = 'What we collect, who we share it with, and how to change your tracking choices.';
+
+/* Next merges metadata shallowly: a page's openGraph replaces the layout's
+   whole object, so everything the share card needs is restated here. */
 export const metadata: Metadata = {
-  title: 'Privacy',
-  description:
-    'What we collect, who we share it with, and how to change your tracking choices.',
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: '/privacy' },
+  openGraph: {
+    type: 'website',
+    siteName: SITE_NAME,
+    locale: 'en_US',
+    url: '/privacy',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: '/logo-wide.png', width: 1200, height: 630, alt: SITE_NAME }],
+  },
 };
 
 export default function PrivacyPage() {
@@ -74,6 +88,13 @@ export default function PrivacyPage() {
             <strong>HeyCatch</strong> — product analytics: pages viewed, clicks and form
             submissions, and which campaign link brought you here. It does not record sessions or
             read what you type into form fields.
+          </li>
+          <li>
+            <strong>Google Analytics</strong> — measures which pages are viewed and how people
+            move through the site, so we can improve it. It loads only after you accept
+            analytics, sets Google&rsquo;s own cookies (_ga and a session cookie
+            beginning _ga_) in your browser, and is used for measurement only: we
+            switch off Google&rsquo;s advertising features and ad personalisation for it.
           </li>
           <li>
             <strong>Meta (Facebook) Pixel</strong> — tells us which of our ads led to an order and lets Meta show our ads to people who have visited. This is the one on this list that

@@ -55,6 +55,26 @@ const CRISP_CONNECT_ORIGINS =
 const META_SCRIPT_ORIGIN = 'https://connect.facebook.net';
 const META_CONNECT_ORIGINS = 'https://www.facebook.com https://connect.facebook.net';
 
+/*
+ * The origins Google Analytics 4 (gtag.js) is reached on.
+ *
+ * www.googletagmanager.com serves gtag.js, so it needs script-src (the Google
+ * Analytics hosts are named there too, as the #384 spec asks);
+ * www.google-analytics.com is the collect endpoint and region1.google-analytics.com
+ * is the regional one Google routes some properties to, so both need
+ * connect-src. All three are also named in img-src: gtag falls back to an image
+ * beacon when fetch is unavailable. (img-src already allows https:, so that
+ * entry documents intent rather than widening anything.)
+ *
+ * Named unconditionally rather than gated on NEXT_PUBLIC_GA_MEASUREMENT_ID, for
+ * the same reason as the Meta origins above: the variable is unset outside
+ * production, and a policy that only permits the tag where it runs cannot be
+ * tested before it ships.
+ */
+const GA_SCRIPT_ORIGIN = 'https://www.googletagmanager.com';
+const GA_COLLECT_ORIGINS =
+  'https://www.google-analytics.com https://region1.google-analytics.com';
+
 // HeyCatch sends events to this host and loads a helper script from it, so it
 // needs both script-src and connect-src.
 const HEYCATCH_ORIGIN = 'https://in.heycatch.ai';
@@ -159,6 +179,17 @@ const nextConfig: NextConfig = {
         destination: '/products/cribs',
         permanent: true,
       },
+      {
+        /*
+         * Pricing App #38 Q1: /about 404s on live; the about page lives at
+         * /about-heirloom. Permanent 308 so Google consolidates to the
+         * destination. Not gated on VERCEL_ENV: the preview must serve this
+         * redirect for proof. /about is omitted from the sitemap.
+         */
+        source: '/about',
+        destination: '/about-heirloom',
+        permanent: true,
+      },
       /*
        * The flat category list became a two-level taxonomy, so eight category
        * slugs no longer resolve. Permanent, because they were in the sitemap.
@@ -252,10 +283,10 @@ const nextConfig: NextConfig = {
       // 'unsafe-inline' is required by the JSON-LD blocks and Next's inline
       // bootstrap. A nonce would need middleware, which would opt every route
       // out of static prerendering - the one thing this site cannot trade away.
-      `script-src 'self' 'unsafe-inline' https://babylist.com ${posthogOrigins} https://challenges.cloudflare.com ${META_SCRIPT_ORIGIN} ${HEYCATCH_ORIGIN} ${CRISP_SCRIPT_ORIGINS}`,
+      `script-src 'self' 'unsafe-inline' https://babylist.com ${posthogOrigins} https://challenges.cloudflare.com ${META_SCRIPT_ORIGIN} ${GA_SCRIPT_ORIGIN} ${GA_COLLECT_ORIGINS} ${HEYCATCH_ORIGIN} ${CRISP_SCRIPT_ORIGINS}`,
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://client.crisp.chat",
       "font-src 'self' https://fonts.gstatic.com https://client.crisp.chat data:",
-      "img-src 'self' data: blob: https:",
+      `img-src 'self' data: blob: https: ${GA_SCRIPT_ORIGIN} ${GA_COLLECT_ORIGINS}`,
       // No api.stripe.com: the browser never talks to Stripe. The server does,
       // from /api/quotes, which a page CSP has no say over.
       // api.radar.io is the checkout address lookup - a plain fetch with a
@@ -271,7 +302,7 @@ const nextConfig: NextConfig = {
       // SDK never reaches that path - but turning it on there is a dashboard
       // click with no diff, and the replays would break silently. Add
       // `worker-src blob:` at the same time, not afterwards.
-      `connect-src 'self' ${posthogOrigins} https://api.radar.io ${META_CONNECT_ORIGINS} ${HEYCATCH_ORIGIN} ${CRISP_CONNECT_ORIGINS}`,
+      `connect-src 'self' ${posthogOrigins} https://api.radar.io ${META_CONNECT_ORIGINS} ${GA_SCRIPT_ORIGIN} ${GA_COLLECT_ORIGINS} ${HEYCATCH_ORIGIN} ${CRISP_CONNECT_ORIGINS}`,
       // Stripe.js is gone with the card form: nothing embeds a Stripe iframe
       // any more, and payment happens on Stripe's own hosted invoice page.
       "frame-src https://challenges.cloudflare.com https://game.crisp.chat",
