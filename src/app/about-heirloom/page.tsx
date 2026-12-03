@@ -13,7 +13,10 @@ const Q: Record<string, string> = {
   q3WomanOwned: `Heirloom Cribs & More is a woman-owned business.`,
 };
 
-// 'Our story': Phil's own words (Q1), kept word for word from the #25 package.
+// 'Our story': Phil's own words (Q1) from the #25 package (6870905179).
+// Paragraph 3 uses "beautifully made" (HS a9a9bec, #243 consistency) in place of
+// the package wording that used the later-banned adjective; other paragraphs
+// stay word for word. The remaining gap is a one-line Phil decision via CoS.
 const OUR_STORY = [
   `When we found out we were going to become grandparents, we began searching for a crib for our first grandchild. We wanted something special: beautiful, well-made, and built to last for generations.`,
   `Twenty-eight years ago, when we were expecting our own daughter, we found a solid wood crib that became a cherished part of our family's story. As we searched for that same quality for our grandson, we realized how difficult it was to find heirloom-quality nursery furniture in the Lehigh Valley.`,
@@ -125,7 +128,7 @@ export default function AboutHeirloomPage() {
         <section>
           <h2 className="headline-md">Delivery</h2>
           <p>
-            {`Orders ship from our warehouse in Bethlehem, Pennsylvania, with our professional furniture delivery partner, blanket-wrapped and strapped in transit. The warehouse has no showroom, and we don't offer walk-in visits. We deliver in Pennsylvania, New Jersey and Maryland; delivery to some ZIP codes in Newark is quoted individually.`}
+            {`Orders ship from our warehouse in Bethlehem, Pennsylvania, with our professional furniture delivery partner, blanket-wrapped and strapped in transit. The warehouse has no showroom, and we don't offer walk-in visits. We deliver in Pennsylvania, New Jersey and Maryland. Delivery to some Newark, NJ ZIP codes is quoted individually.`}
           </p>
           <p>{`You choose one of two services:`}</p>
           <div className="builder-cards">
@@ -143,7 +146,7 @@ export default function AboutHeirloomPage() {
             </div>
           </div>
           <p>
-            {`Shipping is charged on every order, based on your cart subtotal. For orders under $2,500, Curbside is $175 and White Glove is $299. The full table is on our `}
+            {`Shipping is charged on every order. You choose Curbside or White Glove when you order. The charge for your order is shown at checkout. Details are on our `}
             <Link href="/shipping" className="doc-link">Delivery</Link>
             {` page.`}
           </p>
