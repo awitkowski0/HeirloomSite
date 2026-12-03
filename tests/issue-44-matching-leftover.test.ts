@@ -75,18 +75,30 @@ test('changed product.json customer copy has no match/matching/to match', () => 
     const json = read(`public/data/products/${name}/product.json`);
     assert.doesNotMatch(json, BANNED, name);
   }
+  // After merging current origin/dev, 7 product.json conflicts kept the already-merged
+  // #52 after-strings ("for the <crib name>"), which are Brand-approved on #44.
   const rail = read('public/data/products/3-4 Guard Rail/product.json');
-  assert.ok(rail.includes('works with a crib from the same collection'));
+  assert.ok(rail.includes('for the Addison crib'));
   const addisonToddler = read('public/data/products/Addison Toddler Bed/product.json');
-  assert.ok(addisonToddler.includes('from the same collection'));
+  assert.ok(addisonToddler.includes('for the Addison crib'));
+  const fullBed = read('public/data/products/Full Bed Rail Kit/product.json');
+  assert.ok(fullBed.includes('for the French Country crib'));
+  const fullGuard = read('public/data/products/Full Guard Rail/product.json');
+  assert.ok(fullGuard.includes('for the Addison crib'));
+  const newportToddler = read('public/data/products/Newport Toddler Bed/product.json');
+  assert.ok(newportToddler.includes('for the Newport crib'));
+  const toddlerRail = read('public/data/products/Toddler Conversion Rail/product.json');
+  assert.ok(toddlerRail.includes('for the French Country crib'));
+  const westLakeFull = read('public/data/products/West Lake Full Bed Rail Kit/product.json');
+  assert.ok(westLakeFull.includes('for the West Lake crib'));
   const westLakeToddler = read('public/data/products/West Lake Toddler Bed/product.json');
   assert.ok(westLakeToddler.includes('for the West Lake crib'));
 });
 
-test('/faq, Arched Top "match your style", and the Kids Comfort catalog quote were left unchanged', () => {
+test('/faq stays on merged #176 wording (this leftover slice does not touch it); Arched Top and Kids Comfort leftovers were left unchanged', () => {
   const faq = read('src/app/faq/page.tsx');
-  assert.ok(faq.includes('which finish will match your nursery'));
-  assert.ok(faq.includes('matching existing furniture'));
+  assert.ok(faq.includes('which finish to choose for your nursery'));
+  assert.doesNotMatch(faq, BANNED);
 
   const arched = read('public/data/products/Arched Top/product.json');
   assert.ok(arched.includes('finished to match your style'));
