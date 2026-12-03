@@ -18,6 +18,7 @@ const BANNED = /\b(?:match|matches|matching|matched)\b|\bto match\b/i;
 const CHANGED_PRODUCTS = [
   '3-4 Guard Rail',
   'Addison Full Bed Rail Kit',
+  'Arched Top',
   'Addison Toddler Bed',
   'Bloomington',
   'Darlington',
@@ -39,7 +40,7 @@ const CHANGED_PRODUCTS = [
   'West Lake Toddler Bed',
 ];
 
-test('leftover guide pages use approved wording and have no match/matching/to match, except the woods H2 left as a blocker', () => {
+test('leftover guide pages use approved wording and have no match/matching/to match', () => {
   const care = read('src/app/care/page.tsx');
   const finishes = read('src/app/finishes/page.tsx');
   const timeline = read('src/app/timeline/page.tsx');
@@ -61,13 +62,9 @@ test('leftover guide pages use approved wording and have no match/matching/to ma
   assert.doesNotMatch(timeline, BANNED);
 
   assert.ok(woods.includes("If you're unsure which finish to choose for your nursery, ask us before you order."));
-  // No approved heading wording fit this section; left unchanged on purpose.
-  assert.ok(woods.includes("Matching a room you've already planned"));
-  const woodsWithoutH2 = woods.replace(
-    /<h2 className="headline-md">Matching a room you've already planned<\/h2>/,
-    '',
-  );
-  assert.doesNotMatch(woodsWithoutH2, BANNED);
+  // Brand #177 comment 7379651299 after-string (straight apostrophe).
+  assert.ok(woods.includes("For a room you've already planned"));
+  assert.doesNotMatch(woods, BANNED);
 });
 
 test('changed product.json customer copy has no match/matching/to match', () => {
@@ -95,13 +92,36 @@ test('changed product.json customer copy has no match/matching/to match', () => 
   assert.ok(westLakeToddler.includes('for the West Lake crib'));
 });
 
-test('/faq stays on merged #176 wording (this leftover slice does not touch it); Arched Top and Kids Comfort leftovers were left unchanged', () => {
+test('Brand #177 7379651299 after-strings, plus /faq and the unchanged Kids Comfort catalog quote', () => {
   const faq = read('src/app/faq/page.tsx');
   assert.ok(faq.includes('which finish to choose for your nursery'));
   assert.doesNotMatch(faq, BANNED);
 
   const arched = read('public/data/products/Arched Top/product.json');
-  assert.ok(arched.includes('finished to match your style'));
+  assert.ok(
+    arched.includes(
+      'Versatile and finished in the wood tone you choose, it’s the crib parents fall in love with the first time they see it, and keep loving long after the baby years.'
+    ),
+  );
+  assert.doesNotMatch(arched, /finished to match your style/);
+
+  const taxonomy = read('src/lib/taxonomy.ts');
+  assert.ok(
+    taxonomy.includes(
+      'Hardwood dressers and changing pieces from the same collection as your crib.',
+    ),
+  );
+  assert.ok(
+    taxonomy.includes(
+      'Hardwood nightstands and chests from the same collection as your crib.',
+    ),
+  );
+  // Out of scope for this slice (Brand 7379651299): Toys line stays as-is.
+  assert.ok(
+    taxonomy.includes(
+      'Wooden toys and play items chosen to match our crib and dresser finishes.',
+    ),
+  );
 
   const kids = read('src/app/builders/kids-comfort/page.tsx');
   assert.ok(

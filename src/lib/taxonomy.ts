@@ -100,14 +100,14 @@ export const TAXONOMY: readonly TaxonomyNode[] = [
     name: 'Dressers & Changing Tables',
     slug: 'dressers-changing-tables',
     description:
-      'Hardwood dressers and changing pieces designed to match your crib collection.',
+      'Hardwood dressers and changing pieces from the same collection as your crib.',
     sources: ['Dressers', 'Changing Tables'],
   },
   {
     name: 'Nightstands & Storage',
     slug: 'nightstands-storage',
     description:
-      'Hardwood nightstands and chests designed to match your crib collection.',
+      'Hardwood nightstands and chests from the same collection as your crib.',
     sources: ['Nightstands', 'Chests'],
   },
   {

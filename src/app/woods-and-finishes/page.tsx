@@ -138,7 +138,7 @@ export default function WoodsAndFinishesPage() {
         </section>
 
         <section>
-          <h2 className="headline-md">Matching a room you've already planned</h2>
+          <h2 className="headline-md">For a room you've already planned</h2>
           <p>
             {`If you have a nursery in your head or on a mood board, tell us about it. Use Get Personal Assistance to share inspiration photos, the style you like, your finish ideas, your ZIP code, and your timing. A real person follows up with options. We reply the same or next business day.`}
           </p>
