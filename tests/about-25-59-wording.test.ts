@@ -166,8 +166,9 @@ const PACKAGE_STRINGS: { id: string; text: string }[] = [
     text: 'White Glove. A two-person crew brings the furniture into your home, unpacks it, assembles it, sets each piece where you want it and takes the packing away. Up to 3 flights of stairs are included. White Glove is the only service that includes assembly.',
   },
   {
+    // After HS #180: no published dollar rates; charge is shown at checkout.
     id: 'delivery-rates',
-    text: 'Shipping is charged on every order, based on your cart subtotal. For orders under $2,500, Curbside is $175 and White Glove is $299. The full table is on our Delivery page.',
+    text: 'Shipping is charged on every order. You choose Curbside or White Glove when you order. The charge for your order is shown at checkout. Details are on our Delivery page.',
   },
   {
     id: 'damage',
@@ -215,12 +216,12 @@ test('#25 package strings are on /about-heirloom, with the #243 story-3 exceptio
     assert.ok(flat.includes(text), `missing #25 package string ${id}`);
   }
 
-  // Delivery intro is the package sentence with the already-merged #59
-  // no-showroom sentence kept between the two halves (stamp: no #59 wording change).
+  // Delivery intro: package first sentence, already-merged #59 no-showroom
+  // sentence, then the #63 canonical Newark, NJ area sentence.
   const deliveryHead =
     'Orders ship from our warehouse in Bethlehem, Pennsylvania, with our professional furniture delivery partner, blanket-wrapped and strapped in transit.';
   const deliveryTail =
-    'We deliver in Pennsylvania, New Jersey and Maryland; delivery to some ZIP codes in Newark is quoted individually.';
+    'We deliver in Pennsylvania, New Jersey and Maryland. Delivery to some Newark, NJ ZIP codes is quoted individually.';
   assert.ok(flat.includes(deliveryHead), 'missing delivery-intro first sentence');
   assert.ok(flat.includes(ABOUT_LOCATION_2), 'missing already-merged #59 no-showroom sentence');
   assert.ok(flat.includes(deliveryTail), 'missing delivery-intro area sentence');
