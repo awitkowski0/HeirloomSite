@@ -16,7 +16,10 @@ import { humanizeWood, stainLabel, variantLabel } from '@/lib/labels';
 import { resolveVariant, variantPathsFor, variantHref, productCanonicalPath } from '@/lib/variants';
 import { TYPED_TITLE_NAMES, productTitleName } from '@/lib/product-title';
 import ProductConfigurator from '@/components/product/ProductConfigurator';
+import ProductFactBlock from '@/components/product/ProductFactBlock';
+import { productFactLines } from '@/lib/product-fact-block';
 import VisibleProductGrid from '@/components/products/VisibleProductGrid';
+import DraftMarker from '@/components/product/DraftMarker';
 import type { ReactNode } from 'react';
 
 // Unknown slugs - and unknown wood/finish segments - 404 instead of rendering
@@ -204,6 +207,8 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   const category = primary.category;
   const displayName = productTitleName(slug, product.productName);
 
+  const factLines = productFactLines(product, data.config);
+
   const breadcrumb = [
     { name: 'Home', path: '/' },
     { name: 'Products', path: '/products' },
@@ -299,6 +304,9 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
         dangerouslySetInnerHTML={{ __html: jsonLdScript(breadcrumbJsonLd(breadcrumb)) }}
       />
 
+      {/* Dev data only: a draft has no row in any production artifact. */}
+      {primary.draft && <DraftMarker slug={slug} />}
+
       <nav aria-label="Breadcrumb" className="breadcrumb">
         <ol>
           {breadcrumb.map((crumb, i) => (
@@ -344,6 +352,8 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
         initialWood={resolved.wood ?? data.config.wood}
         initialStain={resolved.stain}
       />
+
+      <ProductFactBlock lines={factLines} />
 
       {/*
         "Complete the set" - the matching family, rendered here rather than

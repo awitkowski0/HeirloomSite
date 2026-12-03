@@ -14,6 +14,7 @@ import {
 import { consentGranted } from '@/lib/analytics';
 import { withdrawPostHog } from '@/lib/posthog-client';
 import { withdrawMetaPixel } from '@/lib/meta-pixel';
+import { withdrawGa4 } from '@/lib/ga4';
 
 /**
  * The consent banner. Shown only to visitors we have to ask.
@@ -29,7 +30,7 @@ import { withdrawMetaPixel } from '@/lib/meta-pixel';
  * be doing nothing except adding a click.
  *
  * There is no "manage preferences" step because there is nothing to manage:
- * PostHog and the Meta Pixel go on together or not at all. A category
+ * PostHog, Google Analytics and the Meta Pixel go on together or not at all. A category
  * breakdown that always toggles as one is theatre.
  */
 export default function ConsentBanner() {
@@ -87,6 +88,7 @@ export default function ConsentBanner() {
                */
               withdrawPostHog();
               withdrawMetaPixel();
+              withdrawGa4();
               denyConsent();
             }}
           >
