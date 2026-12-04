@@ -150,7 +150,9 @@ test('#55 product page JSON-LD offer path stays the variant URL, not the base ca
   assert.match(src, /sku:\s*config\.sku/);
 });
 
-test('#55 feed.xml is unchanged: every item keeps variant <g:link> and item_group_id (guards 1 and 7)', () => {
+// #411 S3 changes only the DEFAULT configuration's link (it is now the base URL);
+// every other finish keeps its variant URL, and ids and item_group_ids are unchanged.
+test('#55 feed.xml keeps variant <g:link> for non-default finishes and item_group_id (guards 1 and 7)', () => {
   const inventory = getInventory();
   const xml = merchantFeedXml(inventory);
   const items = xml.match(/<item>[\s\S]*?<\/item>/g) ?? [];
@@ -164,13 +166,17 @@ test('#55 feed.xml is unchanged: every item keeps variant <g:link> and item_grou
   const samples = [
     {
       idNeedle: 'OTO-1201-BrownMaple_OCS_100_Natural',
-      link: `${BRAND}/product/addison-crib/natural`,
+      link: `${BRAND}/product/addison-crib`, // default configuration -> base URL (#411 S3)
     },
     {
       idNeedle: 'FQP-201-BrownMaple_OCS_100_Driftwood',
       link: `${BRAND}/product/arched-top/driftwood`,
     },
-    { idNeedle: 'FQP-601', link: `${BRAND}/product/bloomington/brown_maple` },
+    {
+      idNeedle: 'OTO-1201-BrownMaple_OCS_100_Almond',
+      link: `${BRAND}/product/addison-crib/almond`,
+    },
+    { idNeedle: 'FQP-601', link: `${BRAND}/product/bloomington` },
   ];
   for (const sample of samples) {
     const item = items.find(i => i.includes(`<g:id>${sample.idNeedle}`));

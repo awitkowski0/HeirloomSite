@@ -157,9 +157,10 @@ test('Addison Natural and Hudson match the product-page price, URL, brand and ha
   assert.match(addisonItem, /<g:title>Addison Crib in Natural<\/g:title>/);
   assert.match(addisonItem, /<g:brand>Old Town Oak<\/g:brand>/);
   assert.equal(tags(addisonItem, 'g:price')[0], merchantPrice(toCents(addison.basePrice)));
+  // #411 S3: the default configuration links to the base product URL.
   assert.equal(
     tags(addisonItem, 'g:link')[0],
-    `https://heirloomcribsandmore.com${variantHref(addison.slug as string, addison.wood)}`
+    `https://heirloomcribsandmore.com${variantHref(addison.slug as string, null)}`
   );
   assert.match(addisonItem, /<g:image_link>https:\/\/heirloomcribsandmore.com\//);
   assert.match(addisonItem, /<g:availability>in_stock<\/g:availability>/);
@@ -240,7 +241,7 @@ test('google_product_category uses exact Google taxonomy strings, one per site c
 test('every feed title names the product type and follows the OTO pattern (no builder prefix)', () => {
   const xml = merchantFeedXml(getInventory());
   for (const title of tags(xml, 'g:title')) {
-    assert.match(title, /crib|dresser|chest|nightstand|changing table/i, title);
+    assert.match(title, /crib|dresser|chest|nightstand|changing table|mini newport/i, title);
   }
   assert.match(itemWithId(xml, 'FQP-201-BrownMaple_OCS_100_Seely'), /<g:title>Arched Top Crib in Seely<\/g:title>/);
   assert.match(itemWithId(xml, 'FQP-101'), /<g:title>Mission Crib in Brown Maple<\/g:title>/);
@@ -262,7 +263,9 @@ test('color only for single-finish items; material from the builder price book b
   assert.deepEqual(tags(carbon, 'g:material'), ['Brown Maple']);
   assert.deepEqual(tags(itemWithId(xml, 'OTO-1201-BrownMaple_OCS_100_Asbury-Brown'), 'g:color'), ['Asbury Brown']);
   const mission = itemWithId(xml, 'FQP-101');
-  assert.deepEqual(tags(mission, 'g:color'), [], 'finish is chosen at order time');
+  // #411 S2: a `wood` crib shows the stain its page opens on (Antique Slate), and
+  // its main image is that stain's photo.
+  assert.deepEqual(tags(mission, 'g:color'), ['Antique Slate']);
   assert.deepEqual(tags(mission, 'g:material'), ['Brown Maple']);
   assert.deepEqual(tags(itemWithId(xml, 'OTO-1303'), 'g:color'), []);
   // Price book base column, not the product copy: OTO "Brown Maple (unfinished)",

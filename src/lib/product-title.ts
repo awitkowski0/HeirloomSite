@@ -18,13 +18,13 @@ export const TYPED_TITLE_NAMES: Readonly<Record<string, string>> = {
 };
 
 /**
- * Feed-only wording for Mini Newport (the page title stays the catalogue
- * name). The product's own copy calls it a compact crib.
+ * Feed-only wording (the page title stays the catalogue name). Mini Newport
+ * is NOT here any more: the feed takes the same name as its page (#411 S1).
  */
 export const FEED_ONLY_TITLE_NAMES: Readonly<Record<string, string>> = {
-  'mini-newport-with-mattress': 'Mini Newport Crib with Mattress',
   // Feed-only (page titles stay the catalogue names). These are not cribs;
-  // do not add "Crib" or "Madison". No builder prefix (same as #174).
+  // do not add "Crib" or "Madison". No builder prefix (same as #174). They
+  // agree with their pages.
   'changing-table-6-drawer': 'Changing Table - 6 Drawer',
   'nightstand-2-drawer': 'Nightstand - 2 Drawer',
 };

@@ -1,7 +1,7 @@
 import type { InventoryItem } from '@/types';
 import { getBrowsableProducts, getInventory } from './content';
 import { pickDefaultImage } from './images';
-import { variantLabel } from './labels';
+import { stainLabel, variantLabel } from './labels';
 import { toCents } from './format';
 import {
   BRAND_SITE_URL,
@@ -14,6 +14,7 @@ import {
 } from './seo';
 import { variantHref } from './variants';
 import { FEED_TITLE_NAMES } from './product-title';
+import { PAGE_H1_NAMES } from './first-recs';
 
 export { FEED_TITLE_NAMES } from './product-title';
 
@@ -147,8 +148,19 @@ export function itemPriceDollars(item: InventoryItem): number {
   return item.basePrice + (stain?.priceAddition || 0);
 }
 
+/**
+ * The product name the feed shows. It comes from the same source the page's
+ * <title>, H1 and JSON-LD name use (PAGE_H1_NAMES, then the typed names), so
+ * the feed says what the page says (#411 S1). Feed-only names remain for the
+ * Fisher changing table and nightstand, which agree with their pages.
+ */
+export function feedProductName(item: InventoryItem): string | undefined {
+  if (!item.slug) return undefined;
+  return PAGE_H1_NAMES[item.slug] ?? FEED_TITLE_NAMES[item.slug];
+}
+
 function itemTitle(item: InventoryItem): string {
-  const typed = item.slug ? FEED_TITLE_NAMES[item.slug] : undefined;
+  const typed = feedProductName(item);
   const name = typed ?? item.productName;
   const base = typed ?? stripSiteSuffix(item.title || item.productName);
   if (item.variantType === 'none') return base;
@@ -170,15 +182,35 @@ export function itemProductHighlights(item: InventoryItem): string[] {
 }
 
 /**
- * `g:color`: the finish, for an item that IS one finish (a `finish` variant -
- * "Newport Crib in Carbon"). A `wood` item (the Fisher cribs) is sold in a
- * finish the customer picks at order time, and a `none` item has no colour
- * choice on the site, so neither gets a colour it does not have.
+ * `g:color`: the finish the page shows for this item.
+ *
+ * - A `finish` item IS one finish ("Newport Crib in Carbon").
+ * - A `wood` item (the six Fisher cribs) is sold in a stain the customer
+ *   picks on the page. The page opens on the first in-stock stain ("Selected:
+ *   Brown Maple • Antique Slate"), and the feed's main image is that stain's
+ *   photo (pickDefaultImage), so the colour is that stain (#411 S2). It is
+ *   only emitted when the main image IS that stain's own photo; otherwise the
+ *   item stays blank rather than name a colour the photo does not show.
+ * - A `none` item has no colour choice on the site, so no colour.
  */
 export function itemColor(item: InventoryItem): string | null {
+  if (item.variantType === 'wood') return defaultStainName(item);
   if (item.variantType !== 'finish') return null;
   const label = variantLabel(item.wood, '');
   return label || null;
+}
+
+/** The stain a `wood` page opens on: the first in-stock one, as `load()` picks it. */
+export function defaultStain(item: InventoryItem) {
+  return item.stains.find(s => s.inStock !== false) ?? item.stains[0];
+}
+
+function defaultStainName(item: InventoryItem): string | null {
+  const stain = defaultStain(item);
+  if (!stain?.name || !stain.image) return null;
+  // The main feed image must be this stain's own photo.
+  if (pickDefaultImage(item.stains) !== stain.image) return null;
+  return stainLabel(stain.name) || null;
 }
 
 /**
@@ -245,9 +277,28 @@ function itemDescription(item: InventoryItem): string {
   return raw.replace(/\s+/g, ' ').trim().slice(0, 5000);
 }
 
-function itemLink(item: InventoryItem): string {
+/**
+ * `g:link`. The default configuration (the one the base page renders) links
+ * to the base product URL, which is the URL the sitemap and `rel=canonical`
+ * use (#411 S3); other finishes keep their finish URL. Always on the brand
+ * host (brandUrl), whatever NEXT_PUBLIC_SITE_URL / the deployment host is.
+ */
+export function itemLink(item: InventoryItem, isDefault = false): string {
+  if (isDefault) return brandUrl(variantHref(item.slug ?? '', null));
   const wood = item.variantType === 'none' ? null : item.wood;
   return brandUrl(variantHref(item.slug ?? '', wood));
+}
+
+/** First configuration of each product, in inventory order: what the base page renders. */
+export function defaultConfigurations(inventory: InventoryItem[]): Set<InventoryItem> {
+  const seen = new Set<string>();
+  const out = new Set<InventoryItem>();
+  for (const item of inventory) {
+    if (!item.slug || seen.has(item.slug)) continue;
+    seen.add(item.slug);
+    out.add(item);
+  }
+  return out;
 }
 
 function isInStock(item: InventoryItem): boolean {
@@ -269,7 +320,7 @@ export function feedItems(inventory: InventoryItem[]): InventoryItem[] {
   });
 }
 
-function renderItem(item: InventoryItem): string {
+function renderItem(item: InventoryItem, isDefault: boolean): string {
   const sku = item.sku;
   const brand = sku ? builderBrand(sku) : null;
   const image = pickDefaultImage(item.stains);
@@ -295,7 +346,7 @@ function renderItem(item: InventoryItem): string {
     el('g:item_group_id', itemGroupId(sku)),
     el('g:title', itemTitle(item)),
     el('g:description', itemDescription(item)),
-    el('g:link', itemLink(item)),
+    el('g:link', itemLink(item, isDefault)),
     el('g:image_link', brandUrl(image)),
     ...additionalImages(item).map(url => el('g:additional_image_link', url)),
     el('g:price', price),
@@ -318,7 +369,8 @@ function renderItem(item: InventoryItem): string {
 
 export function merchantFeedXml(inventory: InventoryItem[] = browsableInventory()): string {
   const items = feedItems(inventory);
-  const body = items.map(renderItem).join('\n');
+  const defaults = defaultConfigurations(inventory);
+  const body = items.map(item => renderItem(item, defaults.has(item))).join('\n');
   return (
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n` +
