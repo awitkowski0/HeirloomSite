@@ -28,9 +28,9 @@ export default function Footer() {
               <a href={`mailto:${PUBLISHED_EMAIL}`}>{PUBLISHED_EMAIL}</a>
             </p>
             <p className="text-on-surface-variant footer-contact footer-warehouse">
-              {WAREHOUSE_FOOTER_LINE.split('contact us')[0]}
-              <Link href="/contact">contact us</Link>
-              {WAREHOUSE_FOOTER_LINE.split('contact us')[1]}
+              {WAREHOUSE_FOOTER_LINE.split('Contact us')[0]}
+              <Link href="/contact">Contact us</Link>
+              {WAREHOUSE_FOOTER_LINE.split('Contact us')[1]}
             </p>
             {INSTAGRAM_URL ? (
               <p className="body-md text-on-surface-variant footer-social">

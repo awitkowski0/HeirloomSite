@@ -15,7 +15,7 @@ export const SERVICE_AREA_LINE =
 
 /** Approved footer replacement (#269 / 7064327144), with Phil t2475u Dec 3 edits. */
 export const WAREHOUSE_FOOTER_LINE =
-  'Warehouse: 4651 A Hanoverville Rd, Bethlehem, PA 18020. We deliver in Pennsylvania, New Jersey, and Maryland. For other delivery areas, contact us for details.';
+  'Warehouse: 4651 A Hanoverville Rd, Bethlehem, PA 18020. We ship to Pennsylvania, New Jersey, and Maryland. Contact us for shipping to other states.';
 
 /**
  * One family-owned line added to the existing footer tagline (Phil t2095u:
