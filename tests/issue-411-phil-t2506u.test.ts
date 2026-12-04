@@ -130,3 +130,57 @@ test('content rules: PA/NJ/MD only, no banned words, no new claims in the added 
   assert.doesNotMatch(xml, /<g:shipping>/);
   assert.doesNotMatch(xml, /<g:product_highlight>[^<]*\$/);
 });
+
+// ---- Round 3: Phil "needs alignment everywhere" (t2506u), CoS Dec 4 1:58 PM ET ----
+import { readdirSync } from 'node:fs';
+import { organizationJsonLd } from '../src/lib/seo';
+import { SHARED_PRODUCT_HIGHLIGHTS } from '../src/lib/merchant-feed';
+import { getCollectionIntro } from '../src/lib/collection-intros';
+
+function srcFiles(dir: string): string[] {
+  const out: string[] = [];
+  for (const e of readdirSync(resolve(root, dir), { withFileTypes: true })) {
+    const rel = `${dir}/${e.name}`;
+    if (e.isDirectory()) out.push(...srcFiles(rel));
+    else if (/\.(tsx?|json)$/.test(e.name)) out.push(rel);
+  }
+  return out;
+}
+
+test('alignment everywhere: the old "We deliver in ..." delivery-area sentence is gone from src', () => {
+  const hits = srcFiles('src')
+    .filter(f => !f.endsWith('search-docs.json'))
+    .filter(f => /We deliver in|we deliver in/.test(read(f).replace(/\s+/g, ' ')));
+  assert.deepEqual(hits, []);
+});
+
+test('alignment everywhere: page list carries the one sentence (with a relative /contact link where HTML allows)', () => {
+  for (const f of ['src/app/timeline/page.tsx', 'src/app/faq/page.tsx', 'src/app/about-heirloom/page.tsx']) {
+    const flat = visible(f);
+    assert.ok(flat.includes('We ship to Pennsylvania, New Jersey, and Maryland.'), f);
+    assert.match(read(f), /<Link href="\/contact" className="doc-link">Contact us<\/Link>/, f);
+  }
+  const contact = read('src/app/contact/page.tsx');
+  assert.match(contact, /<Link href="\/contact">Contact us<\/Link>/);
+  // Plain-text places: collection intro, home / cribs copy, Org JSON-LD, feed highlight.
+  const fc = getCollectionIntro('french-country')!;
+  assert.ok(fc.introParagraphs.join(' ').includes(AREA));
+  assert.ok(read('src/lib/s2a-home-cribs-copy.ts').split(AREA).length === 3, 'home and cribs intros carry the sentence once each');
+  const org = organizationJsonLd() as unknown as { description: string; areaServed: Array<{ name: string }> };
+  assert.ok(org.description.endsWith(AREA));
+  assert.deepEqual(org.areaServed.map(a => a.name), ['Pennsylvania', 'New Jersey', 'Maryland']);
+  assert.ok(SHARED_PRODUCT_HIGHLIGHTS.includes(AREA));
+});
+
+test('footer: #158 footer change folded in: no "This is our warehouse" sentence, street kept, smaller footer-warehouse style, nothing else from #158', () => {
+  assert.doesNotMatch(WAREHOUSE_FOOTER_LINE, /This is our warehouse|not a showroom/);
+  assert.equal(
+    WAREHOUSE_FOOTER_LINE,
+    `Warehouse: 4651 A Hanoverville Rd, Bethlehem, PA 18020. ${AREA}`,
+  );
+  const footer = read('src/components/layout/Footer.tsx');
+  assert.ok(footer.includes('footer-contact footer-warehouse'));
+  assert.match(read('src/app/globals.css'), /\.footer-warehouse \{[^}]*font-size: 13px;/);
+  // Not brought over from #158: family-owned line, BrandLogo.
+  assert.doesNotMatch(footer, /FOOTER_FAMILY_OWNED_LINE|BrandLogo/);
+});

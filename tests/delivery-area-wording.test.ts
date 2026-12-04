@@ -26,9 +26,9 @@ function pageText(rel: string): string {
 const EXPECTED: Array<[string, string]> = [
   // Phil t2506u (Dec 4): one delivery-area sentence on /shipping; the Newark ZIP note is kept.
   ['shipping', 'We ship to Pennsylvania, New Jersey, and Maryland. Contact us for shipping to other states. Delivery to some Newark, NJ ZIP codes is quoted individually.'],
-  ['faq', 'We deliver in Pennsylvania, New Jersey and Maryland. Delivery to some Newark, NJ ZIP codes is quoted individually. Once you enter your state and ZIP at checkout, you\u2019ll see your delivery options and the charge. If your ZIP needs a quote, checkout will ask you to contact us. See Delivery.'],
-  ['timeline', 'We deliver in Pennsylvania, New Jersey and Maryland. Delivery to some Newark, NJ ZIP codes is quoted individually.'],
-  ['timeline', 'Delivery ZIP code: we deliver in Pennsylvania, New Jersey and Maryland, and some Newark, NJ ZIP codes are quoted individually.'],
+  ['faq', 'We ship to Pennsylvania, New Jersey, and Maryland. Contact us for shipping to other states. Delivery to some Newark, NJ ZIP codes is quoted individually. Once you enter your state and ZIP at checkout, you\u2019ll see your delivery options and the charge. If your ZIP needs a quote, checkout will ask you to contact us. See Delivery.'],
+  ['timeline', 'We ship to Pennsylvania, New Jersey, and Maryland. Contact us for shipping to other states. Delivery to some Newark, NJ ZIP codes is quoted individually.'],
+  ['timeline', 'Delivery ZIP code: We ship to Pennsylvania, New Jersey, and Maryland. Contact us for shipping to other states. Some Newark, NJ ZIP codes are quoted individually.'],
 ];
 
 // /how-conversion-works is not checked: its delivery area moves to the Delivery page in #128.

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import ContactPageForm from '@/components/contact/ContactPageForm';
 import { SUPPORT_INBOX } from '@/lib/email';
+import Link from 'next/link';
 import { PUBLISHED_PHONE, SERVICE_AREA_LINE } from '@/lib/published-contact';
 import { DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_URL } from '@/lib/seo';
 
@@ -56,7 +57,11 @@ export default function ContactPage() {
         </div>
       </dl>
 
-      <p className="body-md text-on-surface-variant">{SERVICE_AREA_LINE}</p>
+      <p className="body-md text-on-surface-variant">
+        {SERVICE_AREA_LINE.split('Contact us')[0]}
+        <Link href="/contact">Contact us</Link>
+        {SERVICE_AREA_LINE.split('Contact us')[1]}
+      </p>
       <p className="body-md text-on-surface-variant">
         <a href="#contact-us-form">Contact Us</a>
         {' — use the form below to send us a message.'}

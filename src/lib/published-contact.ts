@@ -10,11 +10,11 @@ export const PUBLISHED_EMAIL = 'HeirloomCribs.Care@HeirloomCribsandMore.com';
 
 /** Approved footer replacement (#269 / 7064327144). Includes the delivery sentence. */
 export const WAREHOUSE_FOOTER_LINE =
-  "Warehouse: 4651 A Hanoverville Rd, Bethlehem, PA 18020. This is our warehouse, not a showroom, and we don't offer walk-in shopping or pickup. We ship to Pennsylvania, New Jersey, and Maryland. Contact us for shipping to other states.";
+  "Warehouse: 4651 A Hanoverville Rd, Bethlehem, PA 18020. We ship to Pennsylvania, New Jersey, and Maryland. Contact us for shipping to other states.";
 
-/** Existing /shipping service-area sentence (no street). Kept for /contact. */
+/** Service-area sentence for /contact (no street). Same as the one delivery-area sentence (Phil t2506u). */
 export const SERVICE_AREA_LINE =
-  'We deliver in Pennsylvania, New Jersey and Maryland.';
+  'We ship to Pennsylvania, New Jersey, and Maryland. Contact us for shipping to other states.';
 
 /** Public Instagram profile. Used as a footer link only. */
 export const INSTAGRAM_URL = 'https://www.instagram.com/heirloomcribs/';

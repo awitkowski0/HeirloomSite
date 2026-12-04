@@ -15,7 +15,7 @@ import { SERVICE_AREA_LINE } from '../src/lib/published-contact';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel: string) => readFileSync(resolve(root, rel), 'utf8');
 
-const SERVICE_AREA = 'We deliver in Pennsylvania, New Jersey and Maryland.';
+const SERVICE_AREA = 'We ship to Pennsylvania, New Jersey, and Maryland. Contact us for shipping to other states.';
 const SHIP_FROM = 'Orders ship from our warehouse in Bethlehem, Pennsylvania.';
 
 test('/contact reuses the service-area sentence, has no mailing address, and links to the form', () => {
@@ -31,7 +31,7 @@ test('/contact reuses the service-area sentence, has no mailing address, and lin
   assert.doesNotMatch(shipping, /4651|Hanoverville/);
   assert.doesNotMatch(returns, /4651|Hanoverville/);
   assert.ok(contact.includes('SERVICE_AREA_LINE'), 'service-area line not used on /contact');
-  assert.equal((contact.match(/SERVICE_AREA_LINE/g) ?? []).length, 2, 'service-area line should appear once in the import and once in the body');
+  assert.equal((contact.match(/SERVICE_AREA_LINE/g) ?? []).length, 3, 'service-area line should appear once in the import and twice in the body (split around the Contact us link)');
   assert.ok(contact.includes('href="#contact-us-form"'), '/contact must link to the Contact Us form');
   assert.doesNotMatch(contact, /4651|Hanoverville|WAREHOUSE_FOOTER_LINE/);
 });

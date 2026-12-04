@@ -26,7 +26,7 @@ export default function Footer() {
               {' · '}
               <a href={`mailto:${PUBLISHED_EMAIL}`}>{PUBLISHED_EMAIL}</a>
             </p>
-            <p className="body-md text-on-surface-variant footer-contact">
+            <p className="text-on-surface-variant footer-contact footer-warehouse">
               {WAREHOUSE_FOOTER_LINE.split(DELIVERY_AREA_CONTACT_TEXT)[0]}
               <Link href={DELIVERY_AREA_CONTACT_HREF}>{DELIVERY_AREA_CONTACT_TEXT}</Link>
               {WAREHOUSE_FOOTER_LINE.split(DELIVERY_AREA_CONTACT_TEXT)[1]}

@@ -128,7 +128,7 @@ export function organizationJsonLd(): JsonLd {
     url: SITE_URL,
     logo: absoluteUrl('/logo-wide.png'),
     description:
-      'Online retailer of hardwood nursery furniture. The Bethlehem location is a warehouse and fulfillment site and is not open to the public. No showroom or walk-in shopping. We deliver in Pennsylvania, New Jersey, and Maryland.',
+      'Online retailer of hardwood nursery furniture. The Bethlehem location is a warehouse and fulfillment site and is not open to the public. No showroom or walk-in shopping. We ship to Pennsylvania, New Jersey, and Maryland. Contact us for shipping to other states.',
     telephone: PUBLISHED_PHONE,
     email: PUBLISHED_EMAIL,
     address: {

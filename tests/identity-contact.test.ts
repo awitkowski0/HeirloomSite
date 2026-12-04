@@ -22,10 +22,10 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel: string) => readFileSync(resolve(root, rel), 'utf8');
 
 const WAREHOUSE_FOOTER =
-  "Warehouse: 4651 A Hanoverville Rd, Bethlehem, PA 18020. This is our warehouse, not a showroom, and we don't offer walk-in shopping or pickup. We ship to Pennsylvania, New Jersey, and Maryland. Contact us for shipping to other states.";
+  "Warehouse: 4651 A Hanoverville Rd, Bethlehem, PA 18020. We ship to Pennsylvania, New Jersey, and Maryland. Contact us for shipping to other states.";
 
 const JSON_LD_DESCRIPTION =
-  'Online retailer of hardwood nursery furniture. The Bethlehem location is a warehouse and fulfillment site and is not open to the public. No showroom or walk-in shopping. We deliver in Pennsylvania, New Jersey, and Maryland.';
+  'Online retailer of hardwood nursery furniture. The Bethlehem location is a warehouse and fulfillment site and is not open to the public. No showroom or walk-in shopping. We ship to Pennsylvania, New Jersey, and Maryland. Contact us for shipping to other states.';
 
 test('published contact values match the live /contact phone and email', () => {
   assert.equal(PUBLISHED_PHONE, '(484) 293-1840');
@@ -38,7 +38,7 @@ test('published contact values match the live /contact phone and email', () => {
   assert.equal(WAREHOUSE_FOOTER_LINE, WAREHOUSE_FOOTER);
   assert.equal(
     SERVICE_AREA_LINE,
-    'We deliver in Pennsylvania, New Jersey and Maryland.',
+    'We ship to Pennsylvania, New Jersey, and Maryland. Contact us for shipping to other states.',
   );
 });
 
