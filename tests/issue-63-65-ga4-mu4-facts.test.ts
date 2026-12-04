@@ -175,7 +175,8 @@ test('L-20261123-7: canonical host is the brand site; sitemap and feed are uncha
   assert.equal(urls.every(u => u.startsWith(String(SITE_URL))), true);
   assert.equal(urls.some(u => u.includes('vercel.app')), false);
   // Current origin/dev sitemap is the trimmed set from HS #170, plus later additions (guides).
-  assert.equal(urls.length, 77);
+  // #159 (stack 2/3) adds 10 builder-store URLs: /builders, /pick and 8 store shelves.
+  assert.equal(urls.length, 87);
   const inventory = getInventory();
   const xml = merchantFeedXml(inventory);
   assert.equal(feedItems(inventory).length, 136);
