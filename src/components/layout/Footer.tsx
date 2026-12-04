@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import CookieSettingsLink from '@/components/consent/CookieSettingsLink';
+import BrandLogo from './BrandLogo';
 import {
   FACEBOOK_URL,
+  FOOTER_FAMILY_OWNED_LINE,
   INSTAGRAM_URL,
   PUBLISHED_EMAIL,
   PUBLISHED_PHONE,
@@ -15,16 +17,21 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <span className="footer-brand">Heirloom Cribs &amp; More</span>
+            <BrandLogo className="footer-brand" />
             <p className="body-md text-on-surface-variant footer-tagline">
               Solid hardwood nursery furniture, made to order. Choose Curbside or White Glove delivery.
             </p>
+            <p className="body-md text-on-surface-variant footer-tagline">{FOOTER_FAMILY_OWNED_LINE}</p>
             <p className="body-md text-on-surface-variant footer-contact">
               <a href={`tel:${PUBLISHED_PHONE_TEL}`}>{PUBLISHED_PHONE}</a>
               {' · '}
               <a href={`mailto:${PUBLISHED_EMAIL}`}>{PUBLISHED_EMAIL}</a>
             </p>
-            <p className="body-md text-on-surface-variant footer-contact">{WAREHOUSE_FOOTER_LINE}</p>
+            <p className="text-on-surface-variant footer-contact footer-warehouse">
+              {WAREHOUSE_FOOTER_LINE.split('Contact us')[0]}
+              <Link href="/contact">Contact us</Link>
+              {WAREHOUSE_FOOTER_LINE.split('Contact us')[1]}
+            </p>
             {INSTAGRAM_URL ? (
               <p className="body-md text-on-surface-variant footer-social">
                 <a href={INSTAGRAM_URL} rel="me noopener noreferrer" target="_blank">
