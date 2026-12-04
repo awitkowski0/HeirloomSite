@@ -24,7 +24,8 @@ test('/contact reuses the service-area sentence, has no mailing address, and lin
   const returns = read('src/app/returns/page.tsx');
 
   assert.equal(SERVICE_AREA_LINE, SERVICE_AREA);
-  assert.ok(shipping.includes(SERVICE_AREA), 'service-area sentence missing from /shipping');
+  // Phil t2506u (Dec 4): /shipping carries the one new delivery-area sentence; /contact keeps SERVICE_AREA_LINE.
+  assert.ok(shipping.includes('We ship to Pennsylvania, New Jersey, and Maryland.'), 'delivery-area sentence missing from /shipping');
   assert.ok(shipping.includes(SHIP_FROM), 'city-only ship-from sentence missing from /shipping');
   assert.ok(returns.includes(SHIP_FROM), 'city-only ship-from sentence missing from /returns');
   assert.doesNotMatch(shipping, /4651|Hanoverville/);
