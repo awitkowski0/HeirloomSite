@@ -63,9 +63,9 @@ export default function TimelinePage() {
           <li>
             <strong>04 Delivered to Your Nursery.</strong> You choose Curbside (to the curb) or
             White Glove (into your home, with unpacking, assembly and placement). White Glove
-            includes up to 3 flights of stairs. We deliver in{' '}
-            <strong>Pennsylvania, New Jersey and Maryland</strong>. Delivery to some Newark, NJ ZIP
-            codes is quoted individually. See{' '}
+            includes up to 3 flights of stairs. We ship to Pennsylvania, New Jersey, and Maryland.{' '}
+            <Link href="/contact" className="doc-link">Contact us</Link> for shipping to other
+            states. Delivery to some Newark, NJ ZIP codes is quoted individually. See{' '}
             <Link href="/shipping" className="doc-link">Delivery</Link>.
           </li>
         </ol>
@@ -103,8 +103,9 @@ export default function TimelinePage() {
         <ol className="doc-list">
           <li>Preferred crib style (or a few you&rsquo;re comparing).</li>
           <li>Wood / stain ideas if you have them.</li>
-          <li>Delivery ZIP code: we deliver in Pennsylvania, New Jersey and Maryland, and some
-            Newark, NJ ZIP codes are quoted individually.</li>
+          <li>Delivery ZIP code: We ship to Pennsylvania, New Jersey, and Maryland.{' '}
+            <Link href="/contact" className="doc-link">Contact us</Link> for shipping to other
+            states. Some Newark, NJ ZIP codes are quoted individually.</li>
           <li>Ideal delivery window; a month is fine.</li>
           <li>What&rsquo;s included for your SKU (rails / conversion parts — check the product page;
             we&rsquo;ll confirm the kit list on the Confirm Order call).</li>

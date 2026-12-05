@@ -36,7 +36,7 @@ export const FRENCH_COUNTRY_INTRO: CollectionIntro = {
     'The French Country collection is made to order by Old Town Oak, a furniture business in Topeka, Indiana, that specializes in baby furniture. Its 13 pieces are designed to sit together in one room: two cribs, nine dressers, a chest and a nightstand.',
     'Choose a 4-in-1 convertible crib with a slat-style or panel-style front. Each converts from a crib to a toddler bed and a full-size bed, and its product page lists the conversion kits you can add to your order. The dressers include versions with a changing table top, a hutch top or a top mirror. Old Town Oak says: "Our dressers feature dovetail wood drawer boxes and full extension slides, all features that make sure our baby furniture will stand the test of time."',
     'On our site, French Country pieces are listed in brown maple. The cribs come in ten stains. Start with the crib, then add a dresser, chest or nightstand from the same collection.',
-    'Lead time is about 6 to 8 weeks, confirmed when you order. We deliver in Pennsylvania, New Jersey and Maryland. Shipping is charged based on your cart subtotal, and White Glove is the only delivery service that includes assembly.',
+    'Lead time is about 6 to 8 weeks, confirmed when you order. We ship to Pennsylvania, New Jersey, and Maryland. Contact us for shipping to other states. Shipping is charged based on your cart subtotal, and White Glove is the only delivery service that includes assembly.',
   ],
   links: [
     { label: 'More about Old Town Oak', href: '/builders/old-town-oak' },

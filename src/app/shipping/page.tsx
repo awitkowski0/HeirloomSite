@@ -24,8 +24,12 @@ export default function ShippingPage() {
       <section>
         <h2 className="headline-md">Where we deliver</h2>
         <p>
-          We deliver in Pennsylvania, New Jersey and Maryland. Delivery to some Newark, NJ ZIP codes
-          is quoted individually.
+          We ship to Pennsylvania, New Jersey, and Maryland.{' '}
+          <Link href="/contact" className="doc-link">
+            Contact us
+          </Link>{' '}
+          for shipping to other states. Delivery to some Newark, NJ ZIP codes is quoted
+          individually.
         </p>
       </section>
 
@@ -49,6 +53,11 @@ export default function ShippingPage() {
           <strong>White Glove:</strong> a two-person crew delivers into your home, unpacks,
           assembles, places each piece where you want it, and removes the packing materials. White
           Glove includes up to 3 flights of stairs.
+        </p>
+        <p>
+          White Glove is the only service that includes assembly. Assembly may not be available
+          everywhere our delivery partners go, because of local limits. Please contact us for full
+          shipping and delivery details before you order.
         </p>
       </section>
 

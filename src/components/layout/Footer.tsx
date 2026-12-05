@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import CookieSettingsLink from '@/components/consent/CookieSettingsLink';
 import {
+  DELIVERY_AREA_CONTACT_HREF,
+  DELIVERY_AREA_CONTACT_TEXT,
   FACEBOOK_URL,
   INSTAGRAM_URL,
   PUBLISHED_EMAIL,
@@ -24,7 +26,11 @@ export default function Footer() {
               {' · '}
               <a href={`mailto:${PUBLISHED_EMAIL}`}>{PUBLISHED_EMAIL}</a>
             </p>
-            <p className="body-md text-on-surface-variant footer-contact">{WAREHOUSE_FOOTER_LINE}</p>
+            <p className="text-on-surface-variant footer-contact footer-warehouse">
+              {WAREHOUSE_FOOTER_LINE.split(DELIVERY_AREA_CONTACT_TEXT)[0]}
+              <Link href={DELIVERY_AREA_CONTACT_HREF}>{DELIVERY_AREA_CONTACT_TEXT}</Link>
+              {WAREHOUSE_FOOTER_LINE.split(DELIVERY_AREA_CONTACT_TEXT)[1]}
+            </p>
             {INSTAGRAM_URL ? (
               <p className="body-md text-on-surface-variant footer-social">
                 <a href={INSTAGRAM_URL} rel="me noopener noreferrer" target="_blank">

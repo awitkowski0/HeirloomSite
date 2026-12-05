@@ -29,12 +29,11 @@ const read = (rel: string) => readFileSync(resolve(root, rel), 'utf8');
 const BRAND = 'https://heirloomcribsandmore.com';
 const CANONICAL_EMAIL = 'HeirloomCribs.Care@HeirloomCribsandMore.com';
 const WOMAN_OWNED = 'Heirloom Cribs & More is a woman-owned business.';
-const NEWARK =
-  'We deliver in Pennsylvania, New Jersey and Maryland. Delivery to some Newark, NJ ZIP codes is quoted individually.';
 
 test('#63 slice 3: /about-heirloom uses the canonical Newark, NJ sentence', () => {
   const src = read('src/app/about-heirloom/page.tsx');
-  assert.ok(src.includes(NEWARK));
+  // Phil t2506u: the delivery sentence is split around a relative /contact link.
+  assert.ok(src.includes("We ship to Pennsylvania, New Jersey, and Maryland. `}") && src.includes('>Contact us</Link>') && src.includes('for shipping to other states. Delivery to some Newark, NJ ZIP codes is quoted individually.'));
   assert.equal(src.includes('delivery to some ZIP codes in Newark is quoted individually'), false);
 });
 
