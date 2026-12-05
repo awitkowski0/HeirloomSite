@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import CookieSettingsLink from '@/components/consent/CookieSettingsLink';
+import { hasGuides } from '@/content/guides';
 import {
   DELIVERY_AREA_CONTACT_HREF,
   DELIVERY_AREA_CONTACT_TEXT,
@@ -87,6 +88,12 @@ export default function Footer() {
               <li>
                 <Link href="/guides/how-to-clean-a-wooden-crib">How to Clean a Wooden Crib</Link>
               </li>
+              {/* Only once at least one registry guide exists: until then /guides is a 404. */}
+              {hasGuides() ? (
+                <li>
+                  <Link href="/guides">All guides</Link>
+                </li>
+              ) : null}
             </ul>
           </div>
           {/*
