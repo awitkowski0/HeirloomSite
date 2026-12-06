@@ -79,7 +79,7 @@ export default function KidsComfortPage() {
         <section>
           <h2 className="headline-md">The organic finish</h2>
           {/* PHIL-LOOK: health claim. The quote below contains "non toxic", "100% VOC free" and "food safe" in the builder's words. Phil sees this before it ships. Never repeat these words in Heirloom's voice, the meta, headings, alt text, the feed, Instagram or ads. */}
-          <p>{`Kids Comfort offers an organic option it calls Kid's Comfort Organic. Kids Comfort's January 2023 catalog describes the finish this way:`}</p>
+          <p>{`Kids Comfort offers an organic option it calls Kids Comfort Organic. Kids Comfort's January 2023 catalog describes the finish this way:`}</p>
           <blockquote>
             <p>
               {`"Our Organic finish is a linseed oil derived from natural flaxseed. This product is non toxic, 100% VOC free, has no chemical driers, is non flammable, compostable, and environmentally & food safe. Two applications of this organic finish is hand rubbed onto raw wood, preserving the natural beauty and appearance of your furniture."`}
@@ -88,7 +88,7 @@ export default function KidsComfortPage() {
           <p>{`The same catalog explains the glue it uses:`}</p>
           <blockquote>
             <p>
-              {`"The glue used in assembling Kid's Comfort Organic products is not totally chemical free but it is water-based with a very low chemical content. The only reason we use this glue is lack of any organic wood glues. We are committed to upgrading as organic glues are developed."`}
+              {`"The glue used in assembling Kids Comfort Organic products is not totally chemical free but it is water-based with a very low chemical content. The only reason we use this glue is lack of any organic wood glues. We are committed to upgrading as organic glues are developed."`}
             </p>
             <cite>{`Kids Comfort catalog, January 2023`}</cite>
           </blockquote>

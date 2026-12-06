@@ -157,7 +157,7 @@ const BUILDER_QUOTES: { page: string; credit: string; quote: string }[] = [
 ];
 // Shown with the organic finish quote (Brand: always together). Not a safety claim on its own.
 const KC_GLUE =
-  "The glue used in assembling Kid's Comfort Organic products is not totally chemical free but it is water-based with a very low chemical content. The only reason we use this glue is lack of any organic wood glues. We are committed to upgrading as organic glues are developed.";
+  "The glue used in assembling Kids Comfort Organic products is not totally chemical free but it is water-based with a very low chemical content. The only reason we use this glue is lack of any organic wood glues. We are committed to upgrading as organic glues are developed.";
 
 const BUILDER_FRAMING = [
   "Safety and compliance, in Old Town Oak's words",
