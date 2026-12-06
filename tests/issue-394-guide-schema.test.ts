@@ -7,6 +7,7 @@ import {
   CONVERSION_FAQ,
   CONVERSION_HOWTO,
   FINISHES_FAQ,
+  GUIDE_MONEY_LEADS,
   GUIDE_MONEY_LINKS,
 } from '../src/lib/guide-schema';
 
@@ -89,6 +90,21 @@ test('each guide links in the body to the three money pages', () => {
     for (const l of GUIDE_MONEY_LINKS) {
       assert.match(body, new RegExp(`<a [^>]*href="${l.href}"[^>]*>${l.label.replace(/[()]/g, '\\$&')}</a>`), `${key} missing in-body link to ${l.href}`);
     }
+  }
+});
+
+test('Brand #394 comment 7450007905: all four guides use the /safety lead, verbatim', () => {
+  const p = pages();
+  const lead = 'See these pieces:';
+  assert.equal(GUIDE_MONEY_LEADS.care, lead);
+  assert.equal(GUIDE_MONEY_LEADS.finishes, lead);
+  assert.equal(GUIDE_MONEY_LEADS.safety, lead);
+  assert.equal(GUIDE_MONEY_LEADS.conversion, lead);
+  for (const key of ALL) {
+    assert.ok(visible(p[key]).includes(lead), `${key} missing lead`);
+    assert.ok(!visible(p[key]).includes('See the finishes on these pages:'));
+    assert.ok(!visible(p[key]).includes('See the finish choices on these pages:'));
+    assert.ok(!visible(p[key]).includes('See the conversion kits listed on these pages:'));
   }
 });
 

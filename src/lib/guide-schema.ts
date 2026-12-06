@@ -106,10 +106,14 @@ export const GUIDE_MONEY_LINKS: ReadonlyArray<{ label: string; href: string }> =
   { label: 'Hudson 4-in-1 Convertible Crib', href: '/product/hudson' },
 ];
 
-/** In-body lead-in per guide: it only points at pages; it makes no claim. */
+/** In-body lead-in per guide: it only points at pages; it makes no claim.
+ * Brand #394 comment 7450007905 (round 2): /care, /finishes and
+ * /how-conversion-works used leads that overclaimed finishes or kits on the
+ * French Country collection page. All four now use the /safety lead, verbatim.
+ */
 export const GUIDE_MONEY_LEADS = {
-  care: 'See the finishes on these pages:',
-  finishes: 'See the finish choices on these pages:',
+  care: 'See these pieces:',
+  finishes: 'See these pieces:',
   safety: 'See these pieces:',
-  conversion: 'See the conversion kits listed on these pages:',
+  conversion: 'See these pieces:',
 } as const;
