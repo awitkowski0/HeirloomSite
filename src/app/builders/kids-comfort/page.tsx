@@ -62,7 +62,7 @@ export default function KidsComfortPage() {
         <section>
           <h2 className="headline-md">From crib to teenager</h2>
           <p>
-            {`The cover of the Kids Comfort catalog puts the idea in one line: "Our transitional furniture will match your child's progressive growth phases, from baby… to toddler… to teenager."`}
+            {`Kids Comfort describes its cribs as built to grow with your child through each stage (Kids Comfort catalog).`}
           </p>
         </section>
 
@@ -85,13 +85,7 @@ export default function KidsComfortPage() {
               {`"Our Organic finish is a linseed oil derived from natural flaxseed. This product is non toxic, 100% VOC free, has no chemical driers, is non flammable, compostable, and environmentally & food safe. Two applications of this organic finish is hand rubbed onto raw wood, preserving the natural beauty and appearance of your furniture."`}
             </p>
           </blockquote>
-          <p>{`The same catalog explains the glue it uses:`}</p>
-          <blockquote>
-            <p>
-              {`"The glue used in assembling Kids Comfort Organic products is not totally chemical free but it is water-based with a very low chemical content. The only reason we use this glue is lack of any organic wood glues. We are committed to upgrading as organic glues are developed."`}
-            </p>
-            <cite>{`Kids Comfort catalog, January 2023`}</cite>
-          </blockquote>
+          <p>{`Kids Comfort's January 2023 catalog describes the glue on Kids Comfort Organic pieces as water-based, not fully chemical-free, and used only because an organic wood glue is not yet available (Kids Comfort catalog, January 2023).`}</p>
           <p>{Q.q7}</p>
         </section>
 

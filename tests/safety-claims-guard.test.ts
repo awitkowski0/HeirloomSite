@@ -155,9 +155,11 @@ const BUILDER_QUOTES: { page: string; credit: string; quote: string }[] = [
       'Our Organic finish is a linseed oil derived from natural flaxseed. This product is non toxic, 100% VOC free, has no chemical driers, is non flammable, compostable, and environmentally & food safe. Two applications of this organic finish is hand rubbed onto raw wood, preserving the natural beauty and appearance of your furniture.',
   },
 ];
-// Shown with the organic finish quote (Brand: always together). Not a safety claim on its own.
+// Shown with the organic finish quote (Brand: always together). Attributed
+// paraphrase, no quote marks: the NAME-2 typo fix had changed wording inside
+// the former catalog quote, which would have misquoted the builder.
 const KC_GLUE =
-  "The glue used in assembling Kids Comfort Organic products is not totally chemical free but it is water-based with a very low chemical content. The only reason we use this glue is lack of any organic wood glues. We are committed to upgrading as organic glues are developed.";
+  "Kids Comfort's January 2023 catalog describes the glue on Kids Comfort Organic pieces as water-based, not fully chemical-free, and used only because an organic wood glue is not yet available (Kids Comfort catalog, January 2023).";
 
 const BUILDER_FRAMING = [
   "Safety and compliance, in Old Town Oak's words",
@@ -198,7 +200,8 @@ test('builder pages: the six builder safety lines are verbatim and credited', ()
     }
   }
   const kc = readFileSync(resolve(root, 'src/app/builders/kids-comfort/page.tsx'), 'utf8');
-  assert.ok(kc.includes(`"${KC_GLUE}"`), 'KC glue disclosure must stay with the organic finish quote');
+  assert.ok(kc.includes(KC_GLUE), 'KC glue disclosure must stay with the organic finish quote');
+  assert.ok(!kc.includes(`"${KC_GLUE}"`), 'KC glue line is an attributed paraphrase, not a quoted sentence');
 });
 
 test('builder pages: no other safety/standards wording besides the allowlist', () => {
@@ -206,7 +209,7 @@ test('builder pages: no other safety/standards wording besides the allowlist', (
     let text = builderRenderedText(readFileSync(resolve(root, page), 'utf8'));
     const allowed = [
       ...BUILDER_QUOTES.filter(q => q.page === page).flatMap(q => [`${q.credit}"${q.quote}"`, `"${q.quote}"`, q.credit]),
-      `"${KC_GLUE}"`,
+      KC_GLUE,
       ...BUILDER_FRAMING,
     ].sort((a, b) => b.length - a.length);
     for (const a of allowed) text = text.split(a).join(' ');
