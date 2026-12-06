@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import GuideMoneyLinks from '@/components/guides/GuideMoneyLinks';
+import { GUIDE_MONEY_LEADS } from '@/lib/guide-schema';
 
 /*
  * IMPORTANT, for whoever maintains this page:
@@ -116,6 +118,7 @@ export default function SafetyPage() {
             See which rails come with each crib →
           </Link>
         </p>
+        <GuideMoneyLinks lead={GUIDE_MONEY_LEADS.safety} />
       </section>
 
       <hr className="doc-rule" />

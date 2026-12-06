@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import GuideMoneyLinks from '@/components/guides/GuideMoneyLinks';
+import { GUIDE_MONEY_LEADS } from '@/lib/guide-schema';
 
 
 export const metadata: Metadata = {
@@ -117,6 +119,7 @@ export default function CarePage() {
             Browse the collection →
           </Link>
         </p>
+        <GuideMoneyLinks lead={GUIDE_MONEY_LEADS.care} />
       </section>
     </div>
   );
