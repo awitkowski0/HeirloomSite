@@ -1,12 +1,89 @@
 [
   {
-    "variant": "Default Title",
-    "label": "Default  Title",
+    "variant": "Fruitwood",
+    "label": "Fruitwood",
     "stains": [
-      "Default"
+      "Fruitwood"
     ],
     "basePrice": 662,
     "sku": "FQP 112 Madison Nightstand 2 Drawer",
+    "dimensions": null,
+    "weight": null
+  },
+  {
+    "variant": "Seely",
+    "label": "Seely",
+    "stains": [
+      "Seely"
+    ],
+    "basePrice": 662,
+    "sku": "FQP-112MA-BrownMaple_OCS_100_Seely",
+    "dimensions": null,
+    "weight": null
+  },
+  {
+    "variant": "Washington",
+    "label": "Washington",
+    "stains": [
+      "Washington"
+    ],
+    "basePrice": 662,
+    "sku": "FQP-112MA-BrownMaple_OCS_100_Washington",
+    "dimensions": null,
+    "weight": null
+  },
+  {
+    "variant": "Provincial",
+    "label": "Provincial",
+    "stains": [
+      "Provincial"
+    ],
+    "basePrice": 662,
+    "sku": "FQP-112MA-BrownMaple_OCS_100_Provincial",
+    "dimensions": null,
+    "weight": null
+  },
+  {
+    "variant": "Harvest",
+    "label": "Harvest",
+    "stains": [
+      "Harvest"
+    ],
+    "basePrice": 662,
+    "sku": "FQP-112MA-BrownMaple_OCS_100_Harvest",
+    "dimensions": null,
+    "weight": null
+  },
+  {
+    "variant": "Antique Slate",
+    "label": "Antique Slate",
+    "stains": [
+      "Antique Slate"
+    ],
+    "basePrice": 662,
+    "sku": "FQP-112MA-BrownMaple_OCS_100_Antique Slate",
+    "dimensions": null,
+    "weight": null
+  },
+  {
+    "variant": "Smoke",
+    "label": "Smoke",
+    "stains": [
+      "Smoke"
+    ],
+    "basePrice": 662,
+    "sku": "FQP-112MA-BrownMaple_OCS_100_Smoke",
+    "dimensions": null,
+    "weight": null
+  },
+  {
+    "variant": "Driftwood",
+    "label": "Driftwood",
+    "stains": [
+      "Driftwood"
+    ],
+    "basePrice": 662,
+    "sku": "FQP-112MA-BrownMaple_OCS_100_Driftwood",
     "dimensions": null,
     "weight": null
   }

@@ -44,7 +44,7 @@ test('feed has no g:shipping rows (account-level Merchant Center carries rates a
   const inventory = getInventory();
   const xml = merchantFeedXml(inventory);
   const items = feedItems(inventory);
-  assert.equal(items.length, 136);
+  assert.equal(items.length, 145);
   assert.equal(xml.includes('<g:shipping>'), false);
   assert.equal(xml.includes('g:min_transit_time'), false);
   assert.equal(xml.includes('g:max_transit_time'), false);

@@ -69,7 +69,7 @@ test('no product title starts with a builder name', () => {
   const prefix = builderTitlePrefix();
   const xml = merchantFeedXml(getInventory());
   const titles = tags(xml, 'g:title');
-  assert.equal(titles.length, 136);
+  assert.equal(titles.length, 145);
   for (const title of titles) {
     assert.doesNotMatch(title, prefix, title);
   }

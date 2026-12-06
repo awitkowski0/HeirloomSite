@@ -67,6 +67,6 @@ test('checkoutProductForFeedId: unknown id resolves to null (-> 404)', () => {
 
 test('allFeedIds: the full feed set, unique', () => {
   const ids = allFeedIds();
-  assert.equal(ids.length, 136);
-  assert.equal(new Set(ids).size, 136);
+  assert.equal(ids.length, 145);
+  assert.equal(new Set(ids).size, 145);
 });

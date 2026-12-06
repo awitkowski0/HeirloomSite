@@ -183,10 +183,10 @@ test('Addison Natural and Hudson match the product-page price, URL, brand and ha
   assert.doesNotMatch(hudsonItem, /<g:shipping>/);
 });
 
-test('feed has 136 items, no g:shipping rows, and every item keeps builder handling times', () => {
+test('feed has 145 items, no g:shipping rows, and every item keeps builder handling times', () => {
   const xml = merchantFeedXml(getInventory());
   const items = xml.match(/<item>[\s\S]*?<\/item>/g) ?? [];
-  assert.equal(items.length, 136);
+  assert.equal(items.length, 145);
   assert.equal(xml.includes('<g:shipping>'), false);
   assert.equal(xml.includes('g:min_transit_time'), false);
   for (const item of items) {
@@ -198,8 +198,10 @@ test('feed has 136 items, no g:shipping rows, and every item keeps builder handl
   const oto = pairs.filter(p => p[0] === '30' && p[1] === '40').length;
   const fisher = pairs.filter(p => p[0] === '50' && p[1] === '70').length;
   assert.equal(oto, 117);
-  assert.equal(fisher, 19);
-  assert.equal(oto + fisher, 136);
+  const kc = pairs.filter(p => p[0] === '40' && p[1] === '40').length;
+  assert.equal(fisher, 26);
+  assert.equal(kc, 2);
+  assert.equal(oto + fisher + kc, 145);
 });
 
 test('Kids Comfort items pick up brand and handling from the builder table', () => {
@@ -251,7 +253,7 @@ test('every feed title names the product type and follows the OTO pattern (no bu
     'Changing Table - 6 Drawer',
   ]);
   assert.deepEqual(tags(itemWithId(xml, 'FQP 112 Madison Nightstand 2 Drawer'), 'g:title'), [
-    'Nightstand - 2 Drawer',
+    'Nightstand - 2 Drawer in Fruitwood',
   ]);
 });
 
@@ -336,7 +338,7 @@ test('every item has the four shared product highlights; only the two Fisher cas
     const id = tags(item, 'g:id')[0];
     if (id === 'FQP 107 Madison Changing Table 6 Drawer') {
       assert.deepEqual(bullets, [...shared, ...changingExtra]);
-    } else if (id === 'FQP 112 Madison Nightstand 2 Drawer') {
+    } else if (id === 'FQP 112 Madison Nightstand 2 Drawer' || id.startsWith('FQP-112MA-')) {
       assert.deepEqual(bullets, [...shared, ...nightExtra]);
     } else {
       assert.deepEqual(bullets, shared);

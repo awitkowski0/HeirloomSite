@@ -174,11 +174,11 @@ test('L-20261123-7: canonical host is the brand site; sitemap and feed are uncha
   assert.equal(urls.every(u => u.startsWith(String(SITE_URL))), true);
   assert.equal(urls.some(u => u.includes('vercel.app')), false);
   // Current origin/dev sitemap is the trimmed set from HS #170, plus later additions (guides).
-  assert.equal(urls.length, 77);
+  assert.equal(urls.length, 78);
   const inventory = getInventory();
   const xml = merchantFeedXml(inventory);
-  assert.equal(feedItems(inventory).length, 136);
-  assert.equal((xml.match(/<g:link>/g) ?? []).length, 136);
+  assert.equal(feedItems(inventory).length, 145);
+  assert.equal((xml.match(/<g:link>/g) ?? []).length, 145);
   assert.equal(xml.includes('vercel.app'), false);
 });
 

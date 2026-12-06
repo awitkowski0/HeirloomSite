@@ -44,7 +44,7 @@ test('#411 S1: the feed name comes from the same source as the page title/H1/JSO
   assert.equal(FEED_TITLE_NAMES['mini-newport-with-mattress'], undefined);
   const inventory = getInventory();
   const feed = items(merchantFeedXml(inventory));
-  assert.equal(feed.length, 136);
+  assert.equal(feed.length, 145);
   for (const item of feedItems(inventory)) {
     if (!item.slug) continue;
     const pageName = PAGE_H1_NAMES[item.slug] ?? productTitleName(item.slug, item.productName);
@@ -113,21 +113,21 @@ test('#411: "Mx" is the real supplier stain (103 MX) and is left exactly as the 
   assert.equal(one(mx!, 'g:link'), `${BRAND}/product/arched-top/mx`);
 });
 
-test('#411: ids are unchanged: 136 unique ids, and the space in "Antique Slate" is kept (checkout/Merchant key)', () => {
+test('#411: ids are unchanged: 145 unique ids (136 + 7 HSS-43 nightstand finishes + 2 Haven Slat Crib), and the space in "Antique Slate" is kept (checkout/Merchant key)', () => {
   const xml = merchantFeedXml(getInventory());
   const ids = tags(xml, 'g:id');
-  assert.equal(ids.length, 136);
-  assert.equal(new Set(ids).size, 136);
+  assert.equal(ids.length, 145);
+  assert.equal(new Set(ids).size, 145);
   assert.ok(ids.includes('FQP-201-BrownMaple_OCS_100_Antique Slate'));
-  assert.equal(tags(xml, 'g:item_group_id').length, 136);
+  assert.equal(tags(xml, 'g:item_group_id').length, 145);
 });
 
 test('#411 S3: each default configuration links to the base URL; all sitemap product URLs are feed links', () => {
   const inventory = getInventory();
   const xml = merchantFeedXml(inventory);
   const links = tags(xml, 'g:link');
-  assert.equal(links.length, 136);
-  assert.equal(new Set(links).size, 136, 'links stay unique');
+  assert.equal(links.length, 145);
+  assert.equal(new Set(links).size, 145, 'links stay unique');
   for (const l of links) assert.ok(l.startsWith(`${BRAND}/product/`), l);
 
   const productUrls = (sitemap() as Array<{ url: string }>)

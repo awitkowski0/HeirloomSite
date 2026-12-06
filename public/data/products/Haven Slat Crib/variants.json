@@ -1,0 +1,24 @@
+[
+  {
+    "variant": "Frost",
+    "label": "Frost",
+    "stains": [
+      "Frost"
+    ],
+    "basePrice": 2400,
+    "sku": "KC-JR-8402-BrownMaple_OCS_100_Frost",
+    "dimensions": null,
+    "weight": null
+  },
+  {
+    "variant": "Mx",
+    "label": "Mx",
+    "stains": [
+      "Mx"
+    ],
+    "basePrice": 2400,
+    "sku": "KC-JR-8402-BrownMaple_OCS_100_Mx",
+    "dimensions": null,
+    "weight": null
+  }
+]

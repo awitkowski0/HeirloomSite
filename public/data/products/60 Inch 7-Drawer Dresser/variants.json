@@ -1,0 +1,112 @@
+[
+  {
+    "variant": "Mx",
+    "label": "Mx",
+    "stains": [
+      "Mx"
+    ],
+    "basePrice": 0,
+    "sku": "FQP-121HA-BrownMaple_OCS_100_Mx",
+    "dimensions": null,
+    "weight": null
+  },
+  {
+    "variant": "Fruitwood",
+    "label": "Fruitwood",
+    "stains": [
+      "Fruitwood"
+    ],
+    "basePrice": 0,
+    "sku": "FQP-121HA-BrownMaple_OCS_100_Fruitwood",
+    "dimensions": null,
+    "weight": null
+  },
+  {
+    "variant": "Seely",
+    "label": "Seely",
+    "stains": [
+      "Seely"
+    ],
+    "basePrice": 0,
+    "sku": "FQP-121HA-BrownMaple_OCS_100_Seely",
+    "dimensions": null,
+    "weight": null
+  },
+  {
+    "variant": "Washington",
+    "label": "Washington",
+    "stains": [
+      "Washington"
+    ],
+    "basePrice": 0,
+    "sku": "FQP-121HA-BrownMaple_OCS_100_Washington",
+    "dimensions": null,
+    "weight": null
+  },
+  {
+    "variant": "Provincial",
+    "label": "Provincial",
+    "stains": [
+      "Provincial"
+    ],
+    "basePrice": 0,
+    "sku": "FQP-121HA-BrownMaple_OCS_100_Provincial",
+    "dimensions": null,
+    "weight": null
+  },
+  {
+    "variant": "Harvest",
+    "label": "Harvest",
+    "stains": [
+      "Harvest"
+    ],
+    "basePrice": 0,
+    "sku": "FQP-121HA-BrownMaple_OCS_100_Harvest",
+    "dimensions": null,
+    "weight": null
+  },
+  {
+    "variant": "Antique Slate",
+    "label": "Antique Slate",
+    "stains": [
+      "Antique Slate"
+    ],
+    "basePrice": 0,
+    "sku": "FQP-121HA-BrownMaple_OCS_100_Antique Slate",
+    "dimensions": null,
+    "weight": null
+  },
+  {
+    "variant": "Smoke",
+    "label": "Smoke",
+    "stains": [
+      "Smoke"
+    ],
+    "basePrice": 0,
+    "sku": "FQP-121HA-BrownMaple_OCS_100_Smoke",
+    "dimensions": null,
+    "weight": null
+  },
+  {
+    "variant": "Driftwood",
+    "label": "Driftwood",
+    "stains": [
+      "Driftwood"
+    ],
+    "basePrice": 0,
+    "sku": "FQP-121HA-BrownMaple_OCS_100_Driftwood",
+    "dimensions": null,
+    "weight": null
+  },
+  {
+    "variant": "Natural",
+    "label": "Natural",
+    "stains": [
+      "Natural"
+    ],
+    "basePrice": 0,
+    "sku": "FQP-121HA-BrownMaple_OCS_100_Natural",
+    "dimensions": null,
+    "weight": null
+  }
+]

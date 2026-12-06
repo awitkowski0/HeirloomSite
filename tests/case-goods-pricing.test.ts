@@ -66,7 +66,9 @@ for (const [name, sku, price, previous] of CASE_GOODS) {
     const inv = inventory.filter(r => r.productName === name);
     assert.ok(inv.length > 0, `${name} missing from inventory`);
     for (const r of inv) {
-      assert.equal(r.sku, sku, `${name} SKU`);
+      // HSS-43: the nightstand's approved finishes carry their own ids; the default keeps the old one.
+      if (name === 'Nightstand - 2 Drawer' && r.sku !== sku) assert.match(r.sku, /^FQP-112MA-BrownMaple_OCS_100_/, `${name} SKU`);
+      else assert.equal(r.sku, sku, `${name} SKU`);
       assert.equal(r.basePrice, price, `${name} page price`);
     }
     const rows = pricing.filter(r => r.productName === name);
