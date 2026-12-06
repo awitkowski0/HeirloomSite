@@ -76,7 +76,7 @@ export const FEED_PRODUCT_TYPE_COLLECTION: Readonly<Record<string, string>> = {
 
 /** Shared `g:product_highlight` bullets (S10). Used on every feed item. */
 export const SHARED_PRODUCT_HIGHLIGHTS: readonly string[] = [
-  'We ship to Pennsylvania, New Jersey, and Maryland. Contact us for shipping to other states.',
+  'We ship to PA, NJ and MD. Contact us for shipping in other states.',
   'Shipping is charged; the charge depends on the order total. Delivery is Curbside or White Glove in Pennsylvania, New Jersey and Maryland.',
   'Assembly comes only with White Glove.',
   'Made to order. Built after you order; we confirm your lead time when you order.',

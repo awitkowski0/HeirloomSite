@@ -24,11 +24,11 @@ export default function ShippingPage() {
       <section>
         <h2 className="headline-md">Where we deliver</h2>
         <p>
-          We ship to Pennsylvania, New Jersey, and Maryland.{' '}
+          We ship to PA, NJ and MD.{' '}
           <Link href="/contact" className="doc-link">
             Contact us
           </Link>{' '}
-          for shipping to other states. Delivery to some Newark, NJ ZIP codes is quoted
+          for shipping in other states. Delivery to some Newark, NJ ZIP codes is quoted
           individually.
         </p>
       </section>
