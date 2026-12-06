@@ -116,10 +116,9 @@ test('Brand #177 7379651299 after-strings, plus /faq; Kids Comfort growth line i
       'Hardwood nightstands and chests from the same collection as your crib.',
     ),
   );
-  // Out of scope for this slice (Brand 7379651299): Toys line stays as-is.
   assert.ok(
     taxonomy.includes(
-      'Wooden toys and play items chosen to match our crib and dresser finishes.',
+      'Wooden toys and play items chosen to coordinate with our crib and dresser finishes.',
     ),
   );
 
