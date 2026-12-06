@@ -28,7 +28,7 @@ export default function SearchResults() {
 
       {query && !loading && results.length === 0 && (
         <p className="body-lg gallery-empty">
-          Nothing matched that search. <Link href="/products">Browse all products</Link> instead.
+          No results for that search. <Link href="/products">Browse all products</Link> instead.
         </p>
       )}
 

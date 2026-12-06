@@ -92,7 +92,7 @@ test('changed product.json customer copy has no match/matching/to match', () => 
   assert.ok(westLakeToddler.includes('for the West Lake crib'));
 });
 
-test('Brand #177 7379651299 after-strings, plus /faq and the unchanged Kids Comfort catalog quote', () => {
+test('Brand #177 7379651299 after-strings, plus /faq; Kids Comfort growth line is a paraphrase', () => {
   const faq = read('src/app/faq/page.tsx');
   assert.ok(faq.includes('which finish to choose for your nursery'));
   assert.doesNotMatch(faq, BANNED);
@@ -116,17 +116,18 @@ test('Brand #177 7379651299 after-strings, plus /faq and the unchanged Kids Comf
       'Hardwood nightstands and chests from the same collection as your crib.',
     ),
   );
-  // Out of scope for this slice (Brand 7379651299): Toys line stays as-is.
   assert.ok(
     taxonomy.includes(
-      'Wooden toys and play items chosen to match our crib and dresser finishes.',
+      'Wooden toys and play items chosen to coordinate with our crib and dresser finishes.',
     ),
   );
 
   const kids = read('src/app/builders/kids-comfort/page.tsx');
   assert.ok(
     kids.includes(
-      "Our transitional furniture will match your child's progressive growth phases, from baby… to toddler… to teenager.",
+      'Kids Comfort describes its cribs as built to grow with your child through each stage (Kids Comfort catalog).',
     ),
   );
+  assert.doesNotMatch(kids, /will match your child's progressive growth phases/);
+  assert.doesNotMatch(kids, BANNED);
 });

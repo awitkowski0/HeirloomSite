@@ -221,7 +221,7 @@ test('#25 package strings are on /about-heirloom, with the #243 story-3 exceptio
   const deliveryHead =
     'Orders ship from our warehouse in Bethlehem, Pennsylvania, with our professional furniture delivery partner, blanket-wrapped and strapped in transit.';
   const deliveryTail =
-    'We ship to Pennsylvania, New Jersey, and Maryland. Contact us for shipping to other states. Delivery to some Newark, NJ ZIP codes is quoted individually.';
+    'We ship to PA, NJ and MD. Contact us for shipping in other states. Delivery to some Newark, NJ ZIP codes is quoted individually.';
   assert.ok(flat.includes(deliveryHead), 'missing delivery-intro first sentence');
   assert.ok(flat.includes(ABOUT_LOCATION_2), 'missing already-merged #59 no-showroom sentence');
   assert.ok(flat.includes(deliveryTail), 'missing delivery-intro area sentence');
