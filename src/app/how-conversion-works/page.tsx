@@ -1,6 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import BrandSketch from '@/components/marketing/BrandSketch';
+import GuideMoneyLinks from '@/components/guides/GuideMoneyLinks';
+import { faqPageJsonLd, jsonLdScript } from '@/lib/seo';
+import {
+  CONVERSION_FAQ,
+  CONVERSION_HOWTO,
+  GUIDE_MONEY_LEADS,
+  howToJsonLd,
+} from '@/lib/guide-schema';
 
 export const metadata: Metadata = {
   title: 'How Our 4-in-1 Conversion Works',
@@ -13,6 +21,27 @@ export const metadata: Metadata = {
 export default function ConversionPage() {
   return (
     <div className="container doc-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdScript(
+            howToJsonLd({
+              name: CONVERSION_HOWTO.name,
+              description: CONVERSION_HOWTO.description,
+              path: '/how-conversion-works',
+              steps: CONVERSION_HOWTO.steps,
+            })
+          ),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdScript(
+            faqPageJsonLd(CONVERSION_FAQ.map(e => ({ question: e.question, answerText: e.answer })))
+          ),
+        }}
+      />
       <p className="label-caps text-on-surface-variant">Owner&rsquo;s guide</p>
       <h1 className="headline-xl">How Our 4-in-1 Conversion Works</h1>
       <p className="body-lg doc-lede">
@@ -25,6 +54,7 @@ export default function ConversionPage() {
         crib. If anything is unclear, ask us before you order and we&rsquo;ll confirm which kits fit
         your model.
       </p>
+      <GuideMoneyLinks lead={GUIDE_MONEY_LEADS.conversion} />
 
       <div className="doc-sketches">
         <BrandSketch
@@ -101,29 +131,12 @@ export default function ConversionPage() {
       </section>
       <p>Check the product page for which kits fit your model.</p>
       <hr className="doc-rule" />
-      <section>
-        <h2 className="headline-md">Which mattress does each stage use?</h2>
-        <p>
-          Mattress sizes depend on the stage and the model. Follow your model&rsquo;s instructions for
-          each stage, or ask us and we&rsquo;ll confirm before you order.
-        </p>
-      </section>
-      <section>
-        <h2 className="headline-md">Are the conversion kits included?</h2>
-        <p>
-          It depends on the model. The product page lists the kits for each one, and you can add
-          them to your order. If you&rsquo;re unsure, ask us and we&rsquo;ll confirm exactly what comes
-          with your piece.
-        </p>
-      </section>
-      <section>
-        <h2 className="headline-md">Do I need to buy a new crib as my child grows?</h2>
-        <p>
-          That is the idea behind a 4-in-1: with the right kits, one crib can take you from the
-          nursery to a toddler bed and a full-size bed. Kits are made for specific models, so use
-          only the kit made for your model and follow its instructions.
-        </p>
-      </section>
+      {CONVERSION_FAQ.map(entry => (
+        <section key={entry.question}>
+          <h2 className="headline-md">{entry.question}</h2>
+          <p>{entry.answer}</p>
+        </section>
+      ))}
       <hr className="doc-rule" />
       <section>
         <h2 className="headline-md">How ordering works</h2>

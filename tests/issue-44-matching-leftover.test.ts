@@ -42,7 +42,8 @@ const CHANGED_PRODUCTS = [
 
 test('leftover guide pages use approved wording and have no match/matching/to match', () => {
   const care = read('src/app/care/page.tsx');
-  const finishes = read('src/app/finishes/page.tsx');
+  // #394: the two /finishes Q&As now live in guide-schema.ts (one source for page and FAQPage markup).
+  const finishes = read('src/app/finishes/page.tsx') + read('src/lib/guide-schema.ts');
   const timeline = read('src/app/timeline/page.tsx');
   const woods = read('src/app/woods-and-finishes/page.tsx');
 

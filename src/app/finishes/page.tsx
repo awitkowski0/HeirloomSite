@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import GuideMoneyLinks from '@/components/guides/GuideMoneyLinks';
+import { faqPageJsonLd, jsonLdScript } from '@/lib/seo';
+import { FINISHES_FAQ, GUIDE_MONEY_LEADS } from '@/lib/guide-schema';
 
 export const metadata: Metadata = {
   title: 'Finishes & Nursery Air Quality',
@@ -12,6 +15,14 @@ export const metadata: Metadata = {
 export default function FinishesPage() {
   return (
     <div className="container doc-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdScript(
+            faqPageJsonLd(FINISHES_FAQ.map(e => ({ question: e.question, answerText: e.answer })))
+          ),
+        }}
+      />
       <p className="label-caps text-on-surface-variant">Owner&rsquo;s guide</p>
       <h1 className="headline-xl">Finishes &amp; Nursery Air Quality</h1>
       <p className="body-lg doc-lede">
@@ -23,6 +34,7 @@ export default function FinishesPage() {
         Heirloom Cribs &amp; More is the <strong>reseller</strong>; independent builders make the
         hardwood case goods to order. We do not claim Heirloom applies the finish in our own factory.
       </p>
+      <GuideMoneyLinks lead={GUIDE_MONEY_LEADS.finishes} />
 
       <section>
         <h2 className="headline-md">Why emissions matter in a nursery</h2>
@@ -70,19 +82,12 @@ export default function FinishesPage() {
       </section>
       <section>
         <h2 className="headline-md">Practical questions</h2>
-        <h3>Are the finishes safe for a nursery?</h3>
-        <p>
-          Finishes vary by builder, so we don&rsquo;t make one blanket claim for all of them. Tell
-          us the model and finish you&rsquo;re considering and we&rsquo;ll point you to that
-          builder&rsquo;s own documentation — especially if your child has a sensitivity.
-        </p>
-        <h3>Can I choose wood species and stain?</h3>
-        <p>
-          Yes. Most cribs offer hardwood and stain options on the product page. Pick the silhouette
-          first; the wood and the stain follow. Stain samples on product pages are photographs of the
-          actual finish on the actual wood. Already have a piece in the room? Ask us before
-          ordering.
-        </p>
+        {FINISHES_FAQ.map(entry => (
+          <div key={entry.question}>
+            <h3>{entry.question}</h3>
+            <p>{entry.answer}</p>
+          </div>
+        ))}
       </section>
       <section>
         <h2 className="headline-md">How to evaluate finish and emissions claims</h2>
