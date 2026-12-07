@@ -13,11 +13,23 @@ import {
 } from '@/lib/seo';
 import { galleryImagesFor } from '@/lib/images';
 import { humanizeWood, stainLabel, variantLabel } from '@/lib/labels';
-import { resolveVariant, variantPathsFor, variantHref } from '@/lib/variants';
+import { resolveVariant, variantPathsFor, variantHref, productCanonicalPath } from '@/lib/variants';
+import { TYPED_TITLE_NAMES, productTitleName } from '@/lib/product-title';
+import {
+  DESCRIPTION_LINKS,
+  PAGE_BASE_TITLES,
+  PAGE_H1_NAMES,
+  SUMMARY_BY_SLUG,
+  hasFirstRecsLinks,
+} from '@/lib/first-recs';
+import ProductGuideLinks from '@/components/product/ProductGuideLinks';
 import ProductConfigurator from '@/components/product/ProductConfigurator';
+import ProductFactBlock from '@/components/product/ProductFactBlock';
+import { productFactLines } from '@/lib/product-fact-block';
 import VisibleProductGrid from '@/components/products/VisibleProductGrid';
 import RoomSection from '@/components/marketing/RoomSection';
 import { roomImagesFor } from '@/lib/room-images';
+import DraftMarker from '@/components/product/DraftMarker';
 import type { ReactNode } from 'react';
 
 // Unknown slugs - and unknown wood/finish segments - 404 instead of rendering
@@ -25,14 +37,14 @@ import type { ReactNode } from 'react';
 export const dynamicParams = false;
 
 /** Split body copy into paragraphs and auto-link standard phrases (same on every PDP). */
-function renderProductDescription(text: string): ReactNode {
+function renderProductDescription(text: string, slug?: string): ReactNode {
   const paragraphs = text
     .split(/\n\n+/)
     .map((p) => p.replace(/\s+/g, ' ').trim())
     .filter(Boolean);
 
   return paragraphs.map((para, i) => (
-    <p key={i}>{linkifyProductCopy(para)}</p>
+    <p key={i}>{linkifyProductCopy(para, slug)}</p>
   ));
 }
 
@@ -41,11 +53,12 @@ const LINK_RULES: { re: RegExp; href: string }[] = [
   { re: /Safety page/g, href: '/safety' },
 ];
 
-function linkifyProductCopy(text: string): ReactNode[] {
+function linkifyProductCopy(text: string, slug?: string): ReactNode[] {
   // Build match list of non-overlapping standard phrases
   type Hit = { start: number; end: number; href: string; label: string };
   const hits: Hit[] = [];
-  for (const { re, href } of LINK_RULES) {
+  const rules = [...LINK_RULES, ...((slug && DESCRIPTION_LINKS[slug]) || [])];
+  for (const { re, href } of rules) {
     re.lastIndex = 0;
     let m: RegExpExecArray | null;
     while ((m = re.exec(text)) !== null) {
@@ -83,11 +96,13 @@ type Params = { slug: string; variant: string[] };
 /**
  * Every product, every wood, and every finish that is distinct from its wood.
  *
- * ~800 pages rather than 73. The point is that a finish is a real URL a
- * crawler can index and a customer can send to someone: /product/bloomington
+ * ~800 pages rather than 73. A finish is a real URL a customer can send to
+ * someone and a Merchant <g:link> can land on: /product/bloomington
  * /cherry_wood/antique_slate renders that exact configuration in the server
  * HTML, instead of every finish sharing one URL behind a ?stain= parameter
- * applied after hydration.
+ * applied after hydration. For search, every variant page canonicalises to
+ * the base /product/<slug> (Pricing App #55), and only the base is in the
+ * sitemap.
  */
 export function generateStaticParams(): Params[] {
   const slugs = getAllProductSlugs();
@@ -142,10 +157,13 @@ export async function generateMetadata({
 
   const { product, resolved, stain } = data;
   const primary = product.configurations[0];
+  const displayName = PAGE_H1_NAMES[slug] ?? productTitleName(slug, product.productName);
 
   // Stored titles already end in "— Heirloom Cribs and More" (all 73 of them),
   // so the layout's "%s | Heirloom Cribs & More" template would double it.
-  const baseTitle = stripSiteSuffix(primary.title || product.productName);
+  // A typed name ("Arched Top Crib") wins over the stored title ("Arched
+  // Top"), so the base page's <title> and og:title match its H1.
+  const baseTitle = PAGE_BASE_TITLES[slug] ?? TYPED_TITLE_NAMES[slug] ?? stripSiteSuffix(primary.title || displayName);
   // Each variant gets its own title and description. Without that, 800 pages
   // would carry 73 distinct titles and read as duplicates.
   // variantLabel joins with a bullet for on-page display; a title tag reads
@@ -153,16 +171,18 @@ export async function generateMetadata({
   const variantName = resolved.wood
     ? variantLabel(resolved.wood, resolved.stain ?? '').replace(' • ', ', ')
     : '';
-  const title = variantName ? `${product.productName} in ${variantName}` : baseTitle;
+  const title = variantName ? `${displayName} in ${variantName}` : baseTitle;
 
   const description = resolved.wood
     ? truncate(
-        `${product.productName} in ${variantName}. ${primary.metaDescription || primary.description || ''}`,
+        `${displayName} in ${variantName}. ${primary.metaDescription || primary.description || ''}`,
         155
       )
     : truncate(primary.metaDescription || primary.description, 155);
 
-  const canonical = variantHref(slug, resolved.wood, resolved.stain);
+  // Search-index URL is the base product (Merchant GO 7118897871 guard 6).
+  // Variant title, description and images stay specific to this finish.
+  const canonical = productCanonicalPath(slug);
   const images = resolved.wood
     ? [stain?.gallery?.[0]?.url || stain?.image].filter((u): u is string => Boolean(u))
     : galleryImagesFor(product.configurations).slice(0, 4);
@@ -196,12 +216,16 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   const primary = product.configurations[0];
   const images = galleryImagesFor(product.configurations);
   const category = primary.category;
+  const displayName = PAGE_H1_NAMES[slug] ?? productTitleName(slug, product.productName);
+  const summary = SUMMARY_BY_SLUG[slug];
+
+  const factLines = productFactLines(product, data.config);
 
   const breadcrumb = [
     { name: 'Home', path: '/' },
     { name: 'Products', path: '/products' },
     ...(category ? [{ name: category, path: `/products/${categoryToSlug(category)}` }] : []),
-    { name: product.productName, path: `/product/${slug}` },
+    { name: displayName, path: `/product/${slug}` },
     ...(resolved.wood
       ? [
           {
@@ -231,8 +255,10 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
    * renders, at the price ProductConfigurator shows on first paint (the
    * resolved wood, the resolved finish when it is in stock, otherwise the
    * first in-stock finish - the same fallback the configurator applies), at
-   * this page's own canonical URL. A colour page names its colour and carries
-   * that colour's SKU, which is the feed's g:id for the same URL.
+   * this landing-page URL (the pre-selected variant). A colour page names its
+   * colour and carries that colour's SKU, which is the feed's g:id for the
+   * same URL. HTML rel=canonical may point at the base product; JSON-LD url
+   * and offers.url stay on this variant URL (Merchant GO 7118897871 guard 5).
    */
   const offer = (() => {
     const config = data.config;
@@ -250,7 +276,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
         ]
       : [];
     return {
-      name: variantName ? `${product.productName} in ${variantName}` : product.productName,
+      name: variantName ? `${displayName} in ${variantName}` : displayName,
       path: variantHref(slug, resolved.wood, resolved.stain),
       sku: config.sku ?? primary.sku,
       priceDollars: (Number(config.basePrice) || 0) + (Number(stain?.priceAddition) || 0),
@@ -290,6 +316,9 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
         dangerouslySetInnerHTML={{ __html: jsonLdScript(breadcrumbJsonLd(breadcrumb)) }}
       />
 
+      {/* Dev data only: a draft has no row in any production artifact. */}
+      {primary.draft && <DraftMarker slug={slug} />}
+
       <nav aria-label="Breadcrumb" className="breadcrumb">
         <ol>
           {breadcrumb.map((crumb, i) => (
@@ -316,25 +345,35 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
         below, and that work stays in the server component this way.
       */}
       <ProductConfigurator
-        productName={product.productName}
+        productName={displayName}
         configurations={product.configurations}
         slug={slug}
         title={
           /* The page's h1. It was previously an <h2 className="headline-xl">
              with no h1 anywhere on the page, so the visual hierarchy
              contradicted the semantic one. */
-          <h1 className="product-title">{product.productName}</h1>
+          <h1 className="product-title">{displayName}</h1>
         }
         description={
           primary.description ? (
             <div className="product-description">
-              {renderProductDescription(primary.description)}
+              {renderProductDescription(primary.description, slug)}
             </div>
           ) : null
         }
         initialWood={resolved.wood ?? data.config.wood}
         initialStain={resolved.stain}
       />
+
+      {summary && (
+        <section className="product-fact-block product-summary" aria-label="Summary">
+          <p className="product-fact-line">{linkifyProductCopy(summary, slug)}</p>
+        </section>
+      )}
+
+      <ProductFactBlock lines={factLines} />
+
+      {hasFirstRecsLinks(slug) && <ProductGuideLinks />}
 
       {/*
         Room photos of this piece, below the configurator and never in the

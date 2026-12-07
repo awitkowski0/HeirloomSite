@@ -9,6 +9,7 @@ import { initPostHog, capture } from '@/lib/posthog-client';
 import { resolveConsent } from '@/lib/consent';
 import ConsentBanner from '@/components/consent/ConsentBanner';
 import { metaTrack } from '@/lib/meta-pixel';
+import { ga4PageView } from '@/lib/ga4';
 import EmailCapturePopup from '@/components/marketing/EmailCapturePopup';
 
 /**
@@ -52,7 +53,11 @@ function PostHogPageView() {
 
     // App Router navigates client-side, so nothing reloads the pixel: every
     // route change after the first has to be reported by hand.
-    if (metaPageViewSent.current) metaTrack('PageView');
+    if (metaPageViewSent.current) {
+      metaTrack('PageView');
+      // Same rule for GA4: loadGa4() sends the first page_view itself.
+      ga4PageView();
+    }
     metaPageViewSent.current = true;
   }, [pathname, searchParams]);
 

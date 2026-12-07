@@ -1,8 +1,7 @@
 import type { InventoryItem } from '@/types';
 import { getBrowsableProducts, getInventory } from './content';
 import { pickDefaultImage } from './images';
-import { variantLabel } from './labels';
-import { SHIPPABLE_STATE_CODES, deliveryChargeFor, type ShippingMethodId } from './order-terms';
+import { stainLabel, variantLabel } from './labels';
 import { toCents } from './format';
 import {
   BRAND_SITE_URL,
@@ -14,6 +13,10 @@ import {
   stripSiteSuffix,
 } from './seo';
 import { variantHref } from './variants';
+import { FEED_TITLE_NAMES } from './product-title';
+import { PAGE_H1_NAMES } from './first-recs';
+
+export { FEED_TITLE_NAMES } from './product-title';
 
 /**
  * Google Merchant Center product feed.
@@ -55,24 +58,40 @@ export const GOOGLE_PRODUCT_CATEGORY: Readonly<Record<string, string>> = {
 };
 
 /**
- * Feed titles for the products whose catalogue name carries no product type.
- *
- * "Arched Top in Seely" and "Mission in Brown Maple" tell a shopper nothing
- * about what the item is. Every Fisher one here is a crib - each description
- * calls it a "Convertible Crib" / "Style Crib" - and leads with the builder:
- * "Fisher Arched Top Crib in Seely". The Mini Newport's own copy calls it
- * "this compact crib". Only the feed title changes; the product name, slug
- * and page title stay as they are, and the colour suffix is still appended.
+ * Feed-only third level for `g:product_type` (Pricing App #59 S10 / S9).
+ * Fisher crib styles have no `collection` in product.json (so the live feed
+ * was `Nursery Furniture > Cribs`). Do not set collection on the product
+ * records: that would change on-site collection pages. The two Fisher case
+ * goods stay at two levels (no Madison third level).
  */
-export const FEED_TITLE_NAMES: Readonly<Record<string, string>> = {
-  'arched-top': 'Fisher Arched Top Crib',
-  bloomington: 'Fisher Bloomington Crib',
-  darlington: 'Fisher Darlington Crib',
-  hudson: 'Fisher Hudson Crib',
-  mission: 'Fisher Mission Crib',
-  moyerton: 'Fisher Moyerton Crib',
-  princeton: 'Fisher Princeton Crib',
-  'mini-newport-with-mattress': 'Mini Newport Crib with Mattress',
+export const FEED_PRODUCT_TYPE_COLLECTION: Readonly<Record<string, string>> = {
+  'arched-top': 'Arched Top',
+  bloomington: 'Bloomington',
+  darlington: 'Darlington',
+  hudson: 'Hudson',
+  mission: 'Mission',
+  moyerton: 'Moyerton',
+  princeton: 'Princeton',
+};
+
+/** Shared `g:product_highlight` bullets (S10). Used on every feed item. */
+export const SHARED_PRODUCT_HIGHLIGHTS: readonly string[] = [
+  'We ship to PA, NJ and MD. Contact us for shipping in other states.',
+  'Shipping is charged; the charge depends on the order total. Delivery is Curbside or White Glove in Pennsylvania, New Jersey and Maryland.',
+  'Assembly comes only with White Glove.',
+  'Made to order. Built after you order; we confirm your lead time when you order.',
+];
+
+/** Extra sourced highlights, only for the two Fisher case goods (S10). */
+export const EXTRA_PRODUCT_HIGHLIGHTS: Readonly<Record<string, readonly string[]>> = {
+  'changing-table-6-drawer': [
+    'Six drawers.',
+    'It measures 50¼ inches wide, 21¼ inches deep and 33½ inches high.',
+  ],
+  'nightstand-2-drawer': [
+    'Two drawers with dovetail construction.',
+    'Solid Brown Maple hardwood.',
+  ],
 };
 
 /** Wood species the catalogue uses as a `wood` variant, as the site names them. */
@@ -129,8 +148,19 @@ export function itemPriceDollars(item: InventoryItem): number {
   return item.basePrice + (stain?.priceAddition || 0);
 }
 
+/**
+ * The product name the feed shows. It comes from the same source the page's
+ * <title>, H1 and JSON-LD name use (PAGE_H1_NAMES, then the typed names), so
+ * the feed says what the page says (#411 S1). Feed-only names remain for the
+ * Fisher changing table and nightstand, which agree with their pages.
+ */
+export function feedProductName(item: InventoryItem): string | undefined {
+  if (!item.slug) return undefined;
+  return PAGE_H1_NAMES[item.slug] ?? FEED_TITLE_NAMES[item.slug];
+}
+
 function itemTitle(item: InventoryItem): string {
-  const typed = item.slug ? FEED_TITLE_NAMES[item.slug] : undefined;
+  const typed = feedProductName(item);
   const name = typed ?? item.productName;
   const base = typed ?? stripSiteSuffix(item.title || item.productName);
   if (item.variantType === 'none') return base;
@@ -141,19 +171,46 @@ function itemTitle(item: InventoryItem): string {
 /** `g:product_type`: the site's own hierarchy - category, then collection. */
 export function itemProductType(item: InventoryItem): string | null {
   if (!item.category) return null;
-  return ['Nursery Furniture', item.category, item.collection].filter(Boolean).join(' > ');
+  const collection =
+    item.collection || (item.slug ? FEED_PRODUCT_TYPE_COLLECTION[item.slug] : undefined);
+  return ['Nursery Furniture', item.category, collection].filter(Boolean).join(' > ');
+}
+
+export function itemProductHighlights(item: InventoryItem): string[] {
+  const extra = item.slug ? EXTRA_PRODUCT_HIGHLIGHTS[item.slug] : undefined;
+  return [...SHARED_PRODUCT_HIGHLIGHTS, ...(extra ?? [])];
 }
 
 /**
- * `g:color`: the finish, for an item that IS one finish (a `finish` variant -
- * "Newport Crib in Carbon"). A `wood` item (the Fisher cribs) is sold in a
- * finish the customer picks at order time, and a `none` item has no colour
- * choice on the site, so neither gets a colour it does not have.
+ * `g:color`: the finish the page shows for this item.
+ *
+ * - A `finish` item IS one finish ("Newport Crib in Carbon").
+ * - A `wood` item (the six Fisher cribs) is sold in a stain the customer
+ *   picks on the page. The page opens on the first in-stock stain ("Selected:
+ *   Brown Maple • Antique Slate"), and the feed's main image is that stain's
+ *   photo (pickDefaultImage), so the colour is that stain (#411 S2). It is
+ *   only emitted when the main image IS that stain's own photo; otherwise the
+ *   item stays blank rather than name a colour the photo does not show.
+ * - A `none` item has no colour choice on the site, so no colour.
  */
 export function itemColor(item: InventoryItem): string | null {
+  if (item.variantType === 'wood') return defaultStainName(item);
   if (item.variantType !== 'finish') return null;
   const label = variantLabel(item.wood, '');
   return label || null;
+}
+
+/** The stain a `wood` page opens on: the first in-stock one, as `load()` picks it. */
+export function defaultStain(item: InventoryItem) {
+  return item.stains.find(s => s.inStock !== false) ?? item.stains[0];
+}
+
+function defaultStainName(item: InventoryItem): string | null {
+  const stain = defaultStain(item);
+  if (!stain?.name || !stain.image) return null;
+  // The main feed image must be this stain's own photo.
+  if (pickDefaultImage(item.stains) !== stain.image) return null;
+  return stainLabel(stain.name) || null;
 }
 
 /**
@@ -220,9 +277,28 @@ function itemDescription(item: InventoryItem): string {
   return raw.replace(/\s+/g, ' ').trim().slice(0, 5000);
 }
 
-function itemLink(item: InventoryItem): string {
+/**
+ * `g:link`. The default configuration (the one the base page renders) links
+ * to the base product URL, which is the URL the sitemap and `rel=canonical`
+ * use (#411 S3); other finishes keep their finish URL. Always on the brand
+ * host (brandUrl), whatever NEXT_PUBLIC_SITE_URL / the deployment host is.
+ */
+export function itemLink(item: InventoryItem, isDefault = false): string {
+  if (isDefault) return brandUrl(variantHref(item.slug ?? '', null));
   const wood = item.variantType === 'none' ? null : item.wood;
   return brandUrl(variantHref(item.slug ?? '', wood));
+}
+
+/** First configuration of each product, in inventory order: what the base page renders. */
+export function defaultConfigurations(inventory: InventoryItem[]): Set<InventoryItem> {
+  const seen = new Set<string>();
+  const out = new Set<InventoryItem>();
+  for (const item of inventory) {
+    if (!item.slug || seen.has(item.slug)) continue;
+    seen.add(item.slug);
+    out.add(item);
+  }
+  return out;
 }
 
 function isInStock(item: InventoryItem): boolean {
@@ -244,7 +320,7 @@ export function feedItems(inventory: InventoryItem[]): InventoryItem[] {
   });
 }
 
-function renderItem(item: InventoryItem): string {
+function renderItem(item: InventoryItem, isDefault: boolean): string {
   const sku = item.sku;
   const brand = sku ? builderBrand(sku) : null;
   const image = pickDefaultImage(item.stains);
@@ -253,26 +329,11 @@ function renderItem(item: InventoryItem): string {
   const priceCents = toCents(priceDollars);
   const price = merchantPrice(priceCents);
   const handling = handlingBusinessDays(sku);
-  // Both checkout services, at this item's Curbside / White Glove band.
-  // Google requires advertised shipping not to be lower than checkout.
-  const shippingServices: { name: string; method: ShippingMethodId }[] = [
-    { name: 'Curbside', method: 'threshold' },
-    { name: 'White Glove', method: 'white_glove' },
-  ];
-  const shippingBlocks = shippingServices
-    .flatMap(({ name, method }) => {
-      const shipping = merchantPrice(deliveryChargeFor(priceCents, method));
-      return SHIPPABLE_STATE_CODES.map(
-        region =>
-          `      <g:shipping>\n` +
-          `        <g:country>${xmlEscape('US')}</g:country>\n` +
-          `        <g:region>${xmlEscape(region)}</g:region>\n` +
-          `        <g:service>${xmlEscape(name)}</g:service>\n` +
-          `        <g:price>${xmlEscape(shipping)}</g:price>\n` +
-          `      </g:shipping>`
-      );
-    })
-    .join('\n');
+  // Option B step 2: do not emit <g:shipping> rows. Account-level Merchant
+  // Center shipping (Curbside + White Glove, PA/NJ/MD, transit 1–10) now
+  // carries the rates. Item-level handling stays on the feed so builder
+  // windows (OTO 30–40, KC 40–40, Fisher 50–70) still override the account
+  // fallback. See https://support.google.com/merchants/answer/12578516
 
   const category = item.category ? GOOGLE_PRODUCT_CATEGORY[item.category] : undefined;
   const productType = itemProductType(item);
@@ -285,7 +346,7 @@ function renderItem(item: InventoryItem): string {
     el('g:item_group_id', itemGroupId(sku)),
     el('g:title', itemTitle(item)),
     el('g:description', itemDescription(item)),
-    el('g:link', itemLink(item)),
+    el('g:link', itemLink(item, isDefault)),
     el('g:image_link', brandUrl(image)),
     ...additionalImages(item).map(url => el('g:additional_image_link', url)),
     el('g:price', price),
@@ -299,7 +360,7 @@ function renderItem(item: InventoryItem): string {
     ...(productType ? [el('g:product_type', productType)] : []),
     ...(color ? [el('g:color', color)] : []),
     ...(material ? [el('g:material', material)] : []),
-    shippingBlocks,
+    ...itemProductHighlights(item).map(h => el('g:product_highlight', h)),
     el('g:min_handling_time', String(handling.minValue)),
     el('g:max_handling_time', String(handling.maxValue)),
     '    </item>',
@@ -308,7 +369,8 @@ function renderItem(item: InventoryItem): string {
 
 export function merchantFeedXml(inventory: InventoryItem[] = browsableInventory()): string {
   const items = feedItems(inventory);
-  const body = items.map(renderItem).join('\n');
+  const defaults = defaultConfigurations(inventory);
+  const body = items.map(item => renderItem(item, defaults.has(item))).join('\n');
   return (
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n` +

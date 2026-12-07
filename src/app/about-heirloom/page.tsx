@@ -13,11 +13,14 @@ const Q: Record<string, string> = {
   q3WomanOwned: `Heirloom Cribs & More is a woman-owned business.`,
 };
 
-// 'Our story': Phil's own words (Q1), kept word for word from the #25 package.
+// 'Our story': Phil's own words (Q1) from the #25 package (6870905179).
+// Paragraph 3 uses "beautifully made" (HS a9a9bec, #243 consistency) in place of
+// the package wording that used the later-banned adjective; other paragraphs
+// stay word for word. The remaining gap is a one-line Phil decision via CoS.
 const OUR_STORY = [
   `When we found out we were going to become grandparents, we began searching for a crib for our first grandchild. We wanted something special: beautiful, well-made, and built to last for generations.`,
   `Twenty-eight years ago, when we were expecting our own daughter, we found a solid wood crib that became a cherished part of our family's story. As we searched for that same quality for our grandson, we realized how difficult it was to find heirloom-quality nursery furniture in the Lehigh Valley.`,
-  `That realization inspired us to create a place where families can find beautifully crafted, solid wood cribs designed to become part of their family's story.`,
+  `That realization inspired us to create a place where families can find beautifully made, solid wood cribs designed to become part of their family's story.`,
   `Because we believe a crib is more than just furniture. It's where memories begin, and we hope the pieces we offer will be treasured for generations to come.`,
   `Thank you for letting us be a small part of your family's story.`,
 ];
@@ -36,7 +39,7 @@ export default function AboutHeirloomPage() {
     <div className="container">
       <header className="builder-header">
         <div className="builder-header__text">
-          <p className="label-caps text-on-surface-variant">About Heirloom Cribs &amp; More</p>
+          <p className="label-caps text-on-surface-variant">About Us</p>
           <h1 className="headline-xl">One team from your first question to delivery day</h1>
           <p className="body-lg builder-header__sub">
             {`Heirloom Cribs & More sells cribs and nursery furniture made to order by independent builders, made in the U.S. by craftspeople. We take your order, answer your calls, send your invoice, schedule your delivery and sort out any damage with the builder and the carrier.`}
@@ -125,7 +128,9 @@ export default function AboutHeirloomPage() {
         <section>
           <h2 className="headline-md">Delivery</h2>
           <p>
-            {`Orders ship from our warehouse in Bethlehem, Pennsylvania, with our professional furniture delivery partner, blanket-wrapped and strapped in transit. The warehouse has no showroom, and our Nazareth office accepts mail only. We deliver in Pennsylvania, New Jersey and Maryland; delivery to some ZIP codes in Newark is quoted individually.`}
+            {`Orders ship from our warehouse in Bethlehem, Pennsylvania, with our professional furniture delivery partner, blanket-wrapped and strapped in transit. The warehouse has no showroom, and we don't offer walk-in visits. We ship to PA, NJ and MD. `}
+            <Link href="/contact" className="doc-link">Contact us</Link>
+            {` for shipping in other states. Delivery to some Newark, NJ ZIP codes is quoted individually.`}
           </p>
           <p>{`You choose one of two services:`}</p>
           <div className="builder-cards">
@@ -143,7 +148,7 @@ export default function AboutHeirloomPage() {
             </div>
           </div>
           <p>
-            {`Shipping is charged on every order, based on your cart subtotal. For orders under $2,500, Curbside is $175 and White Glove is $299. The full table is on our `}
+            {`Shipping is charged on every order. You choose Curbside or White Glove when you order. The charge for your order is shown at checkout. Details are on our `}
             <Link href="/shipping" className="doc-link">Delivery</Link>
             {` page.`}
           </p>

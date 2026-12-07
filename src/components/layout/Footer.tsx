@@ -1,11 +1,17 @@
 import Link from 'next/link';
 import CookieSettingsLink from '@/components/consent/CookieSettingsLink';
+import BrandLogo from './BrandLogo';
+import { hasGuides } from '@/content/guides';
 import {
-  MAIL_OFFICE_LINE,
+  DELIVERY_AREA_CONTACT_HREF,
+  DELIVERY_AREA_CONTACT_TEXT,
+  FACEBOOK_URL,
+  FOOTER_FAMILY_OWNED_LINE,
+  INSTAGRAM_URL,
   PUBLISHED_EMAIL,
   PUBLISHED_PHONE,
   PUBLISHED_PHONE_TEL,
-  SERVICE_AREA_LINE,
+  WAREHOUSE_FOOTER_LINE,
 } from '@/lib/published-contact';
 
 export default function Footer() {
@@ -14,17 +20,35 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <span className="footer-brand">Heirloom Cribs &amp; More</span>
+            <BrandLogo className="footer-brand" />
             <p className="body-md text-on-surface-variant footer-tagline">
               Solid hardwood nursery furniture, made to order. Choose Curbside or White Glove delivery.
             </p>
+            <p className="body-md text-on-surface-variant footer-tagline">{FOOTER_FAMILY_OWNED_LINE}</p>
             <p className="body-md text-on-surface-variant footer-contact">
               <a href={`tel:${PUBLISHED_PHONE_TEL}`}>{PUBLISHED_PHONE}</a>
               {' · '}
               <a href={`mailto:${PUBLISHED_EMAIL}`}>{PUBLISHED_EMAIL}</a>
             </p>
-            <p className="body-md text-on-surface-variant footer-contact">{MAIL_OFFICE_LINE}</p>
-            <p className="body-md text-on-surface-variant footer-contact">{SERVICE_AREA_LINE}</p>
+            <p className="text-on-surface-variant footer-contact footer-warehouse">
+              {WAREHOUSE_FOOTER_LINE.split(DELIVERY_AREA_CONTACT_TEXT)[0]}
+              <Link href={DELIVERY_AREA_CONTACT_HREF}>{DELIVERY_AREA_CONTACT_TEXT}</Link>
+              {WAREHOUSE_FOOTER_LINE.split(DELIVERY_AREA_CONTACT_TEXT)[1]}
+            </p>
+            {INSTAGRAM_URL ? (
+              <p className="body-md text-on-surface-variant footer-social">
+                <a href={INSTAGRAM_URL} rel="me noopener noreferrer" target="_blank">
+                  Instagram
+                </a>
+              </p>
+            ) : null}
+            {FACEBOOK_URL ? (
+              <p className="body-md text-on-surface-variant footer-social">
+                <a href={FACEBOOK_URL} rel="me noopener noreferrer" target="_blank">
+                  Facebook
+                </a>
+              </p>
+            ) : null}
           </div>
           <div>
             <h2 className="label-caps text-primary footer-heading">Shop</h2>
@@ -34,6 +58,12 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/products/cribs">Cribs</Link>
+              </li>
+              <li>
+                <Link href="/products/dressers-changing-tables">Changing tables</Link>
+              </li>
+              <li>
+                <Link href="/products/nightstands-storage">Night stands</Link>
               </li>
             </ul>
           </div>
@@ -64,6 +94,19 @@ export default function Footer() {
               <li>
                 <Link href="/timeline">Timeline</Link>
               </li>
+              <li>
+                <Link href="/guides/how-to-clean-a-wooden-crib">How to Clean a Wooden Crib</Link>
+              </li>
+              <li>
+                <Link href="/guides/are-convertible-cribs-worth-it">Are Convertible Cribs Worth It for Your Family?</Link>
+              </li>
+              {/* "All guides" once the /guides index has anything to list: a
+                  standalone repo page, a registry entry, or the preview sample. */}
+              {hasGuides() ? (
+                <li>
+                  <Link href="/guides">All guides</Link>
+                </li>
+              ) : null}
             </ul>
           </div>
           {/*
@@ -72,11 +115,11 @@ export default function Footer() {
             internal link is crawled once and then treated as an orphan.
           */}
           <div>
-            <h2 className="label-caps text-primary footer-heading">Our builders</h2>
+            <h2 className="label-caps text-primary footer-heading">
+              <Link href="/about-heirloom">About Us</Link>
+            </h2>
+            <p className="label-caps text-primary footer-subheading">About our builder</p>
             <ul className="footer-links">
-              <li>
-                <Link href="/about-heirloom">About Heirloom</Link>
-              </li>
               <li>
                 <Link href="/builders/old-town-oak">Old Town Oak</Link>
               </li>
@@ -84,7 +127,7 @@ export default function Footer() {
                 <Link href="/builders/fishers-quality-products">Fisher&rsquo;s Quality Products</Link>
               </li>
               <li>
-                <Link href="/builders/kids-comfort">Kid&rsquo;s Comfort</Link>
+                <Link href="/builders/kids-comfort">Kids Comfort</Link>
               </li>
             </ul>
           </div>

@@ -219,7 +219,7 @@ export function buildLook(picks: Picks, items: readonly ShopItem[]): Look {
     cribs = shape;
     if (prefs.foot === 'tapered') {
       notes.push(
-        `We don’t carry ${prefs.top === 'arched' ? 'a curved top' : 'that shape'} with tapered legs. These match your top and front, and they have straight posts.`,
+        `We don’t carry ${prefs.top === 'arched' ? 'a curved top' : 'that shape'} with tapered legs. These fit your top and front, and they have straight posts.`,
       );
     }
   }

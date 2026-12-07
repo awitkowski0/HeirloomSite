@@ -43,7 +43,7 @@ export default function TimelinePage() {
             <strong>01 Choose and Customize.</strong> Pick the silhouette first; hardwood and
             finish follow. Conversion kits for the toddler bed and full-size bed are listed on each
             product page. Most styles offer wood and stain options on the product page. If you&rsquo;re unsure
-            which finish will match your room, ask us before you place an order — share inspiration
+            which finish to choose for your nursery, ask us before you place an order — share inspiration
             photos through <Link href="/contact" className="doc-link">Get Personal Assistance</Link>.
           </li>
           <li>
@@ -63,9 +63,9 @@ export default function TimelinePage() {
           <li>
             <strong>04 Delivered to Your Nursery.</strong> You choose Curbside (to the curb) or
             White Glove (into your home, with unpacking, assembly and placement). White Glove
-            includes up to 3 flights of stairs. We deliver in{' '}
-            <strong>Pennsylvania, New Jersey and Maryland</strong>. Delivery to some Newark, NJ ZIP
-            codes is quoted individually. See{' '}
+            includes up to 3 flights of stairs. We ship to PA, NJ and MD.{' '}
+            <Link href="/contact" className="doc-link">Contact us</Link> for shipping in other
+            states. Delivery to some Newark, NJ ZIP codes is quoted individually. See{' '}
             <Link href="/shipping" className="doc-link">Delivery</Link>.
           </li>
         </ol>
@@ -103,8 +103,9 @@ export default function TimelinePage() {
         <ol className="doc-list">
           <li>Preferred crib style (or a few you&rsquo;re comparing).</li>
           <li>Wood / stain ideas if you have them.</li>
-          <li>Delivery ZIP code: we deliver in Pennsylvania, New Jersey and Maryland, and some
-            Newark, NJ ZIP codes are quoted individually.</li>
+          <li>Delivery ZIP code: We ship to PA, NJ and MD.{' '}
+            <Link href="/contact" className="doc-link">Contact us</Link> for shipping in other
+            states. Some Newark, NJ ZIP codes are quoted individually.</li>
           <li>Ideal delivery window; a month is fine.</li>
           <li>What&rsquo;s included for your SKU (rails / conversion parts — check the product page;
             we&rsquo;ll confirm the kit list on the Confirm Order call).</li>

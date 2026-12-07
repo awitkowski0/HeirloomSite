@@ -1,8 +1,8 @@
 import Link from 'next/link';
-/* The delivery title reads from order-terms (via delivery-line) so it can never
-   quote a different number from the checkout that charges it. */
+/* The delivery title names Curbside and White Glove only (no published dollar rates). */
 import { deliveryLineTitle } from '@/lib/delivery-line';
 import type { TwoStageNote } from '@/lib/mini-newport-conversion';
+import { ASSEMBLY_LOCAL_LIMITS_LINE } from '@/lib/published-contact';
 
 /*
  * The four questions a first-time buyer of a $2,500 crib from an unknown brand
@@ -25,7 +25,7 @@ const ASSURANCES: { icon: string; title: string; body: string; href?: string }[]
   {
     icon: 'local_shipping',
     title: deliveryLineTitle(),
-    body: 'The charge depends on your order total. Delivered by our trusted partners, one charge per order, chosen at checkout. No surprise freight bill on arrival.',
+    body: `The charge depends on your order total. Delivered by our trusted partners, one charge per order, chosen at checkout. No surprise freight bill on arrival. ${ASSEMBLY_LOCAL_LIMITS_LINE}`,
   },
   {
     icon: 'handyman',

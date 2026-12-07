@@ -1,10 +1,11 @@
 import type { MetadataRoute } from 'next';
-import { getBrowsableProducts, getTaxonomyNodes, getInventory } from '@/lib/content';
-import { variantPathsFor } from '@/lib/variants';
+import { getBrowsableProducts, getTaxonomyNodes } from '@/lib/content';
 import { getCollections } from '@/lib/collections';
 import { SITE_URL } from '@/lib/seo';
 import { BUILDERS } from '@/lib/builders';
 import { storeSections } from '@/lib/builder-stores';
+import { getAllGuides } from '@/lib/soro/guides';
+import { guideSitemapEntries } from '@/lib/guides';
 
 /**
  * Every indexable URL. Deliberately excludes /checkout and /search, which are
@@ -19,7 +20,9 @@ import { storeSections } from '@/lib/builder-stores';
  * signal back, stamp a real per-item date in scripts/build-data.mjs (source
  * file mtime) and read it here; do not reintroduce a build timestamp.
  */
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, changeFrequency: 'weekly', priority: 1 },
     { url: `${SITE_URL}/products`, changeFrequency: 'weekly', priority: 0.9 },
@@ -35,6 +38,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/finishes`, changeFrequency: 'yearly', priority: 0.5 },
     { url: `${SITE_URL}/timeline`, changeFrequency: 'yearly', priority: 0.5 },
     { url: `${SITE_URL}/safe-sleep`, changeFrequency: 'yearly', priority: 0.5 },
+    { url: `${SITE_URL}/guides/how-to-clean-a-wooden-crib`, changeFrequency: 'yearly', priority: 0.5 },
+    { url: `${SITE_URL}/guides/are-convertible-cribs-worth-it`, changeFrequency: 'yearly', priority: 0.5 },
     { url: `${SITE_URL}/contact`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE_URL}/about-heirloom`, changeFrequency: 'yearly', priority: 0.5 },
     { url: `${SITE_URL}/builders`, changeFrequency: 'monthly', priority: 0.5 },
@@ -49,6 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       })),
     ]),
     { url: `${SITE_URL}/woods-and-finishes`, changeFrequency: 'yearly', priority: 0.4 },
+    { url: `${SITE_URL}/privacy`, changeFrequency: 'yearly', priority: 0.3 },
   ];
 
   /*
@@ -64,21 +70,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   /*
-   * Products plus every wood and finish that has its own URL.
-   *
-   * A finish page is a distinct offer - its own image and its own price - so
-   * it is submitted rather than left for a crawler to find. Priority steps
-   * down with depth so the product page stays the one that ranks.
+   * Base product URLs only. Variant finish pages stay HTTP 200 and crawlable
+   * (Merchant Center <g:link> landing pages) but they set rel=canonical at
+   * the base product, so the sitemap lists the preferred Search URL (Pricing
+   * App #55, Merchant Conditional GO 7118897871).
    */
-  const inventory = getInventory();
-  const productRoutes: MetadataRoute.Sitemap = getBrowsableProducts().flatMap(p => {
-    const configurations = inventory.filter(i => i.slug === p.slug);
-    return variantPathsFor(configurations).map(variant => ({
-      url: `${SITE_URL}/product/${[p.slug, ...variant].join('/')}`,
-      changeFrequency: 'monthly' as const,
-      priority: variant.length === 0 ? 0.8 : variant.length === 1 ? 0.6 : 0.5,
-    }));
-  });
+  const productRoutes: MetadataRoute.Sitemap = getBrowsableProducts().map(p => ({
+    url: `${SITE_URL}/product/${p.slug}`,
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  }));
 
   const collectionRoutes: MetadataRoute.Sitemap = getCollections().map(c => ({
     url: `${SITE_URL}/collections/${c.slug}`,
@@ -86,5 +87,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...categoryRoutes, ...collectionRoutes, ...productRoutes];
+  /*
+   * Guides: nothing while the registry is empty, otherwise /guides plus one
+   * entry per article, each with its own dateModified as lastModified.
+   */
+  // Standalone repo guides (e.g. /guides/how-to-clean-a-wooden-crib) already
+  // sit in staticRoutes. Keep the first entry and drop the duplicate.
+  const seen = new Set(staticRoutes.map(e => e.url));
+  const guideRoutes = guideSitemapEntries(await getAllGuides()).filter(e => {
+    if (seen.has(e.url)) return false;
+    seen.add(e.url);
+    return true;
+  });
+
+  return [...staticRoutes, ...categoryRoutes, ...collectionRoutes, ...productRoutes, ...guideRoutes];
 }

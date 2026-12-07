@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
 import {
   getCollections,
@@ -6,6 +7,8 @@ import {
   getProductsInCollection,
   resolveLegacyCollectionSlug,
 } from '@/lib/collections';
+import { getCollectionIntro } from '@/lib/collection-intros';
+import { FEATURED_FRENCH_COUNTRY_CRIB } from '@/lib/first-recs';
 import { itemListJsonLd, breadcrumbJsonLd, jsonLdScript } from '@/lib/seo';
 import ShopBrowser from '@/components/shop/ShopBrowser';
 import { toShopItems } from '@/lib/shop';
@@ -28,6 +31,20 @@ export async function generateMetadata({
   const { collection: slug } = await params;
   const collection = getCollectionBySlug(slug);
   if (!collection) return { title: 'Collection not found', robots: { index: false } };
+
+  const intro = getCollectionIntro(slug);
+  if (intro) {
+    return {
+      title: { absolute: intro.title },
+      description: intro.metaDescription,
+      alternates: { canonical: `/collections/${slug}` },
+      openGraph: {
+        title: intro.title,
+        description: intro.metaDescription,
+        url: `/collections/${slug}`,
+      },
+    };
+  }
 
   const description =
     `The ${collection.name} collection: ${collection.count} pieces made to order by independent builders, ` +
@@ -59,6 +76,7 @@ export default async function CollectionPage({
   }
 
   const products = getProductsInCollection(collection.name);
+  const intro = getCollectionIntro(slug);
 
   return (
     <div className="container products-page">
@@ -82,11 +100,57 @@ export default async function CollectionPage({
       />
 
       <header className="page-header">
-        <h1 className="headline-lg text-primary">{collection.name}</h1>
-        <p className="body-lg text-on-surface-variant">
-          The full {collection.name} range — {collection.count} pieces designed to sit
-          together in one room.
-        </p>
+        <h1 className="headline-lg text-primary">{intro ? intro.h1 : collection.name}</h1>
+        {intro ? (
+          <div className="collection-intro">
+            {intro.introParagraphs.map(paragraph => (
+              <p key={paragraph.slice(0, 48)} className="body-lg text-on-surface-variant">
+                {paragraph}
+              </p>
+            ))}
+            <p className="body-md text-on-surface-variant collection-intro-links">
+              {intro.links.map((link, index) => (
+                <span key={link.href}>
+                  {index > 0 ? ' · ' : null}
+                  <Link href={link.href} className="doc-link">
+                    {link.label}
+                  </Link>
+                </span>
+              ))}
+            </p>
+            {slug === 'french-country' && (
+              <>
+                {/* #387: the slat-style crib is the primary crib; the rest of the
+                    range is linked in the body, not only through the cards. */}
+                <p className="body-md text-on-surface-variant collection-intro-featured">
+                  {FEATURED_FRENCH_COUNTRY_CRIB.lead}{' '}
+                  <Link
+                    href={`/product/${FEATURED_FRENCH_COUNTRY_CRIB.slug}`}
+                    className="doc-link"
+                  >
+                    {FEATURED_FRENCH_COUNTRY_CRIB.label}
+                  </Link>.
+                </p>
+                <ul className="collection-intro-products" aria-label="French Country products">
+                  {products
+                    .filter(p => p.slug !== FEATURED_FRENCH_COUNTRY_CRIB.slug)
+                    .map(p => (
+                      <li key={p.slug}>
+                        <Link href={`/product/${p.slug}`} className="doc-link">
+                          {p.productName}
+                        </Link>
+                      </li>
+                    ))}
+                </ul>
+              </>
+            )}
+          </div>
+        ) : (
+          <p className="body-lg text-on-surface-variant">
+            The full {collection.name} range — {collection.count} pieces designed to sit
+            together in one room.
+          </p>
+        )}
       </header>
 
       <section aria-label={`${collection.name} products`}>

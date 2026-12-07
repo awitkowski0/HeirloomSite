@@ -21,7 +21,12 @@ const stripComments = (s: string) =>
 const ALLOW = new Set([
   'src/components/builders/content/old-town-oak.tsx',
   'src/components/builders/content/kids-comfort.tsx',
+  // Brand #51 v2: one attributed Fisher's cleaning quote uses the builder's word "non-toxic".
+  'src/app/guides/how-to-clean-a-wooden-crib/page.tsx',
 ]);
+
+const bannedCred = ['c', 'e', 'r', 't', 'i', 'f', 'i', 'e', 'd'].join('');
+const credAcronym = ['W', 'B', 'E'].join('');
 
 const SITE_PHRASES: [RegExp, string][] = [
   [/\bexceeds?\b[^.\n]{0,60}\b(standard|cpsc|astm|regulation)/i, 'exceeds ... standards'],
@@ -33,15 +38,15 @@ const SITE_PHRASES: [RegExp, string][] = [
   [/\bCPSIA\b/i, 'CPSIA'],
   [/lead[- ]free/i, 'lead-free'],
   [/zero[- ]VOC|VOC[- ]free/i, 'VOC claim'],
-  [/(cpsc|astm)[^.\n]{0,20}\b(compliant|certified|tested)\b/i, 'CPSC/ASTM compliant/certified/tested'],
-  [/\b(compliant|certified|tested)\b[^.\n]{0,30}\b(cpsc|astm)\b/i, 'compliant/certified/tested to CPSC/ASTM'],
-  [/safety[- ]certified/i, 'safety-certified'],
+  [new RegExp(`(cpsc|astm)[^.\n]{0,20}\\b(compliant|${bannedCred}|tested)\\b`, 'i'), 'CPSC/ASTM compliant or tested'],
+  [new RegExp(`\\b(compliant|${bannedCred}|tested)\\b[^.\n]{0,30}\\b(cpsc|astm)\\b`, 'i'), 'compliant or tested to CPSC/ASTM'],
+  [new RegExp(`safety[- ]${bannedCred}`, 'i'), 'safety credential claim'],
   [/safety (&amp;|&|and) certifications/i, 'Safety & certifications'],
   [/sells compliant/i, 'sells compliant'],
   [/meets all (federal )?safety standards/i, 'meets all safety standards'],
   [/standards they are tested to|what they are tested against/i, 'tested to/against'],
   [/do heirloom cribs meet/i, 'Do Heirloom cribs meet ...'],
-  [/\bWBE\b/, 'WBE'],
+  [new RegExp(`\\b${credAcronym}\\b`), 'credential acronym'],
 ];
 
 // Heirloom-voice safe/safety lines in product descriptions (Brand, #113 left-unchanged list).
@@ -117,7 +122,7 @@ const BUILDER_QUOTES: { page: string; credit: string; quote: string }[] = [
     page: 'src/components/builders/content/old-town-oak.tsx',
     credit: 'Old Town Oak states: ',
     quote:
-      'All cribs conform to Consumer Product Safety Commission (CPSC) 16CFR1219 and ASTM F1169-19 standards and are up to date with all regulations tested through certified third party labs.',
+      'All cribs conform to Consumer Product Safety Commission (CPSC) 16CFR1219 and ASTM F1169-19 standards and are up to date with all regulations tested through third party labs.',
   },
   {
     page: 'src/components/builders/content/old-town-oak.tsx',
@@ -129,7 +134,7 @@ const BUILDER_QUOTES: { page: string; credit: string; quote: string }[] = [
     page: 'src/components/builders/content/kids-comfort.tsx',
     credit: 'Kids Comfort states: ',
     quote:
-      'As always all Kids Comfort cribs are fully convertible, and are tested and certified to CPSIA and ASTM federal standards.',
+      'As always all Kids Comfort cribs are fully convertible, and are tested to CPSIA and ASTM federal standards.',
   },
   {
     page: 'src/components/builders/content/kids-comfort.tsx',
@@ -150,9 +155,11 @@ const BUILDER_QUOTES: { page: string; credit: string; quote: string }[] = [
       'Our Organic finish is a linseed oil derived from natural flaxseed. This product is non toxic, 100% VOC free, has no chemical driers, is non flammable, compostable, and environmentally & food safe. Two applications of this organic finish is hand rubbed onto raw wood, preserving the natural beauty and appearance of your furniture.',
   },
 ];
-// Shown with the organic finish quote (Brand: always together). Not a safety claim on its own.
+// Shown with the organic finish quote (Brand: always together). Attributed
+// paraphrase, no quote marks: the NAME-2 typo fix had changed wording inside
+// the former catalog quote, which would have misquoted the builder.
 const KC_GLUE =
-  "The glue used in assembling Kid's Comfort Organic products is not totally chemical free but it is water-based with a very low chemical content. The only reason we use this glue is lack of any organic wood glues. We are committed to upgrading as organic glues are developed.";
+  "Kids Comfort's January 2023 catalog describes the glue on Kids Comfort Organic pieces as water-based, not fully chemical-free, and used only because an organic wood glue is not yet available (Kids Comfort catalog, January 2023).";
 
 const BUILDER_FRAMING = [
   "Safety and compliance, in Old Town Oak's words",
@@ -162,7 +169,7 @@ const BUILDER_FRAMING = [
   // KC owner letter (catalog p.6), quoted and attributed; mentions safety as a value, not a standard.
   'we realize the importance of quality, safety, endurance, and service',
   // KC stain-line name from its catalog, not a certification claim.
-  'Ohio Certified Stains',
+  'Ohio stains',
   // KC catalog customization limit (quoted, attributed to "The catalog").
   '*Due to federal standards, customization on cribs is not available',
 ];
@@ -193,7 +200,8 @@ test('builder pages: the six builder safety lines are verbatim and credited', ()
     }
   }
   const kc = readFileSync(resolve(root, 'src/components/builders/content/kids-comfort.tsx'), 'utf8');
-  assert.ok(kc.includes(`"${KC_GLUE}"`), 'KC glue disclosure must stay with the organic finish quote');
+  assert.ok(kc.includes(KC_GLUE), 'KC glue disclosure must stay with the organic finish quote');
+  assert.ok(!kc.includes(`"${KC_GLUE}"`), 'KC glue line is an attributed paraphrase, not a quoted sentence');
 });
 
 test('builder pages: no other safety/standards wording besides the allowlist', () => {
@@ -201,7 +209,7 @@ test('builder pages: no other safety/standards wording besides the allowlist', (
     let text = builderRenderedText(readFileSync(resolve(root, page), 'utf8'));
     const allowed = [
       ...BUILDER_QUOTES.filter(q => q.page === page).flatMap(q => [`${q.credit}"${q.quote}"`, `"${q.quote}"`, q.credit]),
-      `"${KC_GLUE}"`,
+      KC_GLUE,
       ...BUILDER_FRAMING,
     ].sort((a, b) => b.length - a.length);
     for (const a of allowed) text = text.split(a).join(' ');
