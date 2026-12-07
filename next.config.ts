@@ -79,6 +79,11 @@ const GA_COLLECT_ORIGINS =
 // needs both script-src and connect-src.
 const HEYCATCH_ORIGIN = 'https://in.heycatch.ai';
 
+// Soro's embedded blog on /blog: the widget script is served from this host,
+// and it fetches the articles and posts a page sighting back to it, so it needs
+// both script-src and connect-src. Article images are covered by img-src https:.
+const SORO_ORIGIN = 'https://app.trysoro.com';
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
 
@@ -283,7 +288,7 @@ const nextConfig: NextConfig = {
       // 'unsafe-inline' is required by the JSON-LD blocks and Next's inline
       // bootstrap. A nonce would need middleware, which would opt every route
       // out of static prerendering - the one thing this site cannot trade away.
-      `script-src 'self' 'unsafe-inline' https://babylist.com ${posthogOrigins} https://challenges.cloudflare.com ${META_SCRIPT_ORIGIN} ${GA_SCRIPT_ORIGIN} ${GA_COLLECT_ORIGINS} ${HEYCATCH_ORIGIN} ${CRISP_SCRIPT_ORIGINS}`,
+      `script-src 'self' 'unsafe-inline' https://babylist.com ${posthogOrigins} https://challenges.cloudflare.com ${META_SCRIPT_ORIGIN} ${GA_SCRIPT_ORIGIN} ${GA_COLLECT_ORIGINS} ${HEYCATCH_ORIGIN} ${CRISP_SCRIPT_ORIGINS} ${SORO_ORIGIN}`,
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://client.crisp.chat",
       "font-src 'self' https://fonts.gstatic.com https://client.crisp.chat data:",
       `img-src 'self' data: blob: https: ${GA_SCRIPT_ORIGIN} ${GA_COLLECT_ORIGINS}`,
@@ -302,7 +307,7 @@ const nextConfig: NextConfig = {
       // SDK never reaches that path - but turning it on there is a dashboard
       // click with no diff, and the replays would break silently. Add
       // `worker-src blob:` at the same time, not afterwards.
-      `connect-src 'self' ${posthogOrigins} https://api.radar.io ${META_CONNECT_ORIGINS} ${GA_SCRIPT_ORIGIN} ${GA_COLLECT_ORIGINS} ${HEYCATCH_ORIGIN} ${CRISP_CONNECT_ORIGINS}`,
+      `connect-src 'self' ${posthogOrigins} https://api.radar.io ${META_CONNECT_ORIGINS} ${GA_SCRIPT_ORIGIN} ${GA_COLLECT_ORIGINS} ${HEYCATCH_ORIGIN} ${CRISP_CONNECT_ORIGINS} ${SORO_ORIGIN}`,
       // Stripe.js is gone with the card form: nothing embeds a Stripe iframe
       // any more, and payment happens on Stripe's own hosted invoice page.
       "frame-src https://challenges.cloudflare.com https://game.crisp.chat",

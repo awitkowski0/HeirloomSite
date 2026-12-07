@@ -655,6 +655,14 @@ body {
 .home-featured-label {
   margin: 0 0 8px;
 }
+/*
+ * One card per live category, so the count follows the taxonomy (three today).
+ * The shared four-column .featured-grid left an empty quarter beside them;
+ * auto-fit fills the row with however many there are.
+ */
+.home-featured .featured-grid {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
 .home-featured-label a {
   color: inherit;
   text-decoration: none;
@@ -3908,6 +3916,20 @@ a.product-inline-link:focus-visible {
   max-width: 68ch;
   padding-top: 56px;
   padding-bottom: 24px;
+}
+
+.blog-page {
+  padding-top: 56px;
+  padding-bottom: 72px;
+}
+
+.blog-page h1 {
+  margin: 8px 0 32px;
+}
+
+/* Reserves room while Soro's script loads, so the footer does not jump. */
+.blog-embed {
+  min-height: 50vh;
 }
 
 .doc-page h1 {

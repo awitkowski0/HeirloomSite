@@ -100,6 +100,10 @@ export default function Footer() {
               <li>
                 <Link href="/guides/are-convertible-cribs-worth-it">Are Convertible Cribs Worth It for Your Family?</Link>
               </li>
+              <li>
+                {/* A plain <a>: see src/app/blog/page.tsx for why not <Link>. */}
+                <a href="/blog">Blog</a>
+              </li>
               {/* "All guides" once the /guides index has anything to list: a
                   standalone repo page, a registry entry, or the preview sample. */}
               {hasGuides() ? (
