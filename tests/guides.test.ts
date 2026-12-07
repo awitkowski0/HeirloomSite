@@ -427,8 +427,9 @@ test('list merge: standalone repo guides plus registry plus stored, repo wins a 
   assert.equal(bySlug['how-to-clean-a-wooden-crib'].title, 'How to Clean a Wooden Crib');
   assert.equal(bySlug[fixture.slug].title, fixture.title);
   assert.equal(bySlug['stored-only-guide'].title, 'A stored guide');
-  assert.equal(merged.length, 3);
-  assert.deepEqual(merged.map(g => g.slug), ['stored-only-guide', 'how-to-clean-a-wooden-crib', fixture.slug]);
+  assert.equal(bySlug['are-convertible-cribs-worth-it'].title, 'Are Convertible Cribs Worth It for Your Family?');
+  assert.equal(merged.length, 4);
+  assert.deepEqual(merged.map(g => g.slug), ['are-convertible-cribs-worth-it', 'stored-only-guide', 'how-to-clean-a-wooden-crib', fixture.slug]);
 
   const urls = (await sitemap()).map(e => e.url);
   assert.equal(urls.filter(u => u.endsWith('/guides')).length, 1);

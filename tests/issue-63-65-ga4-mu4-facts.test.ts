@@ -174,8 +174,8 @@ test('L-20261123-7: canonical host is the brand site; sitemap and feed are uncha
   assert.equal(urls.every(u => u.startsWith(String(SITE_URL))), true);
   assert.equal(urls.some(u => u.includes('vercel.app')), false);
   // Current origin/dev sitemap is the trimmed set from HS #170, plus later additions (guides),
-  // plus the /guides index now that the standalone crib-cleaning guide is listed there.
-  assert.equal(urls.length, 78);
+  // plus the /guides index, plus /guides/are-convertible-cribs-worth-it.
+  assert.equal(urls.length, 79);
   const inventory = getInventory();
   const xml = merchantFeedXml(inventory);
   assert.equal(feedItems(inventory).length, 136);

@@ -28,6 +28,14 @@ export const STANDALONE_GUIDES: readonly GuideListItem[] = [
     dateModified: '2026-11-23T07:55:41-05:00',
     lede: "Dust, then wipe with a damp cloth and mild soap. See what Old Town Oak, Fisher's and Kids Comfort say in their crib instructions.",
   },
+  {
+    slug: 'are-convertible-cribs-worth-it',
+    title: 'Are Convertible Cribs Worth It for Your Family?',
+    // First published with this page, from the Soro export on HPA PR #479
+    // (copy fix 7:32 AM ET, 7 Dec 2026).
+    dateModified: '2026-12-07T07:32:00-05:00',
+    lede: 'Are convertible cribs worth it? See when solid hardwood, planned conversion kits, and lasting design make the investment practical for families over time.',
+  },
 ];
 
 export function toListItem(g: Pick<Guide, 'slug' | 'title' | 'dateModified' | 'answerFirst'> & { ogImage?: Guide['ogImage'] }): GuideListItem {
