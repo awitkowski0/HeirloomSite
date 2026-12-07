@@ -63,7 +63,7 @@ export default function WoodsAndFinishesPage() {
             {`Brown maple is the wood we list on this site. Kids Comfort's catalog names brown maple; Old Town Oak's lists "Brown Soft Maple"; Fisher's catalog shows its pieces in "Maple Wood."`}
           </p>
           <p>
-            {`The stain is the color you pick, and brown maple is the wood under it. If you're matching a room or an existing piece, ask us before you order.`}
+            {`The stain is the color you pick, and brown maple is the wood under it. If you're unsure which finish to choose for your nursery, ask us before you order.`}
           </p>
         </section>
 
@@ -124,7 +124,7 @@ export default function WoodsAndFinishesPage() {
           </p>
           <p>
             <strong>Organic finish:</strong>
-            {` Kids Comfort offers an organic option it calls Kid's Comfort Organic. Its own description, with what it says about the glue, is on its builder page.`}
+            {` Kids Comfort offers an organic option it calls Kids Comfort Organic. Its own description, with what it says about the glue, is on its builder page.`}
           </p>
           <p><Link href="/builders/kids-comfort" className="doc-link">Kids Comfort builder page</Link></p>
         </section>
@@ -138,7 +138,7 @@ export default function WoodsAndFinishesPage() {
         </section>
 
         <section>
-          <h2 className="headline-md">Matching a room you've already planned</h2>
+          <h2 className="headline-md">For a room you've already planned</h2>
           <p>
             {`If you have a nursery in your head or on a mood board, tell us about it. Use Get Personal Assistance to share inspiration photos, the style you like, your finish ideas, your ZIP code, and your timing. A real person follows up with options. We reply the same or next business day.`}
           </p>

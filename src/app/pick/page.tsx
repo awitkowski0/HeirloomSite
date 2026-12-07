@@ -6,7 +6,7 @@ import { toShopItems } from '@/lib/shop';
 
 export const metadata: Metadata = {
   title: 'Help Me Pick',
-  description: 'Seven quick picks between two photos, and a short list of real pieces that match what you chose.',
+  description: 'Seven quick picks between two photos, and a short list of real pieces that fit what you chose.',
   alternates: { canonical: '/pick' },
   openGraph: { url: '/pick' },
 };

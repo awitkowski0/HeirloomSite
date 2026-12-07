@@ -1,7 +1,10 @@
 import Link from 'next/link';
 import CookieSettingsLink from '@/components/consent/CookieSettingsLink';
 import BrandLogo from './BrandLogo';
+import { hasGuides } from '@/content/guides';
 import {
+  DELIVERY_AREA_CONTACT_HREF,
+  DELIVERY_AREA_CONTACT_TEXT,
   FACEBOOK_URL,
   FOOTER_FAMILY_OWNED_LINE,
   INSTAGRAM_URL,
@@ -28,9 +31,9 @@ export default function Footer() {
               <a href={`mailto:${PUBLISHED_EMAIL}`}>{PUBLISHED_EMAIL}</a>
             </p>
             <p className="text-on-surface-variant footer-contact footer-warehouse">
-              {WAREHOUSE_FOOTER_LINE.split('contact us')[0]}
-              <Link href="/contact">contact us</Link>
-              {WAREHOUSE_FOOTER_LINE.split('contact us')[1]}
+              {WAREHOUSE_FOOTER_LINE.split(DELIVERY_AREA_CONTACT_TEXT)[0]}
+              <Link href={DELIVERY_AREA_CONTACT_HREF}>{DELIVERY_AREA_CONTACT_TEXT}</Link>
+              {WAREHOUSE_FOOTER_LINE.split(DELIVERY_AREA_CONTACT_TEXT)[1]}
             </p>
             {INSTAGRAM_URL ? (
               <p className="body-md text-on-surface-variant footer-social">
@@ -94,6 +97,16 @@ export default function Footer() {
               <li>
                 <Link href="/guides/how-to-clean-a-wooden-crib">How to Clean a Wooden Crib</Link>
               </li>
+              <li>
+                <Link href="/guides/are-convertible-cribs-worth-it">Are Convertible Cribs Worth It for Your Family?</Link>
+              </li>
+              {/* "All guides" once the /guides index has anything to list: a
+                  standalone repo page, a registry entry, or the preview sample. */}
+              {hasGuides() ? (
+                <li>
+                  <Link href="/guides">All guides</Link>
+                </li>
+              ) : null}
             </ul>
           </div>
           {/*
@@ -114,7 +127,7 @@ export default function Footer() {
                 <Link href="/builders/fishers-quality-products">Fisher&rsquo;s Quality Products</Link>
               </li>
               <li>
-                <Link href="/builders/kids-comfort">Kid&rsquo;s Comfort</Link>
+                <Link href="/builders/kids-comfort">Kids Comfort</Link>
               </li>
             </ul>
           </div>

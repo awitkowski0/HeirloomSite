@@ -4,6 +4,8 @@ import { getCollections } from '@/lib/collections';
 import { SITE_URL } from '@/lib/seo';
 import { BUILDERS } from '@/lib/builders';
 import { storeSections } from '@/lib/builder-stores';
+import { getAllGuides } from '@/lib/soro/guides';
+import { guideSitemapEntries } from '@/lib/guides';
 
 /**
  * Every indexable URL. Deliberately excludes /checkout and /search, which are
@@ -18,7 +20,9 @@ import { storeSections } from '@/lib/builder-stores';
  * signal back, stamp a real per-item date in scripts/build-data.mjs (source
  * file mtime) and read it here; do not reintroduce a build timestamp.
  */
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, changeFrequency: 'weekly', priority: 1 },
     { url: `${SITE_URL}/products`, changeFrequency: 'weekly', priority: 0.9 },
@@ -35,6 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/timeline`, changeFrequency: 'yearly', priority: 0.5 },
     { url: `${SITE_URL}/safe-sleep`, changeFrequency: 'yearly', priority: 0.5 },
     { url: `${SITE_URL}/guides/how-to-clean-a-wooden-crib`, changeFrequency: 'yearly', priority: 0.5 },
+    { url: `${SITE_URL}/guides/are-convertible-cribs-worth-it`, changeFrequency: 'yearly', priority: 0.5 },
     { url: `${SITE_URL}/contact`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE_URL}/about-heirloom`, changeFrequency: 'yearly', priority: 0.5 },
     { url: `${SITE_URL}/builders`, changeFrequency: 'monthly', priority: 0.5 },
@@ -82,5 +87,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...categoryRoutes, ...collectionRoutes, ...productRoutes];
+  /*
+   * Guides: nothing while the registry is empty, otherwise /guides plus one
+   * entry per article, each with its own dateModified as lastModified.
+   */
+  // Standalone repo guides (e.g. /guides/how-to-clean-a-wooden-crib) already
+  // sit in staticRoutes. Keep the first entry and drop the duplicate.
+  const seen = new Set(staticRoutes.map(e => e.url));
+  const guideRoutes = guideSitemapEntries(await getAllGuides()).filter(e => {
+    if (seen.has(e.url)) return false;
+    seen.add(e.url);
+    return true;
+  });
+
+  return [...staticRoutes, ...categoryRoutes, ...collectionRoutes, ...productRoutes, ...guideRoutes];
 }

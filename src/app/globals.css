@@ -2649,6 +2649,19 @@ main {
 .page-header .collection-intro-links {
   margin-top: 16px;
 }
+.page-header .collection-intro-featured {
+  margin-top: 16px;
+}
+.page-header .collection-intro-products {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 12px 0 0;
+  padding: 0;
+  max-width: 60ch;
+  font-size: var(--text-body-md);
+}
 
 .section-heading {
   text-align: center;

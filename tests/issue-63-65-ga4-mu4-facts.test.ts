@@ -29,12 +29,11 @@ const read = (rel: string) => readFileSync(resolve(root, rel), 'utf8');
 const BRAND = 'https://heirloomcribsandmore.com';
 const CANONICAL_EMAIL = 'HeirloomCribs.Care@HeirloomCribsandMore.com';
 const WOMAN_OWNED = 'Heirloom Cribs & More is a woman-owned business.';
-const NEWARK =
-  'We deliver in Pennsylvania, New Jersey and Maryland. Delivery to some Newark, NJ ZIP codes is quoted individually.';
 
 test('#63 slice 3: /about-heirloom uses the canonical Newark, NJ sentence', () => {
   const src = read('src/app/about-heirloom/page.tsx');
-  assert.ok(src.includes(NEWARK));
+  // Phil t2506u: the delivery sentence is split around a relative /contact link.
+  assert.ok(src.includes("We ship to PA, NJ and MD. `}") && src.includes('>Contact us</Link>') && src.includes('for shipping in other states. Delivery to some Newark, NJ ZIP codes is quoted individually.'));
   assert.equal(src.includes('delivery to some ZIP codes in Newark is quoted individually'), false);
 });
 
@@ -167,16 +166,16 @@ test('#65 MU4 JSON-LD keeps shippingDetails and return policy; availability stay
   assert.equal(brand.name, 'Old Town Oak');
 });
 
-test('L-20261123-7: canonical host is the brand site; sitemap and feed are unchanged in this PR', () => {
+test('L-20261123-7: canonical host is the brand site; sitemap and feed are unchanged in this PR', async () => {
   assert.equal(BRAND_SITE_URL, BRAND);
   assert.equal(String(SITE_URL).includes('vercel.app'), false);
   assert.equal(BRAND_SITE_URL.includes('vercel.app'), false);
-  const urls = sitemap().map(e => e.url);
+  const urls = (await sitemap()).map(e => e.url);
   assert.equal(urls.every(u => u.startsWith(String(SITE_URL))), true);
   assert.equal(urls.some(u => u.includes('vercel.app')), false);
-  // Current origin/dev sitemap is the trimmed set from HS #170, plus later additions (guides).
+  // Current origin/dev sitemap is the trimmed set from HS #170, plus later additions (guides), the /guides index and /guides/are-convertible-cribs-worth-it (79).
   // #159 (stack 2/3) adds 10 builder-store URLs: /builders, /pick and 8 store shelves.
-  assert.equal(urls.length, 87);
+  assert.equal(urls.length, 89);
   const inventory = getInventory();
   const xml = merchantFeedXml(inventory);
   assert.equal(feedItems(inventory).length, 136);

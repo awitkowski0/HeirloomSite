@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { jsonLdScript, returnPolicyPageJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Delivery',
@@ -12,6 +13,10 @@ export const metadata: Metadata = {
 export default function ShippingPage() {
   return (
     <div className="container doc-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(returnPolicyPageJsonLd()) }}
+      />
       <p className="label-caps text-on-surface-variant">Support</p>
       <h1 className="headline-xl">Delivery</h1>
       <p className="body-md text-on-surface-variant">Last updated: November 2026</p>
@@ -19,8 +24,12 @@ export default function ShippingPage() {
       <section>
         <h2 className="headline-md">Where we deliver</h2>
         <p>
-          We deliver in Pennsylvania, New Jersey and Maryland. Delivery to some Newark, NJ ZIP codes
-          is quoted individually.
+          We ship to PA, NJ and MD.{' '}
+          <Link href="/contact" className="doc-link">
+            Contact us
+          </Link>{' '}
+          for shipping in other states. Delivery to some Newark, NJ ZIP codes is quoted
+          individually.
         </p>
       </section>
 
@@ -44,6 +53,11 @@ export default function ShippingPage() {
           <strong>White Glove:</strong> a two-person crew delivers into your home, unpacks,
           assembles, places each piece where you want it, and removes the packing materials. White
           Glove includes up to 3 flights of stairs.
+        </p>
+        <p>
+          White Glove is the only service that includes assembly. Assembly may not be available
+          everywhere our delivery partners go, because of local limits. Please contact us for full
+          shipping and delivery details before you order.
         </p>
       </section>
 

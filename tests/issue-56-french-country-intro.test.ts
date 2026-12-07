@@ -11,20 +11,25 @@ const read = (rel: string) => readFileSync(resolve(root, rel), 'utf8');
 const TITLE = 'French Country Cribs and Dressers | Heirloom Cribs & More';
 const META =
   'French Country cribs, dressers, a chest and a nightstand from Old Town Oak, made to order in brown maple. Delivered in PA, NJ and MD.';
-const H1 = 'French Country Nursery Collection';
+// #387 first-recs brief (CoS 7378862196) changed the H1 from 'French Country Nursery Collection'.
+const H1 = 'French Country Cribs and Dressers';
 const PARAS = [
   'The French Country collection is made to order by Old Town Oak, a furniture business in Topeka, Indiana, that specializes in baby furniture. Its 13 pieces are designed to sit together in one room: two cribs, nine dressers, a chest and a nightstand.',
   'Choose a 4-in-1 convertible crib with a slat-style or panel-style front. Each converts from a crib to a toddler bed and a full-size bed, and its product page lists the conversion kits you can add to your order. The dressers include versions with a changing table top, a hutch top or a top mirror. Old Town Oak says: "Our dressers feature dovetail wood drawer boxes and full extension slides, all features that make sure our baby furniture will stand the test of time."',
   'On our site, French Country pieces are listed in brown maple. The cribs come in ten stains. Start with the crib, then add a dresser, chest or nightstand from the same collection.',
-  'Lead time is about 6 to 8 weeks, confirmed when you order. We deliver in Pennsylvania, New Jersey and Maryland. Shipping is charged based on your cart subtotal, and White Glove is the only delivery service that includes assembly.',
+  'Lead time is about 6 to 8 weeks, confirmed when you order. We ship to PA, NJ and MD. Contact us for shipping in other states. Shipping is charged based on your cart subtotal, and White Glove is the only delivery service that includes assembly.',
 ] as const;
 const LINKS = [
   { label: 'More about Old Town Oak', href: '/builders/old-town-oak' },
   { label: 'How 4-in-1 conversion works', href: '/how-conversion-works' },
   { label: 'Delivery', href: '/shipping' },
+  // #387: appended, using the footer's guide labels.
+  { label: 'Care & Finishes', href: '/care' },
+  { label: 'Finishes & Air Quality', href: '/finishes' },
+  { label: 'Safety', href: '/safety' },
 ] as const;
 
-test('#56 French Country intro strings are verbatim (title, meta, H1, 4 paragraphs, 3 links)', () => {
+test('#56 French Country intro strings are verbatim (title, meta, #387 H1, 4 paragraphs, 6 links)', () => {
   const intro = getCollectionIntro('french-country');
   assert.ok(intro);
   assert.equal(intro, FRENCH_COUNTRY_INTRO);
@@ -34,7 +39,7 @@ test('#56 French Country intro strings are verbatim (title, meta, H1, 4 paragrap
   assert.equal([...intro.metaDescription].length, 133);
   assert.equal(intro.h1, H1);
   assert.deepEqual([...intro.introParagraphs], [...PARAS]);
-  assert.equal(intro.introParagraphs.join(' ').split(/\s+/).filter(Boolean).length, 197);
+  assert.equal(intro.introParagraphs.join(' ').split(/\s+/).filter(Boolean).length, 203);
   assert.deepEqual(
     intro.links.map(l => ({ label: l.label, href: l.href })),
     [...LINKS]

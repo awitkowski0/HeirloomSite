@@ -56,7 +56,8 @@ test('typed title names drop the builder and keep the product type', () => {
     productTitleName('mini-newport-with-mattress', 'Mini Newport with Mattress'),
     'Mini Newport with Mattress',
   );
-  assert.equal(FEED_TITLE_NAMES['mini-newport-with-mattress'], 'Mini Newport Crib with Mattress');
+  // #411 S1: the feed uses the page's own name for Mini Newport (no feed-only "Crib").
+  assert.equal(FEED_TITLE_NAMES['mini-newport-with-mattress'], undefined);
   for (const [slug, name] of Object.entries(TYPED_TITLE_NAMES)) {
     assert.equal(FEED_TITLE_NAMES[slug], name);
     assert.doesNotMatch(name, builderTitlePrefix(), name);
@@ -84,6 +85,9 @@ test('no product title starts with a builder name', () => {
   }
 });
 
+// #411 S3: the default configuration of a product (Arched Top in Antique Slate and
+// the six single-wood Fisher cribs) links to the base product URL; every other
+// finish keeps its finish URL. #411 S1: Hudson's feed name is its page name.
 test('the 17 previously prefixed Fisher crib titles and their brand/link stay correct', () => {
   const xml = merchantFeedXml(getInventory());
   const items = xml.split('<item>').slice(1).map(chunk => '<item>' + chunk.split('</item>')[0] + '</item>');
@@ -93,7 +97,7 @@ test('the 17 previously prefixed Fisher crib titles and their brand/link stay co
     if (link) byLink.set(link, item);
   }
   const links = [
-    'https://heirloomcribsandmore.com/product/arched-top/antique_slate',
+    'https://heirloomcribsandmore.com/product/arched-top',
     'https://heirloomcribsandmore.com/product/arched-top/driftwood',
     'https://heirloomcribsandmore.com/product/arched-top/frost',
     'https://heirloomcribsandmore.com/product/arched-top/fruitwood',
@@ -104,15 +108,15 @@ test('the 17 previously prefixed Fisher crib titles and their brand/link stay co
     'https://heirloomcribsandmore.com/product/arched-top/seely',
     'https://heirloomcribsandmore.com/product/arched-top/smoke',
     'https://heirloomcribsandmore.com/product/arched-top/washington',
-    'https://heirloomcribsandmore.com/product/bloomington/brown_maple',
-    'https://heirloomcribsandmore.com/product/darlington/brown_maple',
-    'https://heirloomcribsandmore.com/product/hudson/brown_maple',
-    'https://heirloomcribsandmore.com/product/mission/brown_maple',
-    'https://heirloomcribsandmore.com/product/moyerton/brown_maple',
-    'https://heirloomcribsandmore.com/product/princeton/brown_maple',
+    'https://heirloomcribsandmore.com/product/bloomington',
+    'https://heirloomcribsandmore.com/product/darlington',
+    'https://heirloomcribsandmore.com/product/hudson',
+    'https://heirloomcribsandmore.com/product/mission',
+    'https://heirloomcribsandmore.com/product/moyerton',
+    'https://heirloomcribsandmore.com/product/princeton',
   ];
   const wantTitle: Record<string, string> = {
-    'https://heirloomcribsandmore.com/product/arched-top/antique_slate': 'Arched Top Crib in Antique Slate',
+    'https://heirloomcribsandmore.com/product/arched-top': 'Arched Top Crib in Antique Slate',
     'https://heirloomcribsandmore.com/product/arched-top/driftwood': 'Arched Top Crib in Driftwood',
     'https://heirloomcribsandmore.com/product/arched-top/frost': 'Arched Top Crib in Frost',
     'https://heirloomcribsandmore.com/product/arched-top/fruitwood': 'Arched Top Crib in Fruitwood',
@@ -123,12 +127,12 @@ test('the 17 previously prefixed Fisher crib titles and their brand/link stay co
     'https://heirloomcribsandmore.com/product/arched-top/seely': 'Arched Top Crib in Seely',
     'https://heirloomcribsandmore.com/product/arched-top/smoke': 'Arched Top Crib in Smoke',
     'https://heirloomcribsandmore.com/product/arched-top/washington': 'Arched Top Crib in Washington',
-    'https://heirloomcribsandmore.com/product/bloomington/brown_maple': 'Bloomington Crib in Brown Maple',
-    'https://heirloomcribsandmore.com/product/darlington/brown_maple': 'Darlington Crib in Brown Maple',
-    'https://heirloomcribsandmore.com/product/hudson/brown_maple': 'Hudson Crib in Brown Maple',
-    'https://heirloomcribsandmore.com/product/mission/brown_maple': 'Mission Crib in Brown Maple',
-    'https://heirloomcribsandmore.com/product/moyerton/brown_maple': 'Moyerton Crib in Brown Maple',
-    'https://heirloomcribsandmore.com/product/princeton/brown_maple': 'Princeton Crib in Brown Maple',
+    'https://heirloomcribsandmore.com/product/bloomington': 'Bloomington Crib in Brown Maple',
+    'https://heirloomcribsandmore.com/product/darlington': 'Darlington Crib in Brown Maple',
+    'https://heirloomcribsandmore.com/product/hudson': 'Hudson 4-in-1 Convertible Crib in Brown Maple',
+    'https://heirloomcribsandmore.com/product/mission': 'Mission Crib in Brown Maple',
+    'https://heirloomcribsandmore.com/product/moyerton': 'Moyerton Crib in Brown Maple',
+    'https://heirloomcribsandmore.com/product/princeton': 'Princeton Crib in Brown Maple',
   };
   assert.equal(links.length, 17);
   for (const link of links) {
@@ -153,5 +157,5 @@ test('#307 base product <title>/og:title use the typed name, matching the H1', (
   // The stored title is "Arched Top"; without this the base page's <title>
   // and og:title say "Arched Top" while its H1 says "Arched Top Crib".
   const page = read('src/app/product/[slug]/[[...variant]]/page.tsx');
-  assert.ok(page.includes('const baseTitle = TYPED_TITLE_NAMES[slug] ?? stripSiteSuffix('));
+  assert.ok(page.includes('const baseTitle = PAGE_BASE_TITLES[slug] ?? TYPED_TITLE_NAMES[slug] ?? stripSiteSuffix('));
 });

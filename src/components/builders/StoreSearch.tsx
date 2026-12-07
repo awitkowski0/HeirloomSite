@@ -122,7 +122,7 @@ function StoreSearchResults({
           ))}
         </ul>
       ) : (
-        <p className="store-search__none">{loading ? 'Searching…' : `No ${builderName} piece matches that.`}</p>
+        <p className="store-search__none">{loading ? 'Searching…' : `No ${builderName} piece fits that.`}</p>
       )}
     </div>
   );

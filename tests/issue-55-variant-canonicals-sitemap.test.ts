@@ -42,8 +42,8 @@ function classify(
 
 // Counts are derived, not hard-coded: adding, hiding or de-listing a product
 // must not break this test. The rules it guards are structural.
-test('#55 sitemap: brand host only, no duplicates, /privacy present, base product URLs only (no variants)', () => {
-  const entries = sitemap();
+test('#55 sitemap: brand host only, no duplicates, /privacy present, base product URLs only (no variants)', async () => {
+  const entries = await sitemap();
   const urls = entries.map(e => e.url);
   assert.ok(urls.length > 0);
   assert.equal(new Set(urls).size, urls.length);
@@ -54,7 +54,12 @@ test('#55 sitemap: brand host only, no duplicates, /privacy present, base produc
     assert.equal(url.includes('vercel.app'), false, url);
     const entry = entries.find(e => e.url === url);
     assert.ok(entry);
-    assert.equal(Object.hasOwn(entry, 'lastModified'), false, url);
+    // /guides carries the newest listed guide's dateModified, a real per-page date.
+    if (pathOf(url) === '/guides') {
+      assert.ok(Object.hasOwn(entry, 'lastModified'), url);
+    } else {
+      assert.equal(Object.hasOwn(entry, 'lastModified'), false, url);
+    }
   }
   const counts = {
     home: 0,
@@ -150,7 +155,9 @@ test('#55 product page JSON-LD offer path stays the variant URL, not the base ca
   assert.match(src, /sku:\s*config\.sku/);
 });
 
-test('#55 feed.xml is unchanged: every item keeps variant <g:link> and item_group_id (guards 1 and 7)', () => {
+// #411 S3 changes only the DEFAULT configuration's link (it is now the base URL);
+// every other finish keeps its variant URL, and ids and item_group_ids are unchanged.
+test('#55 feed.xml keeps variant <g:link> for non-default finishes and item_group_id (guards 1 and 7)', () => {
   const inventory = getInventory();
   const xml = merchantFeedXml(inventory);
   const items = xml.match(/<item>[\s\S]*?<\/item>/g) ?? [];
@@ -164,13 +171,17 @@ test('#55 feed.xml is unchanged: every item keeps variant <g:link> and item_grou
   const samples = [
     {
       idNeedle: 'OTO-1201-BrownMaple_OCS_100_Natural',
-      link: `${BRAND}/product/addison-crib/natural`,
+      link: `${BRAND}/product/addison-crib`, // default configuration -> base URL (#411 S3)
     },
     {
       idNeedle: 'FQP-201-BrownMaple_OCS_100_Driftwood',
       link: `${BRAND}/product/arched-top/driftwood`,
     },
-    { idNeedle: 'FQP-601', link: `${BRAND}/product/bloomington/brown_maple` },
+    {
+      idNeedle: 'OTO-1201-BrownMaple_OCS_100_Almond',
+      link: `${BRAND}/product/addison-crib/almond`,
+    },
+    { idNeedle: 'FQP-601', link: `${BRAND}/product/bloomington` },
   ];
   for (const sample of samples) {
     const item = items.find(i => i.includes(`<g:id>${sample.idNeedle}`));

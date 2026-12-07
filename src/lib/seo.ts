@@ -1,7 +1,7 @@
 import type { InventoryItem } from '@/types';
 import type { ProductIndexItem } from './content';
 import { SHIPPABLE_STATE_CODES, deliveryChargeFor, type ShippingMethodId } from './order-terms';
-import { fromCents, toCents } from './format';
+import { toCents } from './format';
 import { PUBLISHED_EMAIL, PUBLISHED_PHONE } from './published-contact';
 
 /**
@@ -128,7 +128,7 @@ export function organizationJsonLd(): JsonLd {
     url: SITE_URL,
     logo: absoluteUrl('/logo-wide.png'),
     description:
-      'Online retailer of hardwood nursery furniture. The Bethlehem location is a warehouse and fulfillment site and is not open to the public. No showroom or walk-in shopping. We deliver in Pennsylvania, New Jersey, and Maryland.',
+      'Online retailer of hardwood nursery furniture. The Bethlehem location is a warehouse and fulfillment site and is not open to the public. No showroom or walk-in shopping. We ship to PA, NJ and MD. Contact us for shipping in other states.',
     telephone: PUBLISHED_PHONE,
     email: PUBLISHED_EMAIL,
     address: {
@@ -213,20 +213,21 @@ export function productShippingCents(
 }
 
 function offerShippingDetails(
-  priceDollars: number,
   handling: { minValue: number; maxValue: number },
-  method: ShippingMethodId,
   name: string,
 ) {
+  // shippingRate (dollar amounts) is deliberately omitted. Phil does not
+  // publish shipping rates (fuel charges change); account-level Merchant
+  // Center shipping now carries the rates. Google Search Central's merchant
+  // listing docs require shippingRate, shippingDestination, and deliveryTime
+  // for the shipping details enhancement, so these offer-level details will
+  // not be eligible for that enhancement. We still emit destination and
+  // deliveryTime (handling + 1–10 business day transit) so the markup names
+  // the area and the time window without hardcoded dollars.
+  // https://developers.google.com/search/docs/appearance/structured-data/merchant-listing
   return {
     '@type': 'OfferShippingDetails',
     name,
-    shippingRate: {
-      '@type': 'MonetaryAmount',
-      value: fromCents(productShippingCents(priceDollars, method)),
-      currency: 'USD',
-    },
-    // US regions PA, NJ, MD — the same list checkout delivers to.
     shippingDestination: {
       '@type': 'DefinedRegion',
       addressCountry: 'US',
@@ -273,6 +274,19 @@ export const CANCELLATION_POLICY_TEXT =
   'writing. After the deposit is received, the order cannot be cancelled.';
 
 /**
+ * The deposit wording, quoted verbatim from the site's own pages (#34, CoS
+ * research /workspace/hcc-43/recommendation.md section 6):
+ *  - DEPOSIT_POLICY_TEXT is the /terms "Deposit." sentence.
+ *  - DEPOSIT_NON_REFUNDABLE_TEXT is the /returns sentence in "How an order
+ *    becomes final".
+ * tests/product-jsonld.test.ts reads both pages and fails if either drifts.
+ * No cancellation window is stated or implied: after the deposit the order
+ * cannot be cancelled (Phil has not decided on a window).
+ */
+export const DEPOSIT_POLICY_TEXT = 'Custom orders require a 50% deposit of the order total.';
+export const DEPOSIT_NON_REFUNDABLE_TEXT = 'The deposit is non-refundable.';
+
+/**
  * schema.org MerchantReturnPolicy for the made-to-order furniture.
  *
  * MerchantReturnNotPermitted: custom-built pieces cannot be returned. Delivery
@@ -287,7 +301,26 @@ export function merchantReturnPolicyJsonLd(): Record<string, unknown> {
     applicableCountry: 'US',
     returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
     merchantReturnLink: absoluteUrl(RETURNS_PATH),
-    description: `${RETURNS_POLICY_TEXT} Cancelling: ${CANCELLATION_POLICY_TEXT}`,
+    description:
+      `${RETURNS_POLICY_TEXT} Cancelling: ${CANCELLATION_POLICY_TEXT} ` +
+      `${DEPOSIT_POLICY_TEXT} ${DEPOSIT_NON_REFUNDABLE_TEXT}`,
+  };
+}
+
+/**
+ * Policy markup for /returns and /shipping: the store as an Organization that
+ * carries the same hasMerchantReturnPolicy the product Offers carry (Google
+ * reads return policy at Organization level as well as Offer level). Name and
+ * url match organizationJsonLd(); nothing else is added, so no address,
+ * rating, shipping dollars or delivery claims ride in this block.
+ */
+export function returnPolicyPageJsonLd(): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE_NAME,
+    url: SITE_URL,
+    hasMerchantReturnPolicy: merchantReturnPolicyJsonLd(),
   };
 }
 
@@ -309,6 +342,7 @@ export function merchantReturnPolicyJsonLd(): Record<string, unknown> {
  * Deliberately absent: aggregateRating / review (there are none), gtin (the
  * builders publish none), mpn (the SKU is the store's code, not a confirmed
  * manufacturer part number), priceValidUntil (prices have no end date) and
+ * shippingRate dollars (fuel charges change; Merchant Center carries rates).
  * transitTime is set under offers.shippingDetails.deliveryTime (1–10
  * business days after the piece is ready), not as a product-level field.
  */
@@ -358,14 +392,13 @@ export function productJsonLd(opts: {
       itemCondition: 'https://schema.org/NewCondition',
       seller: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
       /*
-       * shippingDetails lists both checkout services at this page's price
-       * band, the same rates the feed sends. A multi-item cart can still
-       * land in a higher band at checkout, where the charge is recomputed
-       * from the cart. See deliveryChargeFor in src/lib/order-terms.ts.
+       * shippingDetails names both checkout services and the PA/NJ/MD area,
+       * with builder handling and 1–10 business day transit. Dollar
+       * shippingRate values are omitted (see offerShippingDetails).
        */
       shippingDetails: [
-        offerShippingDetails(opts.priceDollars, handling, 'threshold', 'Curbside'),
-        offerShippingDetails(opts.priceDollars, handling, 'white_glove', 'White Glove'),
+        offerShippingDetails(handling, 'Curbside'),
+        offerShippingDetails(handling, 'White Glove'),
       ],
       hasMerchantReturnPolicy: merchantReturnPolicyJsonLd(),
     },
@@ -420,5 +453,40 @@ export function faqPageJsonLd(entries: { question: string; answerText: string }[
       name: e.question,
       acceptedAnswer: { '@type': 'Answer', text: e.answerText },
     })),
+  };
+}
+
+/**
+ * Article structured data for one guide page (/guides/<slug>).
+ *
+ * Author and publisher are always the business, never a person: the site
+ * publishes as SITE_NAME and invents no bylines. Every URL goes through
+ * absoluteUrl, so it is on the brand host (SITE_URL refuses *.vercel.app).
+ */
+export function articleJsonLd(opts: {
+  headline: string;
+  description: string;
+  /** Canonical path of the article page. */
+  path: string;
+  images: string[];
+  datePublished: string;
+  dateModified: string;
+}): JsonLd {
+  const organization = { '@type': 'Organization', name: SITE_NAME, url: SITE_URL };
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: opts.headline,
+    description: opts.description,
+    image: opts.images.map(absoluteUrl),
+    datePublished: opts.datePublished,
+    dateModified: opts.dateModified,
+    author: organization,
+    publisher: {
+      ...organization,
+      logo: { '@type': 'ImageObject', url: absoluteUrl('/logo-wide.png') },
+    },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': absoluteUrl(opts.path) },
+    url: absoluteUrl(opts.path),
   };
 }

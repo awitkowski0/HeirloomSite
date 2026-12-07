@@ -8,6 +8,7 @@ import {
   resolveLegacyCollectionSlug,
 } from '@/lib/collections';
 import { getCollectionIntro } from '@/lib/collection-intros';
+import { FEATURED_FRENCH_COUNTRY_CRIB } from '@/lib/first-recs';
 import { itemListJsonLd, breadcrumbJsonLd, jsonLdScript } from '@/lib/seo';
 import ShopBrowser from '@/components/shop/ShopBrowser';
 import { toShopItems } from '@/lib/shop';
@@ -117,6 +118,32 @@ export default async function CollectionPage({
                 </span>
               ))}
             </p>
+            {slug === 'french-country' && (
+              <>
+                {/* #387: the slat-style crib is the primary crib; the rest of the
+                    range is linked in the body, not only through the cards. */}
+                <p className="body-md text-on-surface-variant collection-intro-featured">
+                  {FEATURED_FRENCH_COUNTRY_CRIB.lead}{' '}
+                  <Link
+                    href={`/product/${FEATURED_FRENCH_COUNTRY_CRIB.slug}`}
+                    className="doc-link"
+                  >
+                    {FEATURED_FRENCH_COUNTRY_CRIB.label}
+                  </Link>.
+                </p>
+                <ul className="collection-intro-products" aria-label="French Country products">
+                  {products
+                    .filter(p => p.slug !== FEATURED_FRENCH_COUNTRY_CRIB.slug)
+                    .map(p => (
+                      <li key={p.slug}>
+                        <Link href={`/product/${p.slug}`} className="doc-link">
+                          {p.productName}
+                        </Link>
+                      </li>
+                    ))}
+                </ul>
+              </>
+            )}
           </div>
         ) : (
           <p className="body-lg text-on-surface-variant">

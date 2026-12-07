@@ -15,7 +15,7 @@ import { SERVICE_AREA_LINE } from '../src/lib/published-contact';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel: string) => readFileSync(resolve(root, rel), 'utf8');
 
-const SERVICE_AREA = 'We deliver in Pennsylvania, New Jersey and Maryland.';
+const SERVICE_AREA = 'We ship to PA, NJ and MD. Contact us for shipping in other states.';
 const SHIP_FROM = 'Orders ship from our warehouse in Bethlehem, Pennsylvania.';
 
 test('/contact reuses the service-area sentence, has no mailing address, and links to the form', () => {
@@ -24,13 +24,14 @@ test('/contact reuses the service-area sentence, has no mailing address, and lin
   const returns = read('src/app/returns/page.tsx');
 
   assert.equal(SERVICE_AREA_LINE, SERVICE_AREA);
-  assert.ok(shipping.includes(SERVICE_AREA), 'service-area sentence missing from /shipping');
+  // Phil t2506u (Dec 4): /shipping carries the one new delivery-area sentence; /contact keeps SERVICE_AREA_LINE.
+  assert.ok(shipping.includes('We ship to PA, NJ and MD.'), 'delivery-area sentence missing from /shipping');
   assert.ok(shipping.includes(SHIP_FROM), 'city-only ship-from sentence missing from /shipping');
   assert.ok(returns.includes(SHIP_FROM), 'city-only ship-from sentence missing from /returns');
   assert.doesNotMatch(shipping, /4651|Hanoverville/);
   assert.doesNotMatch(returns, /4651|Hanoverville/);
   assert.ok(contact.includes('SERVICE_AREA_LINE'), 'service-area line not used on /contact');
-  assert.equal((contact.match(/SERVICE_AREA_LINE/g) ?? []).length, 2, 'service-area line should appear once in the import and once in the body');
+  assert.equal((contact.match(/SERVICE_AREA_LINE/g) ?? []).length, 3, 'service-area line should appear once in the import and twice in the body (split around the Contact us link)');
   assert.ok(contact.includes('href="#contact-us-form"'), '/contact must link to the Contact Us form');
   assert.doesNotMatch(contact, /4651|Hanoverville|WAREHOUSE_FOOTER_LINE/);
 });
