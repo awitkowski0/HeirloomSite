@@ -163,7 +163,7 @@ export const TAXONOMY: readonly TaxonomyNode[] = [
     name: 'Toys',
     slug: 'toys',
     description:
-      'Wooden toys and play items chosen to match our crib and dresser finishes.',
+      'Wooden toys and play items chosen to coordinate with our crib and dresser finishes.',
     sources: ['Toys'],
   },
 ];

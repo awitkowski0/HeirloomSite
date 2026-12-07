@@ -124,7 +124,7 @@ export default function WoodsAndFinishesPage() {
           </p>
           <p>
             <strong>Organic finish:</strong>
-            {` Kids Comfort offers an organic option it calls Kid's Comfort Organic. Its own description, with what it says about the glue, is on its builder page.`}
+            {` Kids Comfort offers an organic option it calls Kids Comfort Organic. Its own description, with what it says about the glue, is on its builder page.`}
           </p>
           <p><Link href="/builders/kids-comfort" className="doc-link">Kids Comfort builder page</Link></p>
         </section>

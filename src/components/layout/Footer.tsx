@@ -118,7 +118,7 @@ export default function Footer() {
                 <Link href="/builders/fishers-quality-products">Fisher&rsquo;s Quality Products</Link>
               </li>
               <li>
-                <Link href="/builders/kids-comfort">Kid&rsquo;s Comfort</Link>
+                <Link href="/builders/kids-comfort">Kids Comfort</Link>
               </li>
             </ul>
           </div>

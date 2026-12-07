@@ -91,7 +91,7 @@ export default function GalleryBrowser({ products }: Props) {
 
         {visible.length === 0 ? (
           <p className="body-lg text-on-surface-variant gallery-empty">
-            No pieces match that finish.
+            No pieces in that finish yet.
           </p>
         ) : (
           <div className="gallery-grid">

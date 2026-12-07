@@ -25,10 +25,10 @@ function pageText(rel: string): string {
 // Round 2: Brand #114 D13; D12 'Newark, NJ' (order-terms.ts EXCLUDED_METRO_ZIPS); D14 'contact us'.
 const EXPECTED: Array<[string, string]> = [
   // Phil t2506u (Dec 4): one delivery-area sentence on /shipping; the Newark ZIP note is kept.
-  ['shipping', 'We ship to Pennsylvania, New Jersey, and Maryland. Contact us for shipping to other states. Delivery to some Newark, NJ ZIP codes is quoted individually.'],
-  ['faq', 'We ship to Pennsylvania, New Jersey, and Maryland. Contact us for shipping to other states. Delivery to some Newark, NJ ZIP codes is quoted individually. Once you enter your state and ZIP at checkout, you\u2019ll see your delivery options and the charge. If your ZIP needs a quote, checkout will ask you to contact us. See Delivery.'],
-  ['timeline', 'We ship to Pennsylvania, New Jersey, and Maryland. Contact us for shipping to other states. Delivery to some Newark, NJ ZIP codes is quoted individually.'],
-  ['timeline', 'Delivery ZIP code: We ship to Pennsylvania, New Jersey, and Maryland. Contact us for shipping to other states. Some Newark, NJ ZIP codes are quoted individually.'],
+  ['shipping', 'We ship to PA, NJ and MD. Contact us for shipping in other states. Delivery to some Newark, NJ ZIP codes is quoted individually.'],
+  ['faq', 'We ship to PA, NJ and MD. Contact us for shipping in other states. Delivery to some Newark, NJ ZIP codes is quoted individually. Once you enter your state and ZIP at checkout, you\u2019ll see your delivery options and the charge. If your ZIP needs a quote, checkout will ask you to contact us. See Delivery.'],
+  ['timeline', 'We ship to PA, NJ and MD. Contact us for shipping in other states. Delivery to some Newark, NJ ZIP codes is quoted individually.'],
+  ['timeline', 'Delivery ZIP code: We ship to PA, NJ and MD. Contact us for shipping in other states. Some Newark, NJ ZIP codes are quoted individually.'],
 ];
 
 // /how-conversion-works is not checked: its delivery area moves to the Delivery page in #128.

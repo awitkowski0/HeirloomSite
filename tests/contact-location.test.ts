@@ -15,7 +15,7 @@ import { SERVICE_AREA_LINE } from '../src/lib/published-contact';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel: string) => readFileSync(resolve(root, rel), 'utf8');
 
-const SERVICE_AREA = 'We ship to Pennsylvania, New Jersey, and Maryland. Contact us for shipping to other states.';
+const SERVICE_AREA = 'We ship to PA, NJ and MD. Contact us for shipping in other states.';
 const SHIP_FROM = 'Orders ship from our warehouse in Bethlehem, Pennsylvania.';
 
 test('/contact reuses the service-area sentence, has no mailing address, and links to the form', () => {
@@ -25,7 +25,7 @@ test('/contact reuses the service-area sentence, has no mailing address, and lin
 
   assert.equal(SERVICE_AREA_LINE, SERVICE_AREA);
   // Phil t2506u (Dec 4): /shipping carries the one new delivery-area sentence; /contact keeps SERVICE_AREA_LINE.
-  assert.ok(shipping.includes('We ship to Pennsylvania, New Jersey, and Maryland.'), 'delivery-area sentence missing from /shipping');
+  assert.ok(shipping.includes('We ship to PA, NJ and MD.'), 'delivery-area sentence missing from /shipping');
   assert.ok(shipping.includes(SHIP_FROM), 'city-only ship-from sentence missing from /shipping');
   assert.ok(returns.includes(SHIP_FROM), 'city-only ship-from sentence missing from /returns');
   assert.doesNotMatch(shipping, /4651|Hanoverville/);

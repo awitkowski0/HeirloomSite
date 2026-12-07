@@ -33,7 +33,7 @@ const WOMAN_OWNED = 'Heirloom Cribs & More is a woman-owned business.';
 test('#63 slice 3: /about-heirloom uses the canonical Newark, NJ sentence', () => {
   const src = read('src/app/about-heirloom/page.tsx');
   // Phil t2506u: the delivery sentence is split around a relative /contact link.
-  assert.ok(src.includes("We ship to Pennsylvania, New Jersey, and Maryland. `}") && src.includes('>Contact us</Link>') && src.includes('for shipping to other states. Delivery to some Newark, NJ ZIP codes is quoted individually.'));
+  assert.ok(src.includes("We ship to PA, NJ and MD. `}") && src.includes('>Contact us</Link>') && src.includes('for shipping in other states. Delivery to some Newark, NJ ZIP codes is quoted individually.'));
   assert.equal(src.includes('delivery to some ZIP codes in Newark is quoted individually'), false);
 });
 

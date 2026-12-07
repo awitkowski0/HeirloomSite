@@ -342,7 +342,7 @@ test('every item has the four shared product highlights; only the two Fisher cas
       assert.deepEqual(bullets, shared);
     }
   }
-  assert.match(SHARED_PRODUCT_HIGHLIGHTS[0], /Pennsylvania, New Jersey, and Maryland/);
+  assert.equal(SHARED_PRODUCT_HIGHLIGHTS[0], 'We ship to PA, NJ and MD. Contact us for shipping in other states.');
   assert.match(SHARED_PRODUCT_HIGHLIGHTS[1], /Shipping is charged/);
   assert.match(SHARED_PRODUCT_HIGHLIGHTS[2], /Assembly comes only with White Glove/);
   assert.match(SHARED_PRODUCT_HIGHLIGHTS[3], /Made to order/);
