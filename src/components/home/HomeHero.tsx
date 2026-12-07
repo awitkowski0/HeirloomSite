@@ -4,7 +4,8 @@ import ConversionDiagram from './ConversionDiagram';
 import { HOME_H1, HOME_INTRO } from '@/lib/s2a-home-cribs-copy';
 
 /*
- * Four-column asymmetric hero, edge to edge.
+ * The hero: copy and photograph, then the detail crops and the conversion
+ * diagram beneath them (a 2x2 grid from 768px), edge to edge.
  *
  * Not wrapped in .container on purpose: the container caps at 1280px with
  * gutters, and this needs to run full width. That is done by simply not
@@ -68,7 +69,7 @@ export default function HomeHero({ detail, heroImage }: Props) {
               alt="A nursery furnished with a solid hardwood crib beside a curtained window"
               fill
               priority
-              sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 34vw"
+              sizes="(max-width: 767px) 100vw, 50vw"
               style={{ objectFit: 'cover', objectPosition: '42% 55%' }}
             />
           </Link>
@@ -78,7 +79,7 @@ export default function HomeHero({ detail, heroImage }: Props) {
             alt="A nursery furnished with a solid hardwood crib beside a curtained window"
             fill
             priority
-            sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 34vw"
+            sizes="(max-width: 767px) 100vw, 50vw"
             style={{ objectFit: 'cover', objectPosition: '42% 55%' }}
           />
         )}
