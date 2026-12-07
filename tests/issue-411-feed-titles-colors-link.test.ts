@@ -122,7 +122,7 @@ test('#411: ids are unchanged: 136 unique ids, and the space in "Antique Slate" 
   assert.equal(tags(xml, 'g:item_group_id').length, 136);
 });
 
-test('#411 S3: each default configuration links to the base URL; all sitemap product URLs are feed links', () => {
+test('#411 S3: each default configuration links to the base URL; all sitemap product URLs are feed links', async () => {
   const inventory = getInventory();
   const xml = merchantFeedXml(inventory);
   const links = tags(xml, 'g:link');
@@ -130,7 +130,7 @@ test('#411 S3: each default configuration links to the base URL; all sitemap pro
   assert.equal(new Set(links).size, 136, 'links stay unique');
   for (const l of links) assert.ok(l.startsWith(`${BRAND}/product/`), l);
 
-  const productUrls = (sitemap() as Array<{ url: string }>)
+  const productUrls = ((await sitemap()) as Array<{ url: string }>)
     .map(e => e.url)
     .filter(u => /\/product\/[^/]+$/.test(u))
     .map(u => `${BRAND}${u.slice(u.indexOf('/product/'))}`);

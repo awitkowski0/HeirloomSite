@@ -42,8 +42,8 @@ function classify(
 
 // Counts are derived, not hard-coded: adding, hiding or de-listing a product
 // must not break this test. The rules it guards are structural.
-test('#55 sitemap: brand host only, no duplicates, /privacy present, base product URLs only (no variants)', () => {
-  const entries = sitemap();
+test('#55 sitemap: brand host only, no duplicates, /privacy present, base product URLs only (no variants)', async () => {
+  const entries = await sitemap();
   const urls = entries.map(e => e.url);
   assert.ok(urls.length > 0);
   assert.equal(new Set(urls).size, urls.length);

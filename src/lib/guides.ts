@@ -77,6 +77,7 @@ export function guideBreadcrumb(guide: Guide): { name: string; path: string }[] 
 
 /** The three JSON-LD blocks a guide page carries: Article, FAQPage, BreadcrumbList. */
 export function guideJsonLd(guide: Guide): Record<string, unknown>[] {
+  // A FAQPage block only when the article has FAQ items (an article posted by Soro may have none).
   return [
     articleJsonLd({
       headline: guide.title,
@@ -86,7 +87,7 @@ export function guideJsonLd(guide: Guide): Record<string, unknown>[] {
       datePublished: guide.datePublished,
       dateModified: guide.dateModified,
     }),
-    faqPageJsonLd(guide.faq.map(f => ({ question: f.q, answerText: plainText(f.a) }))),
+    ...(guide.faq.length > 0 ? [faqPageJsonLd(guide.faq.map(f => ({ question: f.q, answerText: plainText(f.a) })))] : []),
     breadcrumbJsonLd(guideBreadcrumb(guide)),
   ];
 }

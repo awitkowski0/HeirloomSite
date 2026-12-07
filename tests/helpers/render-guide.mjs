@@ -30,5 +30,7 @@ const out = {
   sitemapWithFixture: guides.guideSitemapEntries([fixture]),
   sitemapEmpty: guides.guideSitemapEntries([]),
   registrySlugs: registry.GUIDES.map(g => g.slug),
+  // What the site lists in this child process (VERCEL_ENV is "preview" here, so the preview-only sample counts).
+  listedSlugs: registry.getGuides().map(g => g.slug),
 };
 process.stdout.write(JSON.stringify(out));

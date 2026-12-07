@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { sizeOf } from './helpers/image-size.mjs';
 import fixture from './fixtures/guide-fixture';
 import type { Guide } from '../src/content/guides/types';
-import { GUIDES, getGuides, hasGuides } from '../src/content/guides';
+import { GUIDES, PREVIEW_ONLY_GUIDES, getGuides, hasGuides } from '../src/content/guides';
 import { guideJsonLd, guideMetadata, guidePageTitle, guideSitemapEntries } from '../src/lib/guides';
 import { inlineHrefs, isInternalHref, plainText } from '../src/lib/guide-text';
 import { BRAND_SITE_URL, SITE_NAME } from '../src/lib/seo';
@@ -283,16 +283,16 @@ test('registry: the test fixture is not in it, and nothing in src imports from t
 });
 
 test('registry: every guide is its own file named after its slug, slugs unique', () => {
-  const slugs = GUIDES.map(g => g.slug);
+  const slugs = [...GUIDES, ...PREVIEW_ONLY_GUIDES].map(g => g.slug);
   assert.equal(new Set(slugs).size, slugs.length, 'duplicate guide slug');
-  for (const g of GUIDES) {
+  for (const g of [...GUIDES, ...PREVIEW_ONLY_GUIDES]) {
     assert.ok(existsSync(join(root, `src/content/guides/${g.slug}.ts`)), `no src/content/guides/${g.slug}.ts`);
   }
 });
 
 test('every registered guide passes every check (FAQ schema, metas, links, alt text, wording)', () => {
-  const routes = knownRoutes([...GUIDES]);
-  for (const g of GUIDES) {
+  const routes = knownRoutes([...GUIDES, ...PREVIEW_ONLY_GUIDES]);
+  for (const g of [...GUIDES, ...PREVIEW_ONLY_GUIDES]) {
     assert.deepEqual(checkGuide(g, { publicDir: SITE_PUBLIC, routes }), [], `guide ${g.slug} has problems`);
   }
 });
@@ -391,9 +391,9 @@ test('metadata: relative canonical, full og block of type article, absolute titl
   assert.match(readFileSync(join(root, 'src/app/layout.tsx'), 'utf8'), /metadataBase:\s*new URL\(SITE_URL\)/);
 });
 
-test('sitemap: no guide entries while the registry is empty; each guide gets its dateModified', () => {
+test('sitemap: no guide entries while the registry is empty; each guide gets its dateModified', async () => {
   assert.deepEqual(guideSitemapEntries([]), []);
-  const urls = sitemap().map(e => e.url);
+  const urls = (await sitemap()).map(e => e.url);
   if (!hasGuides()) {
     // The /guides index must not be listed while the registry is empty. A
     // standalone article already on dev (/guides/how-to-clean-a-wooden-crib)
@@ -404,7 +404,7 @@ test('sitemap: no guide entries while the registry is empty; each guide gets its
     );
   } else {
     for (const g of GUIDES) {
-      const hits = sitemap().filter(e => e.url.endsWith(`/guides/${g.slug}`));
+      const hits = (await sitemap()).filter(e => e.url.endsWith(`/guides/${g.slug}`));
       assert.equal(hits.length, 1, `${g.slug} not in the sitemap exactly once`);
       assert.equal(hits[0].lastModified, g.dateModified);
     }
@@ -418,7 +418,10 @@ test('sitemap: no guide entries while the registry is empty; each guide gets its
 test('routes: static, no searchParams, unknown slugs 404, empty index 404s', () => {
   const page = readFileSync(join(root, 'src/app/guides/[slug]/page.tsx'), 'utf8');
   const index = readFileSync(join(root, 'src/app/guides/page.tsx'), 'utf8');
-  assert.match(page, /export const dynamicParams = false;/);
+  // Soro-posted guides are rendered on first request and then served as static ISR pages (see the page comment);
+  // an unknown slug is still a 404 and nothing reads the request.
+  assert.match(page, /export const dynamicParams = true;/);
+  assert.match(page, /export const revalidate = 600;/);
   assert.match(page, /export function generateStaticParams/);
   assert.match(page, /notFound\(\)/);
   assert.match(index, /if \(guides\.length === 0\) notFound\(\);/);
@@ -443,6 +446,7 @@ type Rendered = {
   sitemapWithFixture: { url: string; lastModified: string }[];
   sitemapEmpty: unknown[];
   registrySlugs: string[];
+  listedSlugs: string[];
 };
 
 /**
@@ -520,7 +524,8 @@ test('rendered index and footer: index lists the fixture; footer has no /guides 
   assert.ok(r.indexHtml.includes(`href="/guides/${fixture.slug}"`));
   assert.ok(r.indexHtml.includes('<h1 class="headline-xl">Guides</h1>'));
   assert.deepEqual(r.registrySlugs, GUIDES.map(g => g.slug));
-  if (r.registrySlugs.length === 0) {
+  // The footer follows what the site lists: the registry, plus the preview-only sample on a preview build.
+  if (r.listedSlugs.length === 0) {
     assert.ok(!r.footerHtml.includes('href="/guides"'), 'footer links /guides while there are no guides');
     assert.ok(!r.footerHtml.includes('All guides'));
   } else {

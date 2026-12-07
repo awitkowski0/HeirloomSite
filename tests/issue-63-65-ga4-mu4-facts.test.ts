@@ -166,11 +166,11 @@ test('#65 MU4 JSON-LD keeps shippingDetails and return policy; availability stay
   assert.equal(brand.name, 'Old Town Oak');
 });
 
-test('L-20261123-7: canonical host is the brand site; sitemap and feed are unchanged in this PR', () => {
+test('L-20261123-7: canonical host is the brand site; sitemap and feed are unchanged in this PR', async () => {
   assert.equal(BRAND_SITE_URL, BRAND);
   assert.equal(String(SITE_URL).includes('vercel.app'), false);
   assert.equal(BRAND_SITE_URL.includes('vercel.app'), false);
-  const urls = sitemap().map(e => e.url);
+  const urls = (await sitemap()).map(e => e.url);
   assert.equal(urls.every(u => u.startsWith(String(SITE_URL))), true);
   assert.equal(urls.some(u => u.includes('vercel.app')), false);
   // Current origin/dev sitemap is the trimmed set from HS #170, plus later additions (guides).
