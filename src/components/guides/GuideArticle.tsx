@@ -138,15 +138,17 @@ export default function GuideArticle({ guide }: { guide: Guide }) {
       ))}
 
       <hr className="doc-rule" />
-      <section className="guide-faq">
-        <h2 className="headline-md">Frequently asked questions</h2>
-        {guide.faq.map(f => (
-          <div key={f.q}>
-            <h3>{f.q}</h3>
-            <p>{f.a}</p>
-          </div>
-        ))}
-      </section>
+      {guide.faq.length > 0 ? (
+        <section className="guide-faq">
+          <h2 className="headline-md">Frequently asked questions</h2>
+          {guide.faq.map(f => (
+            <div key={f.q}>
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </div>
+          ))}
+        </section>
+      ) : null}
 
       {guide.related.length > 0 ? (
         <section className="guide-related">

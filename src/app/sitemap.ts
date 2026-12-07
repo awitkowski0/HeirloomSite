@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { getBrowsableProducts, getTaxonomyNodes } from '@/lib/content';
 import { getCollections } from '@/lib/collections';
 import { SITE_URL } from '@/lib/seo';
-import { getGuides } from '@/content/guides';
+import { getAllGuides } from '@/lib/soro/guides';
 import { guideSitemapEntries } from '@/lib/guides';
 
 /**
@@ -18,7 +18,9 @@ import { guideSitemapEntries } from '@/lib/guides';
  * signal back, stamp a real per-item date in scripts/build-data.mjs (source
  * file mtime) and read it here; do not reintroduce a build timestamp.
  */
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, changeFrequency: 'weekly', priority: 1 },
     { url: `${SITE_URL}/products`, changeFrequency: 'weekly', priority: 0.9 },
@@ -78,7 +80,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
    * Guides: nothing while the registry is empty, otherwise /guides plus one
    * entry per article, each with its own dateModified as lastModified.
    */
-  const guideRoutes = guideSitemapEntries(getGuides());
+  // Standalone repo guides (e.g. /guides/how-to-clean-a-wooden-crib) already
+  // sit in staticRoutes. Keep the first entry and drop the duplicate.
+  const seen = new Set(staticRoutes.map(e => e.url));
+  const guideRoutes = guideSitemapEntries(await getAllGuides()).filter(e => {
+    if (seen.has(e.url)) return false;
+    seen.add(e.url);
+    return true;
+  });
 
   return [...staticRoutes, ...categoryRoutes, ...collectionRoutes, ...productRoutes, ...guideRoutes];
 }

@@ -77,6 +77,7 @@ export function guideBreadcrumb(guide: Guide): { name: string; path: string }[] 
 
 /** The three JSON-LD blocks a guide page carries: Article, FAQPage, BreadcrumbList. */
 export function guideJsonLd(guide: Guide): Record<string, unknown>[] {
+  // A FAQPage block only when the article has FAQ items (an article posted by Soro may have none).
   return [
     articleJsonLd({
       headline: guide.title,
@@ -86,15 +87,15 @@ export function guideJsonLd(guide: Guide): Record<string, unknown>[] {
       datePublished: guide.datePublished,
       dateModified: guide.dateModified,
     }),
-    faqPageJsonLd(guide.faq.map(f => ({ question: f.q, answerText: plainText(f.a) }))),
+    ...(guide.faq.length > 0 ? [faqPageJsonLd(guide.faq.map(f => ({ question: f.q, answerText: plainText(f.a) })))] : []),
     breadcrumbJsonLd(guideBreadcrumb(guide)),
   ];
 }
 
 /** Metadata for the /guides index (only rendered once a guide exists). */
-export function guidesIndexMetadata(guides: Guide[]): Metadata {
+export function guidesIndexMetadata(guides: { ogImage?: Guide['ogImage'] }[]): Metadata {
   const title = `${GUIDES_INDEX.metaTitle} | ${SITE_NAME}`;
-  const image = guides[0]?.ogImage;
+  const image = guides.find(g => g.ogImage)?.ogImage;
   return {
     title: { absolute: title },
     description: GUIDES_INDEX.metaDescription,
@@ -123,7 +124,7 @@ export function guidesIndexMetadata(guides: Guide[]): Metadata {
  * dateModified - a real per-page date, never the build time (see the comment
  * in src/app/sitemap.ts).
  */
-export function guideSitemapEntries(guides: Guide[]): MetadataRoute.Sitemap {
+export function guideSitemapEntries(guides: { slug: string; dateModified: string }[]): MetadataRoute.Sitemap {
   if (guides.length === 0) return [];
   const newest = guides.reduce((a, g) => (Date.parse(g.dateModified) > Date.parse(a) ? g.dateModified : a), guides[0].dateModified);
   return [

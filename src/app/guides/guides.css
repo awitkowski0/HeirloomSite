@@ -12,7 +12,7 @@
 }
 
 .guide-breadcrumb li + li::before {
-  content: '/';
+  content: '>';
   margin-right: 6px;
 }
 
