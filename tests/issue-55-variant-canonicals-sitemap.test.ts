@@ -54,7 +54,12 @@ test('#55 sitemap: brand host only, no duplicates, /privacy present, base produc
     assert.equal(url.includes('vercel.app'), false, url);
     const entry = entries.find(e => e.url === url);
     assert.ok(entry);
-    assert.equal(Object.hasOwn(entry, 'lastModified'), false, url);
+    // /guides carries the newest listed guide's dateModified, a real per-page date.
+    if (pathOf(url) === '/guides') {
+      assert.ok(Object.hasOwn(entry, 'lastModified'), url);
+    } else {
+      assert.equal(Object.hasOwn(entry, 'lastModified'), false, url);
+    }
   }
   const counts = {
     home: 0,

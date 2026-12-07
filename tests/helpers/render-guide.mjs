@@ -13,6 +13,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 const { default: fixture } = await import('../fixtures/guide-fixture.ts');
 const { default: GuideArticle } = await import('../../src/components/guides/GuideArticle.tsx');
 const { default: GuideIndex } = await import('../../src/components/guides/GuideIndex.tsx');
+const { toListItem } = await import('../../src/content/guides/standalone.ts');
 const { default: Footer } = await import('../../src/components/layout/Footer.tsx');
 const guides = await import('../../src/lib/guides.ts');
 const seo = await import('../../src/lib/seo.ts');
@@ -22,7 +23,7 @@ const out = {
   siteUrl: seo.SITE_URL,
   siteName: seo.SITE_NAME,
   articleHtml: renderToStaticMarkup(h(GuideArticle, { guide: fixture })),
-  indexHtml: renderToStaticMarkup(h(GuideIndex, { guides: [fixture] })),
+  indexHtml: renderToStaticMarkup(h(GuideIndex, { guides: [toListItem(fixture)] })),
   footerHtml: renderToStaticMarkup(h(Footer)),
   metadata: guides.guideMetadata(fixture),
   indexMetadata: guides.guidesIndexMetadata([fixture]),

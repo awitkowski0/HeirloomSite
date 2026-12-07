@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { sizeOf } from './helpers/image-size.mjs';
 import fixture from './fixtures/guide-fixture';
 import type { Guide } from '../src/content/guides/types';
-import { GUIDES, PREVIEW_ONLY_GUIDES, getGuides, hasGuides } from '../src/content/guides';
+import { GUIDES, PREVIEW_ONLY_GUIDES, getGuides } from '../src/content/guides';
 import { guideJsonLd, guideMetadata, guidePageTitle, guideSitemapEntries } from '../src/lib/guides';
 import { inlineHrefs, isInternalHref, plainText } from '../src/lib/guide-text';
 import { BRAND_SITE_URL, SITE_NAME } from '../src/lib/seo';
@@ -391,28 +391,64 @@ test('metadata: relative canonical, full og block of type article, absolute titl
   assert.match(readFileSync(join(root, 'src/app/layout.tsx'), 'utf8'), /metadataBase:\s*new URL\(SITE_URL\)/);
 });
 
-test('sitemap: no guide entries while the registry is empty; each guide gets its dateModified', async () => {
+test('sitemap: no guide entries from an empty list; listed guides (repo + stored) each appear once', async () => {
   assert.deepEqual(guideSitemapEntries([]), []);
   const urls = (await sitemap()).map(e => e.url);
-  if (!hasGuides()) {
-    // The /guides index must not be listed while the registry is empty. A
-    // standalone article already on dev (/guides/how-to-clean-a-wooden-crib)
-    // stays in the static sitemap; it is not a registry entry.
-    assert.ok(
-      !urls.some(u => /\/guides$/.test(u)),
-      'sitemap lists /guides while there are no registry guides',
-    );
-  } else {
-    for (const g of GUIDES) {
-      const hits = (await sitemap()).filter(e => e.url.endsWith(`/guides/${g.slug}`));
-      assert.equal(hits.length, 1, `${g.slug} not in the sitemap exactly once`);
-      assert.equal(hits[0].lastModified, g.dateModified);
-    }
-    assert.equal(urls.filter(u => u.endsWith('/guides')).length, 1);
+  const { getAllGuides, STANDALONE_GUIDES } = await import('../src/lib/soro/guides');
+  const listed = await getAllGuides();
+  assert.ok(STANDALONE_GUIDES.some(g => g.slug === 'how-to-clean-a-wooden-crib'));
+  assert.ok(listed.some(g => g.slug === 'how-to-clean-a-wooden-crib'), 'standalone repo guide missing from the merged list');
+  // The /guides index is listed once there is anything to show (including a standalone repo page).
+  assert.equal(urls.filter(u => /\/guides$/.test(u)).length, 1, 'sitemap must list /guides exactly once');
+  for (const g of listed) {
+    const hits = urls.filter(u => u.endsWith(`/guides/${g.slug}`));
+    assert.equal(hits.length, 1, `${g.slug} not in the sitemap exactly once`);
   }
   const withFixture = guideSitemapEntries([fixture]);
   assert.deepEqual(withFixture.map(e => e.url.replace(/^https?:\/\/[^/]+/, '')), ['/guides', `/guides/${fixture.slug}`]);
   assert.ok(withFixture.every(e => e.lastModified === fixture.dateModified));
+});
+
+test('list merge: standalone repo guides plus registry plus stored, repo wins a slug, sitemap lists each once', async () => {
+  const { mergeGuideLists, STANDALONE_GUIDES, toListItem } = await import('../src/content/guides/standalone');
+  const { getAllGuides } = await import('../src/lib/soro/guides');
+  const listed = await getAllGuides();
+  assert.ok(listed.some(g => g.slug === 'how-to-clean-a-wooden-crib'));
+  assert.equal(listed.filter(g => g.slug === 'how-to-clean-a-wooden-crib').length, 1);
+
+  const repo = [...STANDALONE_GUIDES, toListItem(fixture)];
+  const stored = [
+    { slug: 'how-to-clean-a-wooden-crib', title: 'Stored copy must lose', dateModified: '2026-12-01T00:00:00-05:00', lede: 'no' },
+    { slug: 'stored-only-guide', title: 'A stored guide', dateModified: '2026-12-02T00:00:00-05:00', lede: 'yes' },
+    toListItem({ ...fixture, title: 'Stored fixture must lose', dateModified: '2026-12-03T00:00:00-05:00' }),
+  ];
+  const merged = mergeGuideLists(repo, stored);
+  const bySlug = Object.fromEntries(merged.map(g => [g.slug, g]));
+  assert.equal(bySlug['how-to-clean-a-wooden-crib'].title, 'How to Clean a Wooden Crib');
+  assert.equal(bySlug[fixture.slug].title, fixture.title);
+  assert.equal(bySlug['stored-only-guide'].title, 'A stored guide');
+  assert.equal(merged.length, 3);
+  assert.deepEqual(merged.map(g => g.slug), ['stored-only-guide', 'how-to-clean-a-wooden-crib', fixture.slug]);
+
+  const urls = (await sitemap()).map(e => e.url);
+  assert.equal(urls.filter(u => u.endsWith('/guides')).length, 1);
+  assert.equal(urls.filter(u => u.endsWith('/guides/how-to-clean-a-wooden-crib')).length, 1);
+});
+
+test('rendered article shows a visible Home > Guides > title breadcrumb and BreadcrumbList schema', () => {
+  const r = renderFixture();
+  const html = r.articleHtml;
+  const crumbs = html.match(/<nav aria-label="Breadcrumb"[\s\S]*?<\/nav>/);
+  assert.ok(crumbs, 'visible breadcrumb nav is missing');
+  assert.match(crumbs[0], /<a href="\/">Home<\/a>/);
+  assert.match(crumbs[0], /<a href="\/guides">Guides<\/a>/);
+  assert.ok(decode(crumbs[0]).includes(fixture.title));
+  assert.match(crumbs[0], /aria-current="page"/);
+  const css = readFileSync(join(root, 'src/app/guides/guides.css'), 'utf8');
+  assert.match(css, /content:\s*['"]>['"]/);
+  const list = r.jsonLd.find((b: Loose) => b['@type'] === 'BreadcrumbList');
+  assert.ok(list, 'BreadcrumbList schema missing');
+  assert.deepEqual(list.itemListElement.map((c: Loose) => c.name), ['Home', 'Guides', fixture.title]);
 });
 
 test('routes: static, no searchParams, unknown slugs 404, empty index 404s', () => {
@@ -524,12 +560,9 @@ test('rendered index and footer: index lists the fixture; footer has no /guides 
   assert.ok(r.indexHtml.includes(`href="/guides/${fixture.slug}"`));
   assert.ok(r.indexHtml.includes('<h1 class="headline-xl">Guides</h1>'));
   assert.deepEqual(r.registrySlugs, GUIDES.map(g => g.slug));
-  // The footer follows what the site lists: the registry, plus the preview-only sample on a preview build.
-  if (r.listedSlugs.length === 0) {
-    assert.ok(!r.footerHtml.includes('href="/guides"'), 'footer links /guides while there are no guides');
-    assert.ok(!r.footerHtml.includes('All guides'));
-  } else {
-    assert.ok(r.footerHtml.includes('href="/guides"'));
-  }
+  // The footer "All guides" link is shown once any repo guide exists
+  // (including the standalone how-to-clean page), so /guides is reachable from every page.
+  assert.ok(r.footerHtml.includes('href="/guides"'), 'footer is missing the All guides link');
+  assert.ok(r.footerHtml.includes('All guides'));
   assert.ok(r.footerHtml.includes('href="/timeline"'), 'footer Guides column did not render');
 });

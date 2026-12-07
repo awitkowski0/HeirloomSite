@@ -1,4 +1,5 @@
 import type { Guide } from './types';
+import { STANDALONE_GUIDES } from './standalone';
 import sampleChoosingACribFinish from './sample-choosing-a-crib-finish';
 
 /**
@@ -56,5 +57,8 @@ export function getGuide(slug: string): Guide | undefined {
 }
 
 export function hasGuides(): boolean {
-  return LISTED.length > 0;
+  // The /guides index and the footer "All guides" link are shown once any
+  // repo guide exists, including a standalone page such as
+  // how-to-clean-a-wooden-crib, even while the registry is empty.
+  return LISTED.length > 0 || STANDALONE_GUIDES.length > 0;
 }

@@ -80,7 +80,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
    * Guides: nothing while the registry is empty, otherwise /guides plus one
    * entry per article, each with its own dateModified as lastModified.
    */
-  const guideRoutes = guideSitemapEntries(await getAllGuides());
+  // Standalone repo guides (e.g. /guides/how-to-clean-a-wooden-crib) already
+  // sit in staticRoutes. Keep the first entry and drop the duplicate.
+  const seen = new Set(staticRoutes.map(e => e.url));
+  const guideRoutes = guideSitemapEntries(await getAllGuides()).filter(e => {
+    if (seen.has(e.url)) return false;
+    seen.add(e.url);
+    return true;
+  });
 
   return [...staticRoutes, ...categoryRoutes, ...collectionRoutes, ...productRoutes, ...guideRoutes];
 }

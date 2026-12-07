@@ -88,7 +88,8 @@ export default function Footer() {
               <li>
                 <Link href="/guides/how-to-clean-a-wooden-crib">How to Clean a Wooden Crib</Link>
               </li>
-              {/* Only once at least one registry guide exists: until then /guides is a 404. */}
+              {/* "All guides" once the /guides index has anything to list: a
+                  standalone repo page, a registry entry, or the preview sample. */}
               {hasGuides() ? (
                 <li>
                   <Link href="/guides">All guides</Link>

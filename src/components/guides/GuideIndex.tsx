@@ -1,12 +1,11 @@
 import Link from 'next/link';
-import type { Guide } from '@/content/guides/types';
 import { GUIDES_INDEX } from '@/content/guides';
+import type { GuideListItem } from '@/content/guides/standalone';
 import { breadcrumbJsonLd, jsonLdScript } from '@/lib/seo';
-import { plainText } from '@/lib/guide-text';
 import { formatGuideDate, guidePath, GUIDES_PATH } from '@/lib/guides';
 
 /* The /guides index: one card per guide, newest update first. */
-export default function GuideIndex({ guides }: { guides: Guide[] }) {
+export default function GuideIndex({ guides }: { guides: GuideListItem[] }) {
   return (
     <div className="container doc-page guide-index">
       <script
@@ -30,7 +29,7 @@ export default function GuideIndex({ guides }: { guides: Guide[] }) {
                 {g.title}
               </Link>
             </h2>
-            <p>{plainText(g.answerFirst[0] ?? '')}</p>
+            <p>{g.lede}</p>
             <p className="label-caps text-on-surface-variant">
               Updated <time dateTime={g.dateModified}>{formatGuideDate(g.dateModified)}</time>
             </p>
