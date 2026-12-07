@@ -172,7 +172,7 @@ test('alignment everywhere: page list carries the one sentence (with a relative 
   assert.ok(SHARED_PRODUCT_HIGHLIGHTS.includes(AREA));
 });
 
-test('footer: #158 footer change folded in: no "This is our warehouse" sentence, street kept, smaller footer-warehouse style, nothing else from #158', () => {
+test('footer: #158 footer change folded in: no "This is our warehouse" sentence, street kept, smaller footer-warehouse style, #158 logo and family-owned line carried by #159', () => {
   assert.doesNotMatch(WAREHOUSE_FOOTER_LINE, /This is our warehouse|not a showroom/);
   assert.equal(
     WAREHOUSE_FOOTER_LINE,
@@ -181,6 +181,7 @@ test('footer: #158 footer change folded in: no "This is our warehouse" sentence,
   const footer = read('src/components/layout/Footer.tsx');
   assert.ok(footer.includes('footer-contact footer-warehouse'));
   assert.match(read('src/app/globals.css'), /\.footer-warehouse \{[^}]*font-size: 13px;/);
-  // Not brought over from #158: family-owned line, BrandLogo.
-  assert.doesNotMatch(footer, /FOOTER_FAMILY_OWNED_LINE|BrandLogo/);
+  // This branch carries the rest of #158 (family-owned line, BrandLogo) on purpose.
+  assert.match(footer, /FOOTER_FAMILY_OWNED_LINE/);
+  assert.match(footer, /BrandLogo/);
 });

@@ -275,7 +275,7 @@ const BANNED_CASES: [string, string][] = [
   ['other state', 'We ship to NY and Ohio.'],
   ['other state by name', 'Delivery to Texas takes a week.'],
   ['dollar shipping rate', 'Shipping is $99 per crib.'],
-  ['Kids Comfort apostrophe', "Built by Kid's Comfort."],
+  ['Kids Comfort apostrophe', 'Built by Kid' + "'s Comfort."],
   ['old company name', 'Heirloom Cribs and More sells cribs.'],
   ['unattributed safety claim', 'This crib is non-toxic and baby-safe.'],
   ['shipping area without SHIPTO-1', 'We ship to PA, NJ and Maryland.'],

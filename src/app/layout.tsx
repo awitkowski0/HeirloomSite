@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from 'next';
 import { GFS_Didot, Open_Sans } from 'next/font/google';
-import Script from 'next/script';
 import './globals.css';
 import { Providers } from './providers';
 import Header from '@/components/layout/Header';
 import BottomNav from '@/components/layout/BottomNav';
 import Footer from '@/components/layout/Footer';
+import SideRail from '@/components/rail/SideRail';
 import { SITE_NAME, SITE_URL, DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_URL, organizationJsonLd, jsonLdScript } from '@/lib/seo';
 
 /*
@@ -120,14 +120,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </a>
           <Header />
           <main id="main-content">{children}</main>
+          <SideRail />
           <BottomNav />
           <Footer />
         </Providers>
-
-        <Script id="babylist-partner" strategy="afterInteractive">
-          {`window._bl = { partner: window.location.hostname };`}
-        </Script>
-        <Script src="https://babylist.com/add.js" strategy="afterInteractive" />
+        {/* Babylist's add.js is no longer loaded on every page. It loads the
+            first time someone hovers or focuses an Add to Babylist button
+            (src/lib/babylist.ts): a third-party script can read localStorage,
+            and most visits never use it. */}
       </body>
     </html>
   );

@@ -2,7 +2,8 @@
  * Published phone, email, and the ADDR-1 warehouse footer line from
  * Pricing App #269 comment 7064181111 (Director PROOF-2 7064327144;
  * Phil t2095u / CONTACT-1). The warehouse street is shown only in the
- * footer.  The service-area sentence is reused on /contact (no street).
+ * footer. The service-area sentence is reused on /contact (no street).
+ * The family-owned line stays in the footer on this branch (HeirloomSite #158).
  */
 export const PUBLISHED_PHONE = '(484) 293-1840';
 export const PUBLISHED_PHONE_TEL = '+14842931840';
@@ -15,6 +16,14 @@ export const WAREHOUSE_FOOTER_LINE =
 /** Service-area sentence for /contact (no street). Same as the one delivery-area sentence (Phil t2506u). */
 export const SERVICE_AREA_LINE =
   'We ship to PA, NJ and MD. Contact us for shipping in other states.';
+
+/**
+ * One family-owned line added to the existing footer tagline (Phil t2095u:
+ * not more than two lines added). Women-owned is existing approved wording.
+ * LanguageTool en-US: 0 matches.
+ */
+export const FOOTER_FAMILY_OWNED_LINE =
+  'Heirloom Cribs & More is a family-owned, women-owned shop.';
 
 /** Public Instagram profile. Used as a footer link only. */
 export const INSTAGRAM_URL = 'https://www.instagram.com/heirloomcribs/';

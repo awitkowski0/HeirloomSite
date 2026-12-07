@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import CookieSettingsLink from '@/components/consent/CookieSettingsLink';
+import BrandLogo from './BrandLogo';
 import { hasGuides } from '@/content/guides';
 import {
   DELIVERY_AREA_CONTACT_HREF,
   DELIVERY_AREA_CONTACT_TEXT,
   FACEBOOK_URL,
+  FOOTER_FAMILY_OWNED_LINE,
   INSTAGRAM_URL,
   PUBLISHED_EMAIL,
   PUBLISHED_PHONE,
@@ -18,10 +20,11 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <span className="footer-brand">Heirloom Cribs &amp; More</span>
+            <BrandLogo className="footer-brand" />
             <p className="body-md text-on-surface-variant footer-tagline">
               Solid hardwood nursery furniture, made to order. Choose Curbside or White Glove delivery.
             </p>
+            <p className="body-md text-on-surface-variant footer-tagline">{FOOTER_FAMILY_OWNED_LINE}</p>
             <p className="body-md text-on-surface-variant footer-contact">
               <a href={`tel:${PUBLISHED_PHONE_TEL}`}>{PUBLISHED_PHONE}</a>
               {' · '}
@@ -55,6 +58,12 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/products/cribs">Cribs</Link>
+              </li>
+              <li>
+                <Link href="/products/dressers-changing-tables">Changing tables</Link>
+              </li>
+              <li>
+                <Link href="/products/nightstands-storage">Night stands</Link>
               </li>
             </ul>
           </div>
@@ -106,11 +115,11 @@ export default function Footer() {
             internal link is crawled once and then treated as an orphan.
           */}
           <div>
-            <h2 className="label-caps text-primary footer-heading">Our builders</h2>
+            <h2 className="label-caps text-primary footer-heading">
+              <Link href="/about-heirloom">About Us</Link>
+            </h2>
+            <p className="label-caps text-primary footer-subheading">About our builder</p>
             <ul className="footer-links">
-              <li>
-                <Link href="/about-heirloom">About Heirloom</Link>
-              </li>
               <li>
                 <Link href="/builders/old-town-oak">Old Town Oak</Link>
               </li>

@@ -114,6 +114,11 @@ export default function PrivacyPage() {
             come from a person rather than a script.
           </li>
           <li>
+            <strong>Crisp</strong> — live chat. It loads only when you press &ldquo;Chat with
+            us&rdquo;, and then keeps your conversation with us and a cookie so the chat
+            remembers you on your next visit. What you type goes to us through Crisp.
+          </li>
+          <li>
             <strong>Radar</strong> — address autocomplete on the checkout street field.
           </li>
           <li>
@@ -121,7 +126,8 @@ export default function PrivacyPage() {
             which is how we know whether to ask for consent before anything above loads.
           </li>
           <li>
-            <strong>Babylist</strong> — lets our products be added to a Babylist registry.
+            <strong>Babylist</strong> — lets our products be added to a Babylist registry. Its
+            script loads only when you use an Add to Babylist button.
           </li>
           <li>
             <strong>Google Fonts</strong> — typefaces, served to your browser.

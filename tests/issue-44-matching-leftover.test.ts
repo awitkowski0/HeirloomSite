@@ -123,7 +123,7 @@ test('Brand #177 7379651299 after-strings, plus /faq; Kids Comfort growth line i
     ),
   );
 
-  const kids = read('src/app/builders/kids-comfort/page.tsx');
+  const kids = read('src/components/builders/content/kids-comfort.tsx');
   assert.ok(
     kids.includes(
       'Kids Comfort describes its cribs as built to grow with your child through each stage (Kids Comfort catalog).',
