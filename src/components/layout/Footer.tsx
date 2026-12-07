@@ -88,6 +88,9 @@ export default function Footer() {
               <li>
                 <Link href="/guides/how-to-clean-a-wooden-crib">How to Clean a Wooden Crib</Link>
               </li>
+              <li>
+                <Link href="/guides/are-convertible-cribs-worth-it">Are Convertible Cribs Worth It for Your Family?</Link>
+              </li>
               {/* "All guides" once the /guides index has anything to list: a
                   standalone repo page, a registry entry, or the preview sample. */}
               {hasGuides() ? (
