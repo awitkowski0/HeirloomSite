@@ -101,6 +101,9 @@ export default function Footer() {
                 <Link href="/guides/are-convertible-cribs-worth-it">Are Convertible Cribs Worth It for Your Family?</Link>
               </li>
               <li>
+                <Link href="/guides/crib-conversion-kit-compatibility-checks">Crib Conversion Kit Compatibility Checks</Link>
+              </li>
+              <li>
                 {/* A plain <a>: see src/app/blog/page.tsx for why not <Link>. */}
                 <a href="/blog">Blog</a>
               </li>
