@@ -301,6 +301,26 @@ test('banned wording in the title, meta description and image text is held too, 
   assert.deepEqual(hits.map(h => h.line), [11]);
 });
 
+test('wood names pass: cherry, oak, red oak, white oak (Phil, Dec 10 2026, Soro rules review)', () => {
+  for (const ok of [
+    'Why maple, oak or cherry beat pine for quality nursery furniture.',
+    'Custom orders can request oak (red or white), cherry or other woods.',
+    'Red oak and white oak are hardwoods; cherry wood is another option.',
+    "The Michaels Cherry stain and Michael's Cherry finish are stain names.",
+  ]) assert.deepEqual(checkCopy(ok, 1), [], ok);
+});
+
+test('the other Soro wording rules still hold after the wood-name change', () => {
+  for (const bad of [
+    'Made in the USA.',
+    'Built by Amish craftsmen.',
+    'American hardwood furniture.',
+    'We assemble it for you.',
+    'Our cribs are certified.',
+    'This crib is the safest choice.',
+  ]) assert.ok(checkCopy(bad, 1).length > 0, bad);
+});
+
 test('allowed wording passes: the SHIPTO-1 sentence, PA/NJ/MD, White Glove assembly, "Michaels Cherry", "Kids Comfort"', () => {
   for (const ok of [
     'We ship to PA, NJ and MD. Contact us for shipping in other states.',

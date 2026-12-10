@@ -59,7 +59,9 @@ integration screen before switching it on.
   street address, any phone number, in-home assembly, assembly without White
   Glove, shipping or delivery to a state other than PA, NJ or MD, dollar
   shipping rates, "Kid's Comfort" with an apostrophe (it is "Kids Comfort"),
-  unattributed safety claims, Cherry or Red Oak (Brown Maple only). Any
+  unattributed safety claims. Wood names (cherry, oak, red oak, white oak)
+  are allowed, since custom orders can request them (Phil, Dec 10 2026, Soro
+  rules review). Any
   "we ship to" must use the exact SHIPTO-1 sentence: "We ship to PA, NJ and MD.
   Contact us for shipping in other states."
 - Real product photos only. The one featured image is used only if it is a
