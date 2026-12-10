@@ -36,6 +36,13 @@ export const STANDALONE_GUIDES: readonly GuideListItem[] = [
     dateModified: '2026-12-07T07:32:00-05:00',
     lede: 'Are convertible cribs worth it? See when solid hardwood, planned conversion kits, and lasting design make the investment practical for families over time.',
   },
+  {
+    slug: 'crib-conversion-kit-compatibility-checks',
+    title: 'Crib Conversion Kit Compatibility Checks',
+    // First published with this page, from Soro article f447066e (10 Dec 2026).
+    dateModified: '2026-12-10T07:00:00-05:00',
+    lede: 'Crib conversion kit compatibility depends on the exact crib model, hardware, and rail design. Learn what to confirm before you order hardwood furniture.',
+  },
 ];
 
 export function toListItem(g: Pick<Guide, 'slug' | 'title' | 'dateModified' | 'answerFirst'> & { ogImage?: Guide['ogImage'] }): GuideListItem {
