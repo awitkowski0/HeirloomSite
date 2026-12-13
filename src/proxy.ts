@@ -14,9 +14,21 @@ import { NextResponse, type NextRequest } from 'next/server';
  */
 export function proxy(req: NextRequest): NextResponse {
   const { pathname } = req.nextUrl;
+
+  /*
+   * Meta Shop handoff: /checkout?products=ID:qty,...&coupon=...&cart_origin=meta_shops
+   * is served by /checkout/meta-shop (query string kept) so the plain /checkout
+   * stays static. Only a request that carries a products param is rewritten.
+   */
+  if (pathname === '/checkout' && req.nextUrl.searchParams.has('products')) {
+    const url = req.nextUrl.clone();
+    url.pathname = '/checkout/meta-shop';
+    return NextResponse.rewrite(url);
+  }
+
   const prefix = '/checkout/';
   if (!pathname.startsWith(prefix)) return NextResponse.next();
-  if (pathname === '/checkout/buy') return NextResponse.next();
+  if (pathname === '/checkout/buy' || pathname === '/checkout/meta-shop') return NextResponse.next();
 
   const rawSegment = pathname.slice(prefix.length);
   if (!rawSegment) return NextResponse.next();

@@ -15,6 +15,8 @@ interface Props {
   /** To recompute the discount preview against the CURRENT cart. */
   cart: CartItemPayload[];
   applied: AppliedCoupon | null;
+  /** Pre-fills the box only; the shopper still presses Apply. */
+  initialCode?: string;
   onApply: (coupon: AppliedCoupon) => void;
   onRemove: () => void;
   /** True while the main checkout form is submitting. */
@@ -30,8 +32,8 @@ interface Props {
  * same reasoning as the newsletter popup) because POST /api/coupon/validate
  * has its own action distinct from checkout's - see turnstile-action.ts.
  */
-export default function CouponInput({ cart, applied, onApply, onRemove, disabled }: Props) {
-  const [code, setCode] = useState('');
+export default function CouponInput({ cart, applied, initialCode, onApply, onRemove, disabled }: Props) {
+  const [code, setCode] = useState(initialCode ?? '');
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const [turnstileToken, setTurnstileToken] = useState('');

@@ -55,9 +55,11 @@ import AlsoLike, { type Recommendation } from './AlsoLike';
 interface Props {
   /** productName -> its bundle items, from the build-time catalogue. */
   recommendations: Record<string, Recommendation[]>;
+  /** A coupon code to pre-fill in the coupon box (not applied); Meta Shop links carry one. */
+  couponPrefill?: string;
 }
 
-export default function CheckoutClient({ recommendations }: Props) {
+export default function CheckoutClient({ recommendations, couponPrefill }: Props) {
   const { cart, hydrated, subtotal, clearCart, removeFromCart, updateQuantity } = useCart();
 
   /*
@@ -781,6 +783,7 @@ export default function CheckoutClient({ recommendations }: Props) {
             <CouponInput
               cart={cartPayload}
               applied={appliedCoupon}
+              initialCode={couponPrefill}
               onApply={setAppliedCoupon}
               onRemove={() => setAppliedCoupon(null)}
               disabled={submitting}
