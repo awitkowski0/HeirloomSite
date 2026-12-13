@@ -72,13 +72,33 @@ test('footer Instagram and Facebook URLs are set (Phil t2981u)', () => {
 
 test('footer social links are Instagram and Facebook icons with accessible labels', () => {
   const footer = read('src/components/layout/Footer.tsx');
-  assert.match(footer, /aria-label="Follow us on Instagram"/);
-  assert.match(footer, /aria-label="Follow us on Facebook"/);
+  assert.match(footer, /role="listitem"\s+aria-label="Instagram"/);
+  assert.match(footer, /role="listitem"\s+aria-label="Facebook"/);
+  assert.doesNotMatch(footer, /aria-label="Follow us on /);
   assert.equal((footer.match(/rel="me noopener noreferrer"/g) ?? []).length, 2);
   assert.equal((footer.match(/target="_blank"/g) ?? []).length, 2);
   assert.equal((footer.match(/<svg/g) ?? []).length, 2, 'expected one inline SVG per social link');
-  assert.equal((footer.match(/footer-social/g) ?? []).length, 1, 'both icons share one .footer-social row');
+  assert.equal((footer.match(/footer-social"/g) ?? []).length, 1, 'both icons share one .footer-social row');
   assert.doesNotMatch(footer, /twitter|x\.com/i, 'only Instagram and Facebook are active');
+});
+
+test('footer social icons sit under a "Follow us" heading and form a labelled list (Phil follow-up)', () => {
+  const footer = read('src/components/layout/Footer.tsx');
+  const css = read('src/app/globals.css');
+  assert.match(
+    footer,
+    /<p className="label-caps text-primary footer-heading footer-social-label" id="footer-follow-label">Follow us<\/p>/,
+  );
+  assert.doesNotMatch(footer, /Follow us:/);
+  const labelIdx = footer.indexOf('id="footer-follow-label"');
+  const socialIdx = footer.indexOf('footer-social"');
+  assert.ok(labelIdx > 0 && labelIdx < socialIdx, '"Follow us" label must come directly above .footer-social');
+  assert.match(footer, /className="body-md text-on-surface-variant footer-social"\s+role="list"\s+aria-labelledby="footer-follow-label"/);
+  assert.equal((footer.match(/role="listitem"/g) ?? []).length, 2);
+  assert.equal((footer.match(/width: '36px', height: '36px'/g) ?? []).length, 2, '36px tap targets');
+  assert.match(css, /\.footer-social-label \{\s*margin: 16px 0 10px;\s*\}/);
+  // The label rule follows .footer-heading, so its margins win at equal specificity.
+  assert.ok(css.indexOf('.footer-social-label {') > css.indexOf('.footer-heading {'));
 });
 
 test('default og:image is a 1200x630 real product photo on the brand host', () => {

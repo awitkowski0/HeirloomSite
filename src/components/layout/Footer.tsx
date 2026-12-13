@@ -36,17 +36,22 @@ export default function Footer() {
               {WAREHOUSE_FOOTER_LINE.split(DELIVERY_AREA_CONTACT_TEXT)[1]}
             </p>
             {INSTAGRAM_URL || FACEBOOK_URL ? (
+              <>
+              <p className="label-caps text-primary footer-heading footer-social-label" id="footer-follow-label">Follow us</p>
               <p
                 className="body-md text-on-surface-variant footer-social"
-                style={{ display: 'flex', alignItems: 'center', gap: '16px' }}
+                role="list"
+                aria-labelledby="footer-follow-label"
+                style={{ display: 'flex', alignItems: 'center', gap: '16px', margin: '-6px 0 0 -6px' }}
               >
                 {INSTAGRAM_URL ? (
                   <a
                     href={INSTAGRAM_URL}
                     rel="me noopener noreferrer"
                     target="_blank"
-                    aria-label="Follow us on Instagram"
-                    style={{ display: 'inline-flex', padding: '6px', margin: '-6px' }}
+                    role="listitem"
+                    aria-label="Instagram"
+                    style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '36px', height: '36px' }}
                   >
                     <svg
                       width="24"
@@ -71,8 +76,9 @@ export default function Footer() {
                     href={FACEBOOK_URL}
                     rel="me noopener noreferrer"
                     target="_blank"
-                    aria-label="Follow us on Facebook"
-                    style={{ display: 'inline-flex', padding: '6px', margin: '-6px' }}
+                    role="listitem"
+                    aria-label="Facebook"
+                    style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '36px', height: '36px' }}
                   >
                     <svg
                       width="24"
@@ -87,6 +93,7 @@ export default function Footer() {
                   </a>
                 ) : null}
               </p>
+              </>
             ) : null}
           </div>
           <div>
