@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/social-meta';
 import Link from 'next/link';
 import { getCollections } from '@/lib/collections';
 import { breadcrumbJsonLd, jsonLdScript } from '@/lib/seo';
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   description:
     'Browse each Heirloom collection as a range — crib, dresser, nightstand and chest designed together in one design language.',
   alternates: { canonical: '/collections' },
-  openGraph: { url: '/collections' },
+  ...socialMeta({ path: '/collections' }),
 };
 
 /**

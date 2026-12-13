@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/social-meta';
 import Link from 'next/link';
 import { getShowroom, getInventory } from '@/lib/content';
 import { variantHref } from '@/lib/variants';
@@ -19,8 +20,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
   title: { absolute: HOME_TITLE },
   description: HOME_META,
-  openGraph: { title: HOME_TITLE, description: HOME_META, url: '/' },
-  twitter: { title: HOME_TITLE, description: HOME_META },
+  ...socialMeta({ path: '/', title: HOME_TITLE, description: HOME_META }),
 };
 
 /**

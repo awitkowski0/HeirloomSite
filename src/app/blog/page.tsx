@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/social-meta';
 import Script from 'next/script';
 
 export const metadata: Metadata = {
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   description:
     'Articles from Heirloom Cribs & More on solid hardwood cribs, convertible nursery furniture, finishes and caring for the pieces you buy.',
   alternates: { canonical: '/blog' },
-  openGraph: { url: '/blog' },
+  ...socialMeta({ path: '/blog' }),
 };
 
 /*

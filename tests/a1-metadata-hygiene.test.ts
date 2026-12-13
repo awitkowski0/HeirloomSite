@@ -21,7 +21,7 @@ test('/products and /collections set og:url to their own path', () => {
 
   const collections = read('src/app/collections/page.tsx');
   assert.match(collections, /alternates:\s*\{\s*canonical:\s*'\/collections'\s*\}/);
-  assert.match(collections, /openGraph:\s*\{\s*url:\s*'\/collections'\s*\}/);
+  assert.match(collections, /socialMeta\(\{\s*path:\s*'\/collections'\s*\}\)/);
 });
 
 test('/search and 404 drop the inherited homepage canonical', () => {

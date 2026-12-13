@@ -264,8 +264,10 @@ test('(q) each page sets an absolute title matching its source meta title (no do
     const s = src(p);
     assert.ok(s.includes(`absolute: '${expected[name]}'`) || s.includes(`absolute: "${expected[name]}"`), `${name} missing absolute title`);
     // og + twitter titles follow the same title
-    assert.ok(s.includes(`openGraph: { title:`), `${name} openGraph title missing`);
-    assert.ok(s.includes(`twitter: { title:`), `${name} twitter title missing`);
+    // (Wave 5: builder pages build both through socialMeta({ path, title }), which adds og:image and the large twitter card.)
+    const viaHelper = /socialMeta\(\{ path: '[^']+', title: /.test(s);
+    assert.ok(viaHelper || s.includes(`openGraph: { title:`), `${name} openGraph title missing`);
+    assert.ok(viaHelper || s.includes(`twitter: { title:`), `${name} twitter title missing`);
     // the brand suffix must appear at most once (no doubling)
     const occ = (s.match(/Heirloom Cribs & More/g) || []);
     void occ;
