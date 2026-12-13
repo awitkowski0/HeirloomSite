@@ -54,8 +54,7 @@ export const BANNED_WORDS = [
   [/(cpsc|astm)[^.\n]{0,20}\b(compliant|certified|tested)\b/i, 'CPSC/ASTM compliant/certified/tested'],
   [/\b(compliant|certified|tested)\b[^.\n]{0,30}\b(cpsc|astm)\b/i, 'compliant/certified/tested to CPSC/ASTM'],
   [/\bsafest\b|\bsafe for (your )?(baby|babies|newborns?)\b/i, 'unattributed safety claim'],
-  // Wood: Brown Maple only. "Michael's Cherry" is a stain name and is allowed.
-  [/(?<!\bmichael['\u2019]?s\s+)\bcherry\b|\bcherry[- ]?wood\b|red oak/i, 'Cherry / Red Oak (Brown Maple only)'],
+  // Wood names (cherry, oak, red oak, white oak) are allowed: custom orders can request them (Phil, Dec 10 2026, Soro rules review).
   [/\bamish\b/i, 'held origin line: Amish'],
   [/made in (the )?(usa|u\.s\.a?\.?|united states|america|pennsylvania)/i, 'held origin line: made in'],
   [/american hardwood/i, 'held origin line: American hardwood'],
