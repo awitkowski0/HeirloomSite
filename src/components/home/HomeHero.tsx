@@ -69,6 +69,7 @@ export default function HomeHero({ detail, heroImage }: Props) {
               alt="A nursery furnished with a solid hardwood crib beside a curtained window"
               fill
               priority
+              fetchPriority="high"
               sizes="(max-width: 767px) 100vw, 50vw"
               style={{ objectFit: 'cover', objectPosition: '42% 55%' }}
             />
@@ -79,6 +80,7 @@ export default function HomeHero({ detail, heroImage }: Props) {
             alt="A nursery furnished with a solid hardwood crib beside a curtained window"
             fill
             priority
+            fetchPriority="high"
             sizes="(max-width: 767px) 100vw, 50vw"
             style={{ objectFit: 'cover', objectPosition: '42% 55%' }}
           />
