@@ -120,6 +120,17 @@ interface JsonLd {
   [key: string]: unknown;
 }
 
+/**
+ * Official social profiles for the Organization `sameAs` (#282 AI-search
+ * readiness). Instagram is the footer profile (INSTAGRAM_URL). The Facebook
+ * URL is the live Page 61597598066099 (Pricing App #520); the footer
+ * FACEBOOK_URL stays unset, which is a separate footer decision.
+ */
+export const ORGANIZATION_SAME_AS = [
+  'https://www.instagram.com/heirloomcribs/',
+  'https://www.facebook.com/heirloomcribsandmore/',
+] as const;
+
 export function organizationJsonLd(): JsonLd {
   return {
     '@context': 'https://schema.org',
@@ -127,6 +138,7 @@ export function organizationJsonLd(): JsonLd {
     name: SITE_NAME,
     url: SITE_URL,
     logo: absoluteUrl('/logo-wide.png'),
+    sameAs: [...ORGANIZATION_SAME_AS],
     description:
       'Online retailer of hardwood nursery furniture. The Bethlehem location is a warehouse and fulfillment site and is not open to the public. No showroom or walk-in shopping. We ship to PA, NJ and MD. Contact us for shipping in other states.',
     telephone: PUBLISHED_PHONE,

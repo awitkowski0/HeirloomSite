@@ -1,0 +1,46 @@
+# Heirloom Cribs & More
+
+> Heirloom Cribs & More is an online store for cribs and nursery furniture made to order by independent builders: Old Town Oak, Fisher's Quality Products and Kids Comfort. We are the reseller, not the factory. We ship to PA, NJ and MD. Contact us for shipping in other states.
+
+Every piece is made to order. No card is taken at checkout: after you order, we call to confirm the details, then send a secure Stripe invoice. You can choose Curbside or White Glove delivery. White Glove is the only service that includes assembly. Shipping is charged separately at checkout.
+
+## Key Collections
+
+- [All products](https://heirloomcribsandmore.com/products): the full catalog of cribs, dressers, changing tables, nightstands and storage.
+- [Collections](https://heirloomcribsandmore.com/collections): shop by collection.
+- [Cribs](https://heirloomcribsandmore.com/products/cribs): convertible cribs made to order.
+- [All cribs](https://heirloomcribsandmore.com/products/all-cribs)
+- [Mini cribs](https://heirloomcribsandmore.com/products/mini-cribs)
+- [Dressers & Changing Tables](https://heirloomcribsandmore.com/products/dressers-changing-tables)
+- [Nightstands & Storage](https://heirloomcribsandmore.com/products/nightstands-storage)
+- [French Country](https://heirloomcribsandmore.com/collections/french-country)
+- [Addison](https://heirloomcribsandmore.com/collections/addison)
+- [Mackenzie](https://heirloomcribsandmore.com/collections/mackenzie)
+- [West Lake](https://heirloomcribsandmore.com/collections/west-lake)
+- [Newport](https://heirloomcribsandmore.com/collections/newport)
+- [Builders](https://heirloomcribsandmore.com/builders): the independent builders whose furniture we sell.
+
+## Guides & Resources
+
+- [Guides](https://heirloomcribsandmore.com/guides)
+- [How to clean a wooden crib](https://heirloomcribsandmore.com/guides/how-to-clean-a-wooden-crib)
+- [Are convertible cribs worth it?](https://heirloomcribsandmore.com/guides/are-convertible-cribs-worth-it)
+- [Crib conversion kit compatibility checks](https://heirloomcribsandmore.com/guides/crib-conversion-kit-compatibility-checks)
+- [How our conversion works](https://heirloomcribsandmore.com/how-conversion-works)
+- [Why hardwood](https://heirloomcribsandmore.com/why-hardwood)
+- [Finishes](https://heirloomcribsandmore.com/finishes)
+- [Woods and finishes](https://heirloomcribsandmore.com/woods-and-finishes)
+- [Care](https://heirloomcribsandmore.com/care)
+- [Safety](https://heirloomcribsandmore.com/safety)
+- [Safe sleep](https://heirloomcribsandmore.com/safe-sleep)
+- [FAQ](https://heirloomcribsandmore.com/faq)
+
+## Store Info & Policies
+
+- [About Heirloom Cribs & More](https://heirloomcribsandmore.com/about-heirloom)
+- [Contact](https://heirloomcribsandmore.com/contact)
+- [Shipping and delivery](https://heirloomcribsandmore.com/shipping): We ship to PA, NJ and MD. Contact us for shipping in other states.
+- [Returns](https://heirloomcribsandmore.com/returns)
+- [Terms](https://heirloomcribsandmore.com/terms)
+- [Privacy](https://heirloomcribsandmore.com/privacy)
+- [Sitemap](https://heirloomcribsandmore.com/sitemap.xml)
