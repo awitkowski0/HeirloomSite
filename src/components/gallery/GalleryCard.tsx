@@ -13,6 +13,8 @@ interface Props {
   displayPrice: number;
   hasActiveSelection: boolean;
   onOpenFinishes: () => void;
+  /** Set on the first row so the above-the-fold photos are not lazy-loaded. */
+  priority?: boolean;
 }
 
 /**
@@ -36,6 +38,7 @@ export default function GalleryCard({
   displayPrice,
   hasActiveSelection,
   onOpenFinishes,
+  priority,
 }: Props) {
   const priceLabel = hasActiveSelection
     ? `Starting at ${formatPriceApprox(displayPrice)}`
@@ -62,6 +65,7 @@ export default function GalleryCard({
                 alt={product.name}
                 fill
                 sizes={PRODUCT_IMAGE_SIZES}
+                priority={priority}
                 style={{ objectFit: 'contain' }}
               />
             ) : (

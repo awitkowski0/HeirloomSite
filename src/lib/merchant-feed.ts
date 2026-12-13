@@ -253,6 +253,46 @@ export function itemMaterial(item: InventoryItem): string | null {
 }
 
 /**
+ * `g:product_width` / `g:product_height` / `g:product_length` (inches).
+ *
+ * Only the 15 case goods whose own product page states the size in its text
+ * (Pricing App #535 `feed-enrichment-136.csv`, sourced rows from #78). The
+ * keys are feed SKUs; width, height and length (depth) are the page's "wide",
+ * "high" and "deep". Every other item stays blank: no size is on file for any
+ * crib, and nothing here is read from a photo. The wave 4 test checks each row
+ * against the product's own description.
+ */
+export const FEED_DIMENSIONS_IN: Readonly<Record<string, readonly [number, number, number]>> = {
+  'OTO-1206': [56, 35, 21],
+  'OTO-1207': [60, 35, 21],
+  'OTO-1210': [41, 50, 21],
+  'FQP 107 Madison Changing Table 6 Drawer': [50.25, 33.5, 21.25],
+  'OTO-405': [54, 33, 22],
+  'OTO-403': [24, 28, 19],
+  'OTO-404': [41, 37, 22],
+  'OTO-406': [55, 33, 22],
+  'OTO-410': [40, 50, 21.5],
+  'OTO-1406': [56, 34, 21.5],
+  'OTO-1407': [60, 34, 21.5],
+  'OTO-1304': [38, 42, 18.75],
+  'OTO-1307': [56, 33, 18.75],
+  'OTO-706': [56, 34, 21.5],
+  'OTO-707': [60, 34, 21.5],
+};
+
+/** The three size elements for a feed SKU, or none when no sourced size exists. */
+export function itemDimensionElements(sku: string): string[] {
+  const dims = FEED_DIMENSIONS_IN[sku];
+  if (!dims) return [];
+  const [width, height, length] = dims;
+  return [
+    el('g:product_width', `${width} in`),
+    el('g:product_height', `${height} in`),
+    el('g:product_length', `${length} in`),
+  ];
+}
+
+/**
  * `g:additional_image_link`: the site's other real photos of THIS item.
  *
  * A `wood` item (one SKU, finish chosen at order time) shows a photo per
@@ -360,6 +400,7 @@ function renderItem(item: InventoryItem, isDefault: boolean): string {
     ...(productType ? [el('g:product_type', productType)] : []),
     ...(color ? [el('g:color', color)] : []),
     ...(material ? [el('g:material', material)] : []),
+    ...itemDimensionElements(sku),
     ...itemProductHighlights(item).map(h => el('g:product_highlight', h)),
     el('g:min_handling_time', String(handling.minValue)),
     el('g:max_handling_time', String(handling.maxValue)),

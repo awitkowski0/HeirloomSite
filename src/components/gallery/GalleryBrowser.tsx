@@ -95,7 +95,7 @@ export default function GalleryBrowser({ products }: Props) {
           </p>
         ) : (
           <div className="gallery-grid">
-            {visible.map(v => (
+            {visible.map((v, i) => (
               <GalleryCard
                 key={v.product.slug}
                 product={v.product}
@@ -103,6 +103,7 @@ export default function GalleryBrowser({ products }: Props) {
                 displayPrice={v.displayPrice}
                 hasActiveSelection={v.hasActiveSelection}
                 onOpenFinishes={() => setCarouselSlug(v.product.slug)}
+                priority={i < 3}
               />
             ))}
           </div>
