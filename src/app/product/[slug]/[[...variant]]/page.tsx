@@ -23,6 +23,10 @@ import {
   hasFirstRecsLinks,
 } from '@/lib/first-recs';
 import ProductGuideLinks from '@/components/product/ProductGuideLinks';
+import ProductRelatedLinks from '@/components/product/ProductRelatedLinks';
+import { collectionToSlug, getProductsInCollection } from '@/lib/collections';
+import { GUIDE_LINKS } from '@/lib/first-recs';
+import { productRelatedLinks } from '@/lib/internal-links';
 import ProductConfigurator from '@/components/product/ProductConfigurator';
 import ProductFactBlock from '@/components/product/ProductFactBlock';
 import { productFactLines } from '@/lib/product-fact-block';
@@ -283,6 +287,17 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
     };
   })();
 
+  // #56: collection, sibling cribs and conversion guides on crib and kit pages.
+  const collectionName = primary.collection ?? null;
+  const relatedLinks = productRelatedLinks({
+    slug,
+    category,
+    collection: collectionName ? { name: collectionName, slug: collectionToSlug(collectionName) } : null,
+    collectionPieces: collectionName ? getProductsInCollection(collectionName) : [],
+    // The #387 guide block already links these on the two first-recs pages.
+    skipHrefs: hasFirstRecsLinks(slug) ? new Set(GUIDE_LINKS.map(l => l.href)) : undefined,
+  });
+
   const relatedProducts = (primary.related ?? []).slice(0, 4).map(r => ({
     slug: r.slug,
     productName: r.productName,
@@ -372,6 +387,8 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
       <ProductFactBlock lines={factLines} />
 
       {hasFirstRecsLinks(slug) && <ProductGuideLinks />}
+
+      {relatedLinks && <ProductRelatedLinks {...relatedLinks} />}
 
       {/*
         "Complete the set" - the matching family, rendered here rather than

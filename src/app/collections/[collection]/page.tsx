@@ -13,6 +13,8 @@ import { itemListJsonLd, breadcrumbJsonLd, jsonLdScript } from '@/lib/seo';
 import ShopBrowser from '@/components/shop/ShopBrowser';
 import { toShopItems } from '@/lib/shop';
 import ListingAnalytics from '@/components/products/ListingAnalytics';
+import CollectionFaq from '@/components/collections/CollectionFaq';
+import CollectionNextSteps from '@/components/collections/CollectionNextSteps';
 
 // Not false: a slug outside generateStaticParams still needs to run through
 // the page component below, which tries resolveLegacyCollectionSlug() before
@@ -157,6 +159,10 @@ export default async function CollectionPage({
         <ShopBrowser items={toShopItems(products)} />
         <ListingAnalytics />
       </section>
+
+      {/* #58: answer-first FAQ (FAQPage JSON-LD from the same strings); #56: guide and collection links. */}
+      <CollectionFaq slug={slug} name={collection.name} />
+      <CollectionNextSteps otherCollections={getCollections().filter(c => c.slug !== slug)} />
     </div>
   );
 }
