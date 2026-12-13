@@ -9,6 +9,7 @@ import {
   GUIDE_MONEY_LEADS,
   howToJsonLd,
 } from '@/lib/guide-schema';
+import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 
 export const metadata: Metadata = {
   title: 'How Our 4-in-1 Conversion Works',
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
 export default function ConversionPage() {
   return (
     <div className="container doc-page">
+      <BreadcrumbJsonLd name="How Our 4-in-1 Conversion Works" path="/how-conversion-works" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

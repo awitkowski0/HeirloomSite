@@ -72,7 +72,11 @@ function jsonLd(html: string): LdNode[] {
   const re = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
   let m: RegExpExecArray | null;
   while ((m = re.exec(html))) {
-    out.push(JSON.parse(m[1].replace(/\\u003c/g, '<').replace(/\\u003e/g, '>').replace(/\\u0026/g, '&')));
+    const node = JSON.parse(m[1].replace(/\\u003c/g, '<').replace(/\\u003e/g, '>').replace(/\\u0026/g, '&'));
+    // BreadcrumbList (Pricing App #55 a12) is navigation markup on every info
+    // page; these assertions are about the FAQ / HowTo nodes only.
+    if (node['@type'] === 'BreadcrumbList') continue;
+    out.push(node);
   }
   return out;
 }

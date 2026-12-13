@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SUPPORT_INBOX } from '@/lib/email';
+import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 
 // Display the shared support inbox in lowercase, matching every other page.
 const SUPPORT_EMAIL = SUPPORT_INBOX.toLowerCase();
@@ -37,6 +38,7 @@ export const metadata: Metadata = {
 export default function AboutHeirloomPage() {
   return (
     <div className="container">
+      <BreadcrumbJsonLd name="About Heirloom Cribs & More" path="/about-heirloom" />
       <header className="builder-header">
         <div className="builder-header__text">
           <p className="label-caps text-on-surface-variant">About Us</p>

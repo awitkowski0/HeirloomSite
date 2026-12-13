@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 
 export const metadata: Metadata = {
   title: 'Terms of Sale',
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <div className="container doc-page">
+      <BreadcrumbJsonLd name="Terms of Sale" path="/terms" />
       <p className="label-caps text-on-surface-variant">Legal</p>
       <h1 className="headline-xl">Terms of Sale</h1>
       <p className="body-md text-on-surface-variant">Last updated: October 2026</p>
