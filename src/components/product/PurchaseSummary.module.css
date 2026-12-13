@@ -1,0 +1,19 @@
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--rule);
+}
+
+.line {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--on-surface-variant);
+}
+
+.label {
+  font-weight: 700;
+  color: var(--on-surface);
+}

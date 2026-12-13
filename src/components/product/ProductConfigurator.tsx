@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, useEffect, type ReactNode } from 'react';
+import { useState, useMemo, useEffect, useRef, type ReactNode } from 'react';
 import { productAddedToCart, productViewed, variantConfigured } from '@/lib/analytics';
 import { useCart } from '@/context/useCart';
 import { cartItemId } from '@/context/CartContext';
@@ -13,6 +13,8 @@ import CompareButton from '@/components/compare/CompareButton';
 import SaveButton from '@/components/selections/SaveButton';
 import { preloadBabylist, sendToBabylist } from '@/lib/babylist';
 import PurchaseAssurances from './PurchaseAssurances';
+import PurchaseSummary from './PurchaseSummary';
+import StickyBuyBar from './StickyBuyBar';
 import { showsPurchaseAssurances } from '@/lib/delivery-line';
 import {
   showsFourInOneConversionAssurance,
@@ -86,6 +88,8 @@ export default function ProductConfigurator({
   const [userStain, setUserStain] = useState<string | null>(initialStain);
   const [babylistUnavailable, setBabylistUnavailable] = useState(false);
   const [showCartPopup, setShowCartPopup] = useState(false);
+  // The page's real Add to Cart button, watched by the phone-width sticky bar.
+  const primaryCtaRef = useRef<HTMLButtonElement>(null);
 
   /*
    * Add-on rows start unchecked so the main button shows the listed product
@@ -379,24 +383,27 @@ export default function ProductConfigurator({
    * Described once so the label - which counts what the click will add - can
    * never say one thing in one place and something else in the other.
    */
-  const addToCartButton = (
+  const addToCartLabel = addToCartButtonLabel({
+    stainSelected: Boolean(selection.stain),
+    listedPrice: totalPrice,
+    selectedAddOnCount: selectedBundleItems.length,
+    cartTotal,
+  });
+  const renderAddToCartButton = (ref?: typeof primaryCtaRef) => (
     <>
       <button
+        ref={ref}
         type="button"
         className="add-to-cart"
         disabled={!selection.stain}
         onClick={handleAddToCart}
       >
-        {addToCartButtonLabel({
-          stainSelected: Boolean(selection.stain),
-          listedPrice: totalPrice,
-          selectedAddOnCount: selectedBundleItems.length,
-          cartTotal,
-        })}
+        {addToCartLabel}
       </button>
       <InvoiceModelNote />
     </>
   );
+  const addToCartButton = renderAddToCartButton();
 
   return (
     <>
@@ -490,7 +497,12 @@ export default function ProductConfigurator({
               the fold on a laptop. The button has to be the thing that tells
               the truth about its own consequences.
             */}
-            {addToCartButton}
+            {renderAddToCartButton(primaryCtaRef)}
+
+            {/* Delivery area, lead time and returns right under the button
+                (Google Ads Wave 6 audit P1-2); the same published sentences as
+                the details block lower down. Once, here, not in the bundle copy. */}
+            <PurchaseSummary sku={currentConfig.sku} />
 
             {/* Once, here, not inside addToCartButton (which also renders in the
                 bundle panel). The finish name is the one the listing grid and
@@ -553,6 +565,15 @@ export default function ProductConfigurator({
           {description}
         </div>
       </div>
+
+      {/* Phone-width repeat of the Add to Cart button once the real one has
+          scrolled out of view above (Google Ads Wave 6 audit P1-3). */}
+      <StickyBuyBar
+        targetRef={primaryCtaRef}
+        label={addToCartLabel}
+        disabled={!selection.stain}
+        onClick={handleAddToCart}
+      />
 
       <CartPopup
         open={showCartPopup}

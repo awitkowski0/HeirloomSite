@@ -1,0 +1,40 @@
+.bar {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .bar {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: var(--bottom-nav-h, 0px);
+    /* Above .bottom-nav (50); below the consent banner (900) and cart popup (1000). */
+    z-index: 60;
+    padding: 8px 12px;
+    background-color: var(--paper);
+    border-top: 1px solid var(--rule);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+  }
+
+  .bar[data-visible='true'] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .button {
+    /* A shorter tap target than the 20px-padding page button, still over 44px. */
+    padding: 15px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
+}

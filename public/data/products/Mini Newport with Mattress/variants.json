@@ -1,16 +1,5 @@
 [
   {
-    "variant": "Natural",
-    "label": "Natural",
-    "stains": [
-      "Natural"
-    ],
-    "basePrice": 1800,
-    "sku": "OTO-1380-BrownMaple_OCS_100_Natural",
-    "dimensions": null,
-    "weight": null
-  },
-  {
     "variant": "Almond",
     "label": "Almond",
     "stains": [
@@ -18,6 +7,17 @@
     ],
     "basePrice": 1800,
     "sku": "OTO-1380-BrownMaple_OCS_100_Almond",
+    "dimensions": null,
+    "weight": null
+  },
+  {
+    "variant": "Natural",
+    "label": "Natural",
+    "stains": [
+      "Natural"
+    ],
+    "basePrice": 1800,
+    "sku": "OTO-1380-BrownMaple_OCS_100_Natural",
     "dimensions": null,
     "weight": null
   },
