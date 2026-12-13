@@ -15,9 +15,10 @@ import { galleryImagesFor } from '@/lib/images';
 import { humanizeWood, stainLabel, variantLabel } from '@/lib/labels';
 import { resolveVariant, variantPathsFor, variantHref, productCanonicalPath } from '@/lib/variants';
 import { TYPED_TITLE_NAMES, productTitleName } from '@/lib/product-title';
+import { CRIB_SEO, CRIB_SEO_TITLES } from '@/lib/crib-seo';
 import {
   DESCRIPTION_LINKS,
-  PAGE_BASE_TITLES,
+  PAGE_BASE_TITLES as FIRST_RECS_BASE_TITLES,
   PAGE_H1_NAMES,
   SUMMARY_BY_SLUG,
   hasFirstRecsLinks,
@@ -148,6 +149,12 @@ function load(slug: string, variant: string[] | undefined) {
   return { product, resolved, config, stain };
 }
 
+/**
+ * Base-page <title> overrides: #387 crib SEO titles win over the first-recs
+ * titles. Page only; feed.xml titles do not read either map (SYNC-1).
+ */
+const PAGE_BASE_TITLES: Readonly<Record<string, string>> = { ...FIRST_RECS_BASE_TITLES, ...CRIB_SEO_TITLES };
+
 export async function generateMetadata({
   params,
 }: {
@@ -165,6 +172,8 @@ export async function generateMetadata({
   // so the layout's "%s | Heirloom Cribs & More" template would double it.
   // A typed name ("Arched Top Crib") wins over the stored title ("Arched
   // Top"), so the base page's <title> and og:title match its H1.
+  // #387: crib SEO titles and descriptions (page only; feed.xml titles unchanged).
+  const cribSeo = CRIB_SEO[slug];
   const baseTitle = PAGE_BASE_TITLES[slug] ?? TYPED_TITLE_NAMES[slug] ?? stripSiteSuffix(primary.title || displayName);
   // Each variant gets its own title and description. Without that, 800 pages
   // would carry 73 distinct titles and read as duplicates.
@@ -180,7 +189,7 @@ export async function generateMetadata({
         `${displayName} in ${variantName}. ${primary.metaDescription || primary.description || ''}`,
         155
       )
-    : truncate(primary.metaDescription || primary.description, 155);
+    : cribSeo?.description ?? truncate(primary.metaDescription || primary.description, 155);
 
   // Search-index URL is the base product (Merchant GO 7118897871 guard 6).
   // Variant title, description and images stay specific to this finish.

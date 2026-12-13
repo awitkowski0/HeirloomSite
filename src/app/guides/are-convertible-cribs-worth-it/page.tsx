@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { standaloneGuideArticleJsonLd } from '@/lib/standalone-guide-schema';
 import { breadcrumbJsonLd, jsonLdScript } from '@/lib/seo';
 import '../guides.css';
 
@@ -46,6 +47,14 @@ export const metadata: Metadata = {
 export default function AreConvertibleCribsWorthItPage() {
   return (
     <div className="container doc-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdScript(
+            standaloneGuideArticleJsonLd({ slug: 'are-convertible-cribs-worth-it', headline: TITLE, description: DESCRIPTION, image: HERO_SRC })
+          ),
+        }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(breadcrumbJsonLd([...CRUMBS])) }}

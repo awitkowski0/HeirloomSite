@@ -186,6 +186,16 @@ const nextConfig: NextConfig = {
       },
       {
         /*
+         * Pricing App #387 (P0 SEO): /products/all-cribs duplicated the crib
+         * hub. One canonical hub, /products/cribs; permanent 308 so Google
+         * consolidates. Not gated on VERCEL_ENV, so the preview proves it.
+         */
+        source: '/products/all-cribs',
+        destination: '/products/cribs',
+        permanent: true,
+      },
+      {
+        /*
          * Pricing App #38 Q1: /about 404s on live; the about page lives at
          * /about-heirloom. Permanent 308 so Google consolidates to the
          * destination. Not gated on VERCEL_ENV: the preview must serve this

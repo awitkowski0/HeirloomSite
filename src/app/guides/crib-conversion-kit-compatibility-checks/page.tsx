@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { standaloneGuideArticleJsonLd } from '@/lib/standalone-guide-schema';
 import { breadcrumbJsonLd, jsonLdScript } from '@/lib/seo';
 import '../guides.css';
 
@@ -44,6 +45,14 @@ export const metadata: Metadata = {
 export default function CribConversionKitCompatibilityChecksPage() {
   return (
     <div className="container doc-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdScript(
+            standaloneGuideArticleJsonLd({ slug: 'crib-conversion-kit-compatibility-checks', headline: TITLE, description: DESCRIPTION, image: HERO_SRC })
+          ),
+        }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(breadcrumbJsonLd([...CRUMBS])) }}

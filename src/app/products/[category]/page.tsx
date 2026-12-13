@@ -15,6 +15,7 @@ import CategoryPills from '@/components/products/CategoryPills';
 import ShopBrowser from '@/components/shop/ShopBrowser';
 import { toShopItems } from '@/lib/shop';
 import ListingAnalytics from '@/components/products/ListingAnalytics';
+import CribHub from '@/components/products/CribHub';
 import { CRIBS_H1, CRIBS_INTRO, CRIBS_META, CRIBS_TITLE } from '@/lib/s2a-home-cribs-copy';
 
 export const dynamicParams = false;
@@ -142,6 +143,9 @@ export default async function CategoryPage({
         <ShopBrowser items={toShopItems(products)} priorityCount={3} />
         <ListingAnalytics />
       </section>
+
+      {/* #387: the one canonical crib hub carries the long-form guide and FAQ. */}
+      {slug === 'cribs' && <CribHub />}
     </div>
   );
 }
