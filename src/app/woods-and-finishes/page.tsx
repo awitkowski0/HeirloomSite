@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 
 // Q#-dependent copy, one place each (Woods: Q7 x3 blocks, Q8 KC range).
 const Q = {
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
 export default function WoodsAndFinishesPage() {
   return (
     <div className="container">
+      <BreadcrumbJsonLd name="Woods and Finishes" path="/woods-and-finishes" />
       <header className="builder-header">
         <div className="builder-header__text">
           <p className="label-caps text-on-surface-variant">Woods and finishes</p>

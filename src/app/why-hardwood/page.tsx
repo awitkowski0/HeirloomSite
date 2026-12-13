@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 
 export const metadata: Metadata = {
   title: 'Why Solid Hardwood Matters',
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 export default function HardwoodPage() {
   return (
     <div className="container doc-page">
+      <BreadcrumbJsonLd name="Why Solid Hardwood Matters" path="/why-hardwood" />
       <p className="label-caps text-on-surface-variant">Owner&rsquo;s guide</p>
       <h1 className="headline-xl">Why Solid Hardwood Matters</h1>
       <p className="body-lg doc-lede">

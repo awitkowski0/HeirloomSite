@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import GuideMoneyLinks from '@/components/guides/GuideMoneyLinks';
 import { GUIDE_MONEY_LEADS } from '@/lib/guide-schema';
+import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 export default function CarePage() {
   return (
     <div className="container doc-page">
+      <BreadcrumbJsonLd name="Care & Finishes" path="/care" />
       <p className="label-caps text-on-surface-variant">Owner&rsquo;s guide</p>
       <h1 className="headline-xl">Care &amp; Finishes</h1>
       <p className="body-lg doc-lede">

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 
 export const metadata: Metadata = {
   title: 'Safe Sleep & Crib Transition',
@@ -19,6 +20,7 @@ const CDC_SLEEP = 'https://www.cdc.gov/reproductive-health/features/babies-sleep
 export default function SafeSleepPage() {
   return (
     <div className="container doc-page">
+      <BreadcrumbJsonLd name="Safe Sleep & Crib Transition" path="/safe-sleep" />
       <p className="label-caps text-on-surface-variant">Owner&rsquo;s guide</p>
       <h1 className="headline-xl">Safe Sleep &amp; Crib Transition</h1>
       <p className="body-lg doc-lede">

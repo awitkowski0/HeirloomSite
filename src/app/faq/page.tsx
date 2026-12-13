@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { faqPageJsonLd, jsonLdScript } from '@/lib/seo';
 import { nodeTextCompact } from '@/lib/node-text';
+import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 
 export const metadata: Metadata = {
   title: 'FAQ',
@@ -446,6 +447,7 @@ export default function FaqPage() {
 
   return (
     <div className="container doc-page">
+      <BreadcrumbJsonLd name="FAQ" path="/faq" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

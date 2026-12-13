@@ -4,6 +4,7 @@ import { SUPPORT_INBOX } from '@/lib/email';
 import Link from 'next/link';
 import { PUBLISHED_PHONE, SERVICE_AREA_LINE } from '@/lib/published-contact';
 import { DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_URL } from '@/lib/seo';
+import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 
 export const metadata: Metadata = {
   title: 'Contact Us',
@@ -30,6 +31,7 @@ const PHONE = PUBLISHED_PHONE;
 export default function ContactPage() {
   return (
     <div className="container contact-page">
+      <BreadcrumbJsonLd name="Contact Us" path="/contact" />
       <header className="page-header">
         <h1 className="headline-lg text-primary">Contact Us</h1>
         <p className="body-md text-on-surface-variant">

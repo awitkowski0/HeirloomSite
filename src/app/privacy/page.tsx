@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { SITE_NAME } from '@/lib/seo';
 import Link from 'next/link';
+import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 
 /*
  * IMPORTANT, for whoever maintains this page:
@@ -43,6 +44,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <div className="container doc-page">
+      <BreadcrumbJsonLd name="Privacy" path="/privacy" />
       <p className="label-caps text-on-surface-variant">Legal</p>
       <h1 className="headline-xl">Privacy</h1>
       <p className="body-md text-on-surface-variant">Last updated: November 8, 2026</p>

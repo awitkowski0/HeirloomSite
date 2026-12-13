@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { jsonLdScript, returnPolicyPageJsonLd } from '@/lib/seo';
+import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 
 export const metadata: Metadata = {
   title: 'Delivery',
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 export default function ShippingPage() {
   return (
     <div className="container doc-page">
+      <BreadcrumbJsonLd name="Delivery" path="/shipping" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(returnPolicyPageJsonLd()) }}

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import GuideMoneyLinks from '@/components/guides/GuideMoneyLinks';
 import { faqPageJsonLd, jsonLdScript } from '@/lib/seo';
 import { FINISHES_FAQ, GUIDE_MONEY_LEADS } from '@/lib/guide-schema';
+import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 
 export const metadata: Metadata = {
   title: 'Finishes & Nursery Air Quality',
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 export default function FinishesPage() {
   return (
     <div className="container doc-page">
+      <BreadcrumbJsonLd name="Finishes & Nursery Air Quality" path="/finishes" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

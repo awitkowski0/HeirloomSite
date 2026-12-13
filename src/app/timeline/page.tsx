@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 
 export const metadata: Metadata = {
   title: 'Custom Order Timeline',
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 export default function TimelinePage() {
   return (
     <div className="container doc-page">
+      <BreadcrumbJsonLd name="Custom Order Timeline" path="/timeline" />
       <p className="label-caps text-on-surface-variant">Owner&rsquo;s guide</p>
       <h1 className="headline-xl">Custom Order Timeline</h1>
       <p className="body-lg doc-lede">

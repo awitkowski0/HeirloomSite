@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import GuideMoneyLinks from '@/components/guides/GuideMoneyLinks';
 import { GUIDE_MONEY_LEADS } from '@/lib/guide-schema';
+import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 
 /*
  * IMPORTANT, for whoever maintains this page:
@@ -31,6 +32,7 @@ export const metadata: Metadata = {
 export default function SafetyPage() {
   return (
     <div className="container doc-page">
+      <BreadcrumbJsonLd name="Safety" path="/safety" />
       <p className="label-caps text-on-surface-variant">Owner&rsquo;s guide</p>
       <h1 className="headline-xl">Safety</h1>
       <p className="body-lg doc-lede">
