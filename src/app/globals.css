@@ -5923,3 +5923,39 @@ a.product-inline-link:focus-visible {
     color: var(--primary);
   }
 }
+
+/* #56 / #58: collection FAQ and next-steps blocks. */
+.collection-faq,
+.collection-next-steps {
+  margin-top: 48px;
+  max-width: 65ch;
+}
+.collection-faq-item {
+  margin-top: 20px;
+}
+.collection-faq-question {
+  margin: 0 0 6px;
+  font-family: var(--font-label);
+  font-size: var(--text-body-lg);
+  line-height: 1.4;
+  color: var(--ink);
+}
+.collection-faq-answer {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: var(--text-body-md);
+  line-height: 1.6;
+  color: var(--ink);
+}
+.collection-next-steps-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 12px 0 0;
+  padding: 0;
+  font-size: var(--text-body-md);
+}
+.collection-next-steps-others {
+  margin-top: 16px;
+}
