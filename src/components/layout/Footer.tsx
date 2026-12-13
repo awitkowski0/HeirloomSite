@@ -35,18 +35,57 @@ export default function Footer() {
               <Link href={DELIVERY_AREA_CONTACT_HREF}>{DELIVERY_AREA_CONTACT_TEXT}</Link>
               {WAREHOUSE_FOOTER_LINE.split(DELIVERY_AREA_CONTACT_TEXT)[1]}
             </p>
-            {INSTAGRAM_URL ? (
-              <p className="body-md text-on-surface-variant footer-social">
-                <a href={INSTAGRAM_URL} rel="me noopener noreferrer" target="_blank">
-                  Instagram
-                </a>
-              </p>
-            ) : null}
-            {FACEBOOK_URL ? (
-              <p className="body-md text-on-surface-variant footer-social">
-                <a href={FACEBOOK_URL} rel="me noopener noreferrer" target="_blank">
-                  Facebook
-                </a>
+            {INSTAGRAM_URL || FACEBOOK_URL ? (
+              <p
+                className="body-md text-on-surface-variant footer-social"
+                style={{ display: 'flex', alignItems: 'center', gap: '16px' }}
+              >
+                {INSTAGRAM_URL ? (
+                  <a
+                    href={INSTAGRAM_URL}
+                    rel="me noopener noreferrer"
+                    target="_blank"
+                    aria-label="Follow us on Instagram"
+                    style={{ display: 'inline-flex', padding: '6px', margin: '-6px' }}
+                  >
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                  </a>
+                ) : null}
+                {FACEBOOK_URL ? (
+                  <a
+                    href={FACEBOOK_URL}
+                    rel="me noopener noreferrer"
+                    target="_blank"
+                    aria-label="Follow us on Facebook"
+                    style={{ display: 'inline-flex', padding: '6px', margin: '-6px' }}
+                  >
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z" />
+                    </svg>
+                  </a>
+                ) : null}
               </p>
             ) : null}
           </div>

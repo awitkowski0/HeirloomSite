@@ -49,9 +49,9 @@ function jpegDimensions(buf: Buffer): { width: number; height: number } {
   throw new Error('JPEG SOF not found');
 }
 
-test('footer Instagram URL is set and Facebook is unset', () => {
+test('footer Instagram and Facebook URLs are set (Phil t2981u)', () => {
   assert.equal(INSTAGRAM_URL, 'https://www.instagram.com/heirloomcribs/');
-  assert.equal(FACEBOOK_URL, null);
+  assert.equal(FACEBOOK_URL, 'https://www.facebook.com/heirloomcribsandmore/');
 
   const footer = read('src/components/layout/Footer.tsx');
   const published = read('src/lib/published-contact.ts');
@@ -59,6 +59,7 @@ test('footer Instagram URL is set and Facebook is unset', () => {
   assert.match(footer, /href=\{INSTAGRAM_URL\}/);
   assert.match(footer, /\{INSTAGRAM_URL \? \(/);
   assert.match(footer, /\{FACEBOOK_URL \? \(/);
+  assert.match(footer, /href=\{FACEBOOK_URL\}/);
   assert.doesNotMatch(footer, /TODO/i);
   assert.doesNotMatch(published, /TODO/i);
   assert.doesNotMatch(footer, /facebook\.com/i);
@@ -67,6 +68,17 @@ test('footer Instagram URL is set and Facebook is unset', () => {
     WAREHOUSE_FOOTER_LINE,
     /4651 A Hanoverville Rd, Bethlehem, PA 18020/,
   );
+});
+
+test('footer social links are Instagram and Facebook icons with accessible labels', () => {
+  const footer = read('src/components/layout/Footer.tsx');
+  assert.match(footer, /aria-label="Follow us on Instagram"/);
+  assert.match(footer, /aria-label="Follow us on Facebook"/);
+  assert.equal((footer.match(/rel="me noopener noreferrer"/g) ?? []).length, 2);
+  assert.equal((footer.match(/target="_blank"/g) ?? []).length, 2);
+  assert.equal((footer.match(/<svg/g) ?? []).length, 2, 'expected one inline SVG per social link');
+  assert.equal((footer.match(/footer-social/g) ?? []).length, 1, 'both icons share one .footer-social row');
+  assert.doesNotMatch(footer, /twitter|x\.com/i, 'only Instagram and Facebook are active');
 });
 
 test('default og:image is a 1200x630 real product photo on the brand host', () => {
