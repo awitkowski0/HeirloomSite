@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/social-meta';
 import Link from 'next/link';
 
 // Q#-dependent copy, one place each (FQP: Q4, Q7).
@@ -12,8 +13,7 @@ export const metadata: Metadata = {
   description:
     "Fisher's Quality Products, a shop that describes itself as family-owned, makes convertible cribs and changing tables. Read its story and order with us.",
   alternates: { canonical: '/builders/fishers-quality-products' },
-  openGraph: { title: "Fisher's Quality Products Cribs | Heirloom Cribs & More", url: '/builders/fishers-quality-products' },
-  twitter: { title: "Fisher's Quality Products Cribs | Heirloom Cribs & More" },
+  ...socialMeta({ path: '/builders/fishers-quality-products', title: "Fisher's Quality Products Cribs | Heirloom Cribs & More" }),
 };
 
 /*

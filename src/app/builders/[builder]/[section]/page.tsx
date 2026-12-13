@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/social-meta';
 import { notFound } from 'next/navigation';
 import ListingAnalytics from '@/components/products/ListingAnalytics';
 import ShopBrowser from '@/components/shop/ShopBrowser';
@@ -38,8 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title: { absolute: title },
     description,
     alternates: { canonical: path },
-    openGraph: { title, description, url: path },
-    twitter: { title },
+    ...socialMeta({ path, title, description }),
   };
 }
 

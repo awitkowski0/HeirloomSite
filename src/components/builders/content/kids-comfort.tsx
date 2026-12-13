@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/social-meta';
 import Link from 'next/link';
 
 // Q#-dependent copy, one place each (KC: Q4, Q7, Q8 sub-headline, Q8 ordering).
@@ -17,8 +18,7 @@ export const metadata: Metadata = {
   description:
     'Kids Comfort, a Sugarcreek, Ohio shop, offers cribs and children\'s furniture, with an organic finish option. Available on request from Heirloom Cribs & More.',
   alternates: { canonical: '/builders/kids-comfort' },
-  openGraph: { title: 'Kids Comfort Cribs & Furniture | Heirloom Cribs & More', url: '/builders/kids-comfort' },
-  twitter: { title: 'Kids Comfort Cribs & Furniture | Heirloom Cribs & More' },
+  ...socialMeta({ path: '/builders/kids-comfort', title: 'Kids Comfort Cribs & Furniture | Heirloom Cribs & More' }),
 };
 
 /*

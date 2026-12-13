@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/social-meta';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -50,7 +51,7 @@ export async function generateMetadata({
       title: { absolute: CRIBS_TITLE },
       description: CRIBS_META,
       alternates: { canonical: `/products/${slug}` },
-      openGraph: { title: CRIBS_TITLE, description: CRIBS_META, url: `/products/${slug}` },
+      ...socialMeta({ path: `/products/${slug}`, title: CRIBS_TITLE, description: CRIBS_META }),
     };
   }
 
@@ -58,7 +59,7 @@ export async function generateMetadata({
     title: node.name,
     description: node.description,
     alternates: { canonical: `/products/${slug}` },
-    openGraph: { title: node.name, description: node.description, url: `/products/${slug}` },
+    ...socialMeta({ path: `/products/${slug}`, title: node.name, description: node.description }),
   };
 }
 

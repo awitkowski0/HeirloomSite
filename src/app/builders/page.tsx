@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/social-meta';
 import Image from 'next/image';
 import Link from 'next/link';
 import { BUILDER_CONTENT } from '@/components/builders/content';
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   description:
     'The independent builders whose cribs and nursery furniture Heirloom Cribs & More sells, each with its own store.',
   alternates: { canonical: '/builders' },
-  openGraph: { url: '/builders' },
+  ...socialMeta({ path: '/builders' }),
 };
 
 /*

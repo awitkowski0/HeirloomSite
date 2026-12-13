@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/social-meta';
 import Link from 'next/link';
 
 // Q#-dependent copy, one place each (OTO: Q4, Q7).
@@ -14,8 +15,7 @@ export const metadata: Metadata = {
   description:
     'Old Town Oak makes cribs and dressers. Read its own words on construction and safety, see its woods and finishes, then order through us.',
   alternates: { canonical: '/builders/old-town-oak' },
-  openGraph: { title: 'Old Town Oak Cribs & Dressers | Heirloom Cribs & More', url: '/builders/old-town-oak' },
-  twitter: { title: 'Old Town Oak Cribs & Dressers | Heirloom Cribs & More' },
+  ...socialMeta({ path: '/builders/old-town-oak', title: 'Old Town Oak Cribs & Dressers | Heirloom Cribs & More' }),
 };
 
 /*
