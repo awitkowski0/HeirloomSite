@@ -29,10 +29,10 @@ export const FOOTER_FAMILY_OWNED_LINE =
 export const INSTAGRAM_URL = 'https://www.instagram.com/heirloomcribs/';
 
 /**
- * Public Facebook Page URL. Unset until Phil decides the Page.
- * Empty/null must render nothing in the footer (no placeholder, no comment cue).
+ * Public Facebook Page URL (Phil t2981u). Same Page as the Organization
+ * `sameAs` entry in src/lib/seo.ts. Empty/null renders nothing in the footer.
  */
-export const FACEBOOK_URL: string | null = null;
+export const FACEBOOK_URL: string | null = 'https://www.facebook.com/heirloomcribsandmore/';
 
 /**
  * The one delivery-area sentence (Phil t2506u, relayed by CoS Dec 4, 1:48 PM ET).
