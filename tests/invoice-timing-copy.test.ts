@@ -22,14 +22,14 @@ const YOUR_ORDER_FILES = [
   'src/components/checkout/CheckoutClient.tsx',
   'src/lib/email.ts',
 ];
-// Legal files: unchanged from dev, "within 48 hours of the order".
+// Legal files: unchanged from dev, "within 48 hours of the order". /returns is
+// the exception: its step 2 is the locked wording ("within 48 hours.", HS #209).
 const LEGAL_FILES = [
-  'src/app/returns/page.tsx',
   'src/app/terms/page.tsx',
   'src/components/checkout/TermsBlock.tsx',
 ];
 // Every customer-facing file that states when the invoice is sent.
-const INVOICE_TIMING_FILES = [...YOUR_ORDER_FILES, ...LEGAL_FILES];
+const INVOICE_TIMING_FILES = [...YOUR_ORDER_FILES, ...LEGAL_FILES, 'src/app/returns/page.tsx'];
 
 const OLD_TIMING =
   '(one|1|next|same)\\s+business\\s+day|within\\s+(a|one)\\s+day|within\\s+24\\s+hours|by\\s+the\\s+next';
@@ -61,9 +61,7 @@ test('legal pages keep "within 48 hours of the order" (unchanged from dev)', () 
 });
 
 test('home page Confirm Order step uses the 48-hour invoice line', () => {
-  assert.ok(
-    read('src/app/page.tsx').includes(
-      'A secure Stripe invoice follows within 48 hours of your order. A minimum 50% deposit begins production.',
-    ),
-  );
+  const home = read('src/app/page.tsx');
+  assert.ok(home.includes('A secure Stripe invoice follows within 48 hours of your order. A minimum 50% deposit is due, and production begins once your '));
+  assert.ok(home.includes("' + CANCEL_WINDOW_NAME + ' ends."));
 });

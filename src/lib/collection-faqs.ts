@@ -1,5 +1,5 @@
 import { DELIVERY_AREA_SENTENCE } from '@/lib/published-contact';
-import { RETURN_AND_CANCEL_POLICY_TEXT } from '@/lib/return-policy-text';
+import { PRODUCT_NOTE_TEXT } from '@/lib/return-policy-text';
 
 /**
  * Pricing App #58 (lever c): answer-first FAQ blocks on the five collection
@@ -51,7 +51,7 @@ export function collectionFaqs(collectionName: string): CollectionFaq[] {
       answer:
         'Nothing is charged when you place your order. We call to confirm the details, then send a secure Stripe invoice ' +
         'within 48 hours of your order for a 50% deposit. ' +
-        RETURN_AND_CANCEL_POLICY_TEXT,
+        PRODUCT_NOTE_TEXT,
     },
     {
       question: `Are conversion kits included with ${collectionName} cribs?`,

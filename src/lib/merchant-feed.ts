@@ -360,6 +360,9 @@ export function feedItems(inventory: InventoryItem[]): InventoryItem[] {
   });
 }
 
+/** Meta Commerce Manager return_policy_info: final sale, 0 return days (matches Merchant Center returns "Never"). */
+export const RETURN_POLICY_INFO = '{"is_final_sale":"true","return_policy_days":"0"}';
+
 function renderItem(item: InventoryItem, isDefault: boolean): string {
   const sku = item.sku;
   const brand = sku ? builderBrand(sku) : null;
@@ -404,6 +407,9 @@ function renderItem(item: InventoryItem, isDefault: boolean): string {
     ...itemProductHighlights(item).map(h => el('g:product_highlight', h)),
     el('g:min_handling_time', String(handling.minValue)),
     el('g:max_handling_time', String(handling.maxValue)),
+    // Meta return_policy_info: made-to-order case goods are final sale, 0 days.
+    // Mirrors Merchant Center returns "Never" and MerchantReturnNotPermitted.
+    el('g:return_policy_info', RETURN_POLICY_INFO),
     '    </item>',
   ].join('\n');
 }

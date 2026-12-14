@@ -17,10 +17,8 @@ import { getCollections, getProductsInCollection, collectionToSlug } from '../sr
 import { getAllProductSlugs, getProductBySlug } from '../src/lib/content';
 import { faqPageJsonLd } from '../src/lib/seo';
 import {
-  CANCELLATION_POLICY_TEXT,
-  CANCEL_WINDOW_PHRASE,
-  RETURNS_POLICY_TEXT,
-  RETURN_AND_CANCEL_POLICY_TEXT,
+  NO_RETURNS_BODY,
+  PRODUCT_NOTE_TEXT,
 } from '../src/lib/return-policy-text';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -166,12 +164,11 @@ test('#58 FAQ copy: exact ship line, White Glove-only assembly, grounded in /shi
   assert.ok(shipping.includes('delivery 1 to 10 business days after your piece is ready'));
   assert.match(lead.answer, /about 6 to 8 weeks, confirmed when you order/);
   assert.match(lead.answer, /1 to 10 business days after your piece is ready/);
-  // HSS-60: /returns and the collection FAQ both read the shared policy constants.
-  assert.ok(returns.includes('{RETURNS_POLICY_TEXT}') && returns.includes('{CANCELLATION_POLICY_TEXT}'));
-  assert.ok(RETURNS_POLICY_TEXT.includes('cannot be returned, exchanged or refunded.'));
-  assert.ok(ordering.answer.includes(RETURN_AND_CANCEL_POLICY_TEXT));
-  assert.ok(ordering.answer.includes(CANCELLATION_POLICY_TEXT));
-  assert.ok(ordering.answer.includes(`you have ${CANCEL_WINDOW_PHRASE} to cancel, in writing`));
+  // HS #209: /returns and the collection FAQ both read the shared policy constants.
+  assert.ok(returns.includes('{NO_RETURNS_BODY}') && returns.includes('{REFUND_LINE_TEXT}'));
+  assert.ok(NO_RETURNS_BODY.includes('we are not able to accept returns, exchanges or refunds.'));
+  assert.ok(ordering.answer.includes(PRODUCT_NOTE_TEXT));
+  assert.ok(ordering.answer.includes('you have until the end of the next business day to cancel in writing'));
   assert.match(ordering.answer, /50% deposit/);
   assert.match(ordering.answer, /Nothing is charged when you place your order/);
   assert.match(kits.answer, /^It depends on the model\./);

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { faqPageJsonLd, jsonLdScript } from '@/lib/seo';
 import { nodeTextCompact } from '@/lib/node-text';
 import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
-import { CANCELLATION_POLICY_TEXT, RETURN_AND_CANCEL_POLICY_TEXT } from '@/lib/return-policy-text';
+import { CANCELLATION_POLICY_TEXT, FAQ_CANCEL_ANSWER_BODY } from '@/lib/return-policy-text';
 
 export const metadata: Metadata = {
   title: 'FAQ',
@@ -254,12 +254,11 @@ const SECTIONS: Section[] = [
         question: 'Can I cancel after I order?',
         answer: (
           <p>
-            Nothing is charged when you first place the order. {RETURN_AND_CANCEL_POLICY_TEXT}{' '}
-            Other product types follow the policy on their product page. See{' '}
+            {FAQ_CANCEL_ANSWER_BODY} See{' '}
             <Link href="/returns" className="doc-link">
               Returns, Cancellations &amp; Refunds
-            </Link>
-            .
+            </Link>{' '}
+            for full details.
           </p>
         ),
       },

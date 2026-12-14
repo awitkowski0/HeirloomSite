@@ -7,14 +7,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { CANCEL_WINDOW_PHRASE } from '../src/lib/return-policy-text';
+import { JSONLD_RETURN_DESCRIPTION } from '../src/lib/return-policy-text';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   BRAND_SITE_URL,
-  CANCELLATION_POLICY_TEXT,
   DEPOSIT_POLICY_TEXT,
-  RETURNS_POLICY_TEXT,
   merchantReturnPolicyJsonLd,
   productJsonLd,
   returnPolicyPageJsonLd,
@@ -34,22 +32,19 @@ test('#34 deposit sentence is verbatim from /terms; /returns step and /terms rea
   assert.equal(DEPOSIT_POLICY_TEXT, 'Custom orders require a 50% deposit of the order total.');
   assert.ok(pageText('src/app/terms/page.tsx').includes(`Deposit. ${DEPOSIT_POLICY_TEXT}`));
   assert.ok(pageText('src/app/terms/page.tsx').includes('Cancellation. {CANCELLATION_POLICY_TEXT}'));
-  assert.ok(pageText('src/app/returns/page.tsx').includes('{ORDER_PLACED_STEP_TEXT}'));
+  assert.ok(pageText('src/app/returns/page.tsx').includes('{ORDER_STEP_5}'));
 });
 
-test('#34 return-policy description = returns + cancelling + deposit sentences; schema says NotPermitted and claims no return window', () => {
+test('#34 return-policy description is the locked JSON-LD text; schema says NotPermitted and claims no return window', () => {
   const policy = merchantReturnPolicyJsonLd();
-  assert.equal(
-    policy.description,
-    `${RETURNS_POLICY_TEXT} Cancelling: ${CANCELLATION_POLICY_TEXT} ${DEPOSIT_POLICY_TEXT}`
-  );
+  assert.equal(policy.description, JSONLD_RETURN_DESCRIPTION);
   // CoS on HS #209: GMC returns "Never"; no return window or refund claimed on delivered goods.
   assert.equal(policy.returnPolicyCategory, 'https://schema.org/MerchantReturnNotPermitted');
   for (const k of ['merchantReturnDays', 'refundType', 'returnFees', 'restockingFee', 'returnMethod', 'cancellationWindow']) {
     assert.ok(!(k in policy), `no ${k}`);
   }
-  // The window is stated once, through the phrase constant.
-  assert.equal(String(policy.description).split(CANCEL_WINDOW_PHRASE).length - 1, 1);
+  // The window is stated once, in words: until the end of the next business day.
+  assert.equal(String(policy.description).split('until the end of the next business day').length - 1, 1);
   assert.equal((String(policy.description).match(/non-refundable/g) ?? []).length, 1);
 });
 

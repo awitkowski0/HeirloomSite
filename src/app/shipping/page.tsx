@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { jsonLdScript, returnPolicyPageJsonLd } from '@/lib/seo';
 import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
+import { CANCEL_WINDOW_NAME } from '@/lib/return-policy-text';
 
 export const metadata: Metadata = {
   title: 'Delivery',
@@ -21,7 +22,7 @@ export default function ShippingPage() {
       />
       <p className="label-caps text-on-surface-variant">Support</p>
       <h1 className="headline-xl">Delivery</h1>
-      <p className="body-md text-on-surface-variant">Last updated: November 2026</p>
+      <p className="body-md text-on-surface-variant">Last updated: December 2026</p>
 
       <section>
         <h2 className="headline-md">Where we deliver</h2>
@@ -69,8 +70,8 @@ export default function ShippingPage() {
         <h2 className="headline-md">Delivery charges</h2>
         <p>
           Shipping is charged separately at checkout. You choose Curbside or White Glove when you
-          order. Rates can change with fuel costs. Shipping costs are estimated at checkout and
-          verified before finalizing orders.
+          order. The shipping shown at checkout is what you pay. Rate changes apply to new orders
+          only.
         </p>
       </section>
 
@@ -89,7 +90,7 @@ export default function ShippingPage() {
           <li>Fisher&rsquo;s: 10–14 weeks (50–70 business days)</li>
         </ul>
         <p>
-          Your build starts when we receive your deposit (see{' '}
+          Your build starts once your {CANCEL_WINDOW_NAME} ends (see{' '}
           <Link href="/returns" className="doc-link">
             Returns, Cancellations &amp; Refunds
           </Link>

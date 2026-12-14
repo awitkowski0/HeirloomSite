@@ -108,19 +108,16 @@ test('no invented identifiers, ratings or business address', () => {
 
 test('return policy text is the exact /returns wording (returns + cancellation), nothing invented', async () => {
   const { readFileSync } = await import('node:fs');
-  const { RETURNS_POLICY_TEXT, CANCELLATION_POLICY_TEXT, DEPOSIT_POLICY_TEXT } = await import('../src/lib/seo');
+  const { JSONLD_RETURN_DESCRIPTION } = await import('../src/lib/seo');
   const page = readFileSync(new URL('../src/app/returns/page.tsx', import.meta.url), 'utf8')
     .replace(/\{' '\}/g, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ');
-  // HSS-60: /returns renders the shared constants, so the page source names them.
-  assert.ok(page.includes('{RETURNS_POLICY_TEXT}'), 'returns sentence not on /returns');
-  assert.ok(page.includes('Cancelling: {CANCELLATION_POLICY_TEXT}'), 'cancellation wording not on /returns');
+  // HS #209: /returns renders the shared constants, so the page source names them.
+  assert.ok(page.includes('{NO_RETURNS_BODY}'), 'no-returns sentence not on /returns');
+  assert.ok(page.includes('{ORDER_STEP_4}') && page.includes('{ORDER_STEP_5}'), 'cancel steps not on /returns');
   const policy = ld().offers.hasMerchantReturnPolicy as Record<string, unknown>;
-  assert.equal(
-    policy.description,
-    `${RETURNS_POLICY_TEXT} Cancelling: ${CANCELLATION_POLICY_TEXT} ${DEPOSIT_POLICY_TEXT}`
-  );
+  assert.equal(policy.description, JSONLD_RETURN_DESCRIPTION);
   for (const k of ['merchantReturnDays', 'returnFees', 'returnMethod', 'refundType', 'returnShippingFeesAmount']) {
     assert.ok(!(k in policy), `no ${k} for a no-returns policy`);
   }

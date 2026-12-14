@@ -3,7 +3,7 @@ import type { ProductIndexItem } from './content';
 import { SHIPPABLE_STATE_CODES, deliveryChargeFor, type ShippingMethodId } from './order-terms';
 import { toCents } from './format';
 import { PUBLISHED_EMAIL, PUBLISHED_PHONE } from './published-contact';
-import { CANCELLATION_POLICY_TEXT, RETURNS_POLICY_TEXT } from './return-policy-text';
+import { JSONLD_RETURN_DESCRIPTION } from './return-policy-text';
 
 /**
  * Canonical origin. Server-only values are fine here: sitemap.ts, robots.ts and
@@ -270,19 +270,13 @@ function offerShippingDetails(
 export const RETURNS_PATH = '/returns';
 
 /**
- * The /returns wording the return policy markup quotes, verbatim. The text
- * lives in ./return-policy-text (one place for Brand's edits) and is
- * re-exported here so existing imports keep working.
- * tests/product-jsonld.test.ts reads src/app/returns/page.tsx and fails if
- * the page stops using it.
+ * The MerchantReturnPolicy description, quoted verbatim from the locked
+ * wording in ./return-policy-text (one place for every edit) and re-exported
+ * here so existing imports keep working.
  */
-export { RETURNS_POLICY_TEXT, CANCELLATION_POLICY_TEXT } from './return-policy-text';
+export { JSONLD_RETURN_DESCRIPTION } from './return-policy-text';
 
-/**
- * The deposit sentence, quoted verbatim from /terms ("Deposit."). The
- * deposit's refundability is part of CANCELLATION_POLICY_TEXT, so there is no
- * separate non-refundable sentence any more.
- */
+/** The deposit sentence, quoted verbatim from /terms ("Deposit."). */
 export const DEPOSIT_POLICY_TEXT = 'Custom orders require a 50% deposit of the order total.';
 
 /**
@@ -294,7 +288,7 @@ export const DEPOSIT_POLICY_TEXT = 'Custom orders require a 50% deposit of the o
  * build; it is a cancellation of an order not yet placed with the builder, not
  * a return of delivered goods. So no merchantReturnDays, refundType or
  * returnFees is set: they are not valid next to NotPermitted and would claim a
- * return window or refund on delivered goods. The window rides only in
+ * return window or refund on delivered goods. The cancel window rides only in
  * `description`, quoted exactly from ./return-policy-text, and
  * merchantReturnLink points at /returns, where the same text lives. Delivery
  * is US only, hence applicableCountry US.
@@ -305,7 +299,7 @@ export function merchantReturnPolicyJsonLd(): Record<string, unknown> {
     applicableCountry: 'US',
     returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
     merchantReturnLink: absoluteUrl(RETURNS_PATH),
-    description: `${RETURNS_POLICY_TEXT} Cancelling: ${CANCELLATION_POLICY_TEXT} ${DEPOSIT_POLICY_TEXT}`,
+    description: JSONLD_RETURN_DESCRIPTION,
   };
 }
 

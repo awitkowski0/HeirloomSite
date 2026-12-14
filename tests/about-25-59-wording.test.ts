@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ORDER_TO_BUILDER_TEXT, RETURN_AND_CANCEL_POLICY_TEXT } from '../src/lib/return-policy-text';
+import { CANCEL_WINDOW_NAME, PRODUCT_NOTE_TEXT, orderGoesToBuilderText } from '../src/lib/return-policy-text';
 
 /*
  * Pricing App #25 About package (comment 6870905179, Brand 6871180582,
@@ -57,7 +57,7 @@ test('About contains the #59 location sentences and key #25 lines', () => {
   assert.ok(about.includes(Q10_B), 'missing Q10 phrase "made in the U.S. by craftspeople"');
   assert.ok(
     about.includes(
-      "we don't bill you until we've confirmed the details with you, and nothing is built until the deposit is in.",
+      "we don't bill you until we've confirmed the details with you, and nothing is built until your ${CANCEL_WINDOW_NAME} ends.",
     ),
     'missing accepted #25 order-intro wording',
   );
@@ -132,7 +132,7 @@ const PACKAGE_STRINGS: { id: string; text: string }[] = [
   { id: 'who-we-are-3', text: 'Heirloom Cribs & More is a woman-owned business.' },
   {
     id: 'order-intro',
-    text: "Every piece is made to order. Placing an order is a commitment, not a charge: we don't bill you until we've confirmed the details with you, and nothing is built until the deposit is in.",
+    text: "Every piece is made to order. Placing an order is a commitment, not a charge: we don't bill you until we've confirmed the details with you, and nothing is built until your 1-business-day cancel window ends.",
   },
   {
     id: 'order-step-1',
@@ -148,7 +148,7 @@ const PACKAGE_STRINGS: { id: string; text: string }[] = [
   },
   {
     id: 'order-step-4',
-    text: `The builder makes it. ${ORDER_TO_BUILDER_TEXT} Our current estimates are about 6 to 8 weeks for Old Town Oak, about 8 weeks for Kids Comfort and 10 to 14 weeks for Fisher's. We confirm yours when you order.`,
+    text: `The builder makes it. ${orderGoesToBuilderText('the builder')} Our current estimates are about 6 to 8 weeks for Old Town Oak, about 8 weeks for Kids Comfort and 10 to 14 weeks for Fisher's. We confirm yours when you order.`,
   },
   {
     id: 'order-step-5',
@@ -156,8 +156,8 @@ const PACKAGE_STRINGS: { id: string; text: string }[] = [
   },
   {
     id: 'order-cancel',
-    // HSS-60 (Phil t3014u): the shared 1-day returns and cancel policy text.
-    text: `${RETURN_AND_CANCEL_POLICY_TEXT} The full terms are on Returns, Cancellations & Refunds and Terms of Sale.`,
+    // HS #209 (Phil t3051u): the locked product and checkout note.
+    text: `${PRODUCT_NOTE_TEXT} The full terms are on Returns, Cancellations & Refunds and Terms of Sale.`,
   },
   {
     id: 'delivery-curbside',
@@ -214,8 +214,9 @@ test('#25 package strings are on /about-heirloom, with the #243 story-3 exceptio
   const about = read('src/app/about-heirloom/page.tsx');
   // The About note interpolates the shared policy constant; expand it before comparing.
   const flat = flatten(about)
-    .replace('${RETURN_AND_CANCEL_POLICY_TEXT}', RETURN_AND_CANCEL_POLICY_TEXT)
-    .replace('${ORDER_TO_BUILDER_TEXT}', ORDER_TO_BUILDER_TEXT);
+    .replace('${PRODUCT_NOTE_TEXT}', PRODUCT_NOTE_TEXT)
+    .replace("${orderGoesToBuilderText('the builder')}", orderGoesToBuilderText('the builder'))
+    .replace('${CANCEL_WINDOW_NAME}', CANCEL_WINDOW_NAME);
 
   for (const { id, text } of PACKAGE_STRINGS) {
     assert.ok(flat.includes(text), `missing #25 package string ${id}`);

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { socialMeta } from '@/lib/social-meta';
 import Link from 'next/link';
+import { orderGoesToBuilderText } from '@/lib/return-policy-text';
 
 // Q#-dependent copy, one place each (FQP: Q4, Q7).
 const Q = {
@@ -151,7 +152,7 @@ export function Story() {
         <h2 className="headline-md">What we handle on a Fisher's order</h2>
         <ul>
           <li>{`We read your order and call to confirm the stain, the kit list, and the delivery. Nothing is charged until you pay the deposit invoice.`}</li>
-          <li>{`We send a Stripe invoice for the 50% deposit. After the cancel window ends, we place the order with Fisher's and the build starts.`}</li>
+          <li>{`We send a Stripe invoice for the 50% deposit. ${orderGoesToBuilderText("Fisher's")}`}</li>
           <li>{`When your furniture is ready, we contact you to schedule delivery by Curbside or White Glove.`}</li>
           <li>{`If anything arrives damaged, we arrange the repair or replacement with Fisher's and handle the carrier claim.`}</li>
         </ul>
