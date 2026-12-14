@@ -110,15 +110,15 @@ export default function ContactPageForm({
           {ackSent ? (
             <>
               Thank you &mdash; your request is in. Check your email for a quick confirmation.
-              We&rsquo;ll follow up with next steps. If you don&rsquo;t see our email, check
+              We will follow up with next steps. If you do not see our email, check
               spam/promotions.
             </>
           ) : (
             <>
-              Thank you &mdash; your request is in. We&rsquo;ll follow up with next steps.
+              Thank you &mdash; your request is in. We will follow up with next steps.
             </>
           )}{' '}
-          If it&rsquo;s quicker, email us directly at{' '}
+          If it is quicker, email us directly at{' '}
           <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.
         </p>
         <button type="button" className="button-secondary" onClick={() => setSent(false)}>
@@ -241,7 +241,7 @@ export default function ContactPageForm({
       )}
       {verifyFailed && !error && (
         <p className="field-error" role="alert">
-          We couldn&rsquo;t load the browser check. Please disable your ad blocker for this
+          We could not load the browser check. Please disable your ad blocker for this
           site, or email us directly at{' '}
           <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.
         </p>

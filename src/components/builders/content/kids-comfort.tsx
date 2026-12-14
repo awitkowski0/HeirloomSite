@@ -6,8 +6,8 @@ import Link from 'next/link';
 const Q = {
   q4: `Kids Comfort is one of three builders Heirloom resells. We introduce it here in its own words.`,
   q7: `To ask about the organic finish on a Kids Comfort piece, contact us.`,
-  q8Sub: `Kids Comfort pieces aren't listed on our site yet, so there are no prices here. They are available on request through Heirloom Cribs & More.`,
-  q8Order: `Tell us which pieces, wood and finish you're interested in, and a real person on our team follows up with options.`,
+  q8Sub: `Kids Comfort pieces are not listed on our site yet, so there are no prices here. They are available on request through Heirloom Cribs & More.`,
+  q8Order: `Tell us which pieces, wood and finish you are interested in, and a real person on our team follows up with options.`,
 };
 
 const KC_STAINS = `OCS-100 natural · 101 S-2 · 102 fruitwood · 103 M-X · 104 seely · 106 acres · 107 washington · 110 medium · 111 boston · 112 provincial · 113 michael's · 116 harvest · 117 asbury · 118 antique slate · 119 cappuccino · 121 smoke · 122 cocoa · 131 frost · 132 sand · 133 tundra · 134 argos · 135 driftwood · 226 coffee · 227 rich cherry · 228 rich tobacco · 230 onyx`;

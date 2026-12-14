@@ -57,7 +57,7 @@ export default function HardwoodPage() {
         <h2 className="headline-md">Longevity and the convertible path</h2>
         <p>
           One solid hardwood frame can move from a crib to a toddler bed and then to a full-size bed
-          when the kits for your model are in place. That&rsquo;s what we mean by Built to Grow Up.
+          when the kits for your model are in place. That is what we mean by Built to Grow Up.
           Rails and separately sold conversion parts are confirmed on the product page and on the
           Confirm Order call. See{' '}
           <Link href="/how-conversion-works" className="doc-link">
@@ -103,7 +103,7 @@ export default function HardwoodPage() {
         <h3>Can the finish be refreshed later?</h3>
         <p>
           Solid wood can often be refinished in ways engineered boards cannot. Ask us before you
-          attempt any refinishing so we can point you to care guidance that won&rsquo;t void what you
+          attempt any refinishing so we can point you to care guidance that will not void what you
           expect from the finish.
         </p>
         <h3>Where do I see the safety standards?</h3>
@@ -129,11 +129,11 @@ export default function HardwoodPage() {
             for the CPSC and ASTM standards that cover cribs. If you have a question about a specific
             model, just ask us.
           </li>
-          <li>Ask how conversion works and what&rsquo;s included vs sold separately.</li>
+          <li>Ask how conversion works and what is included vs sold separately.</li>
         </ol>
         <p>
-          If you&rsquo;re weighing two styles, ask us before you put a deposit down — we&rsquo;ll walk
-          you through what&rsquo;s in each one.
+          If you are weighing two styles, ask us before you put a deposit down — we will walk
+          you through what is in each one.
         </p>
       </section>
     </div>
