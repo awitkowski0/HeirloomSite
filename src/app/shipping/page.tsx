@@ -69,8 +69,8 @@ export default function ShippingPage() {
         <h2 className="headline-md">Delivery charges</h2>
         <p>
           Shipping is charged separately at checkout. You choose Curbside or White Glove when you
-          order. Rates can change with fuel costs, so we do not publish a rate table; the charge
-          for your order is shown at checkout.
+          order. Rates can change with fuel costs. Shipping costs are estimated at checkout and
+          verified before finalizing orders.
         </p>
       </section>
 
