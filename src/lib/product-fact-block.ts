@@ -7,6 +7,7 @@ import type { InventoryItem, VariantType } from '@/types';
 import { itemMaterial } from '@/lib/merchant-feed';
 import { stainLabel } from '@/lib/labels';
 import { builderBrand, skuBuilderCode } from '@/lib/seo';
+import { BUILD_STARTS_TEXT, PRODUCT_NOTE_TEXT } from '@/lib/return-policy-text';
 import {
   DELIVERY_AREA_CONTACT_HREF,
   DELIVERY_AREA_CONTACT_TEXT,
@@ -37,9 +38,9 @@ export const FACT_SHIPPING_LINK_TEXT = 'See delivery options and charges.';
 export const FACT_SHIPPING = `charged on every order, based on your cart subtotal. ${FACT_SHIPPING_LINK_TEXT} White Glove is the only service that includes assembly.`;
 export const FACT_SHIPPING_LINKS = [{ text: FACT_SHIPPING_LINK_TEXT, href: '/shipping' }] as const;
 export const FACT_ORDERING =
-  'nothing is charged when you place your order. We call to confirm the details, then send a Stripe invoice for a 50% deposit. The build starts when the deposit is in.';
-export const FACT_RETURNS =
-  'made-to-order case goods cannot be returned, exchanged or refunded. You can cancel at no cost before your deposit is paid. After the deposit is received, the order cannot be cancelled and the deposit is non-refundable.';
+  'nothing is charged when you place your order. We call to confirm the details, then send a Stripe invoice for a 50% deposit. ' +
+  BUILD_STARTS_TEXT;
+export const FACT_RETURNS = PRODUCT_NOTE_TEXT;
 
 const CRIB_CATEGORIES = new Set(['Cribs', 'Mini Cribs']);
 

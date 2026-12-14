@@ -2,6 +2,20 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { jsonLdScript, returnPolicyPageJsonLd } from '@/lib/seo';
 import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
+import {
+  NO_RETURNS_BODY,
+  NO_RETURNS_HEADING,
+  ORDER_STEP_1,
+  ORDER_STEP_2_AFTER_LINK,
+  ORDER_STEP_2_BEFORE_LINK,
+  ORDER_STEP_2_LINK_TEXT,
+  ORDER_STEP_3,
+  ORDER_STEP_4,
+  ORDER_STEP_5,
+  ORDER_STEP_6,
+  REFUND_LINE_TEXT,
+  RETURNS_PAGE_INTRO,
+} from '@/lib/return-policy-text';
 
 export const metadata: Metadata = {
   title: 'Returns, Cancellations & Refunds',
@@ -21,48 +35,40 @@ export default function ReturnsPage() {
       />
       <p className="label-caps text-on-surface-variant">Legal</p>
       <h1 className="headline-xl">Returns, Cancellations &amp; Refunds</h1>
-      <p className="body-md text-on-surface-variant">Last updated: October 2026</p>
+      <p className="body-md text-on-surface-variant">Last updated: December 2026</p>
+
+      <p className="body-lg doc-lede">{RETURNS_PAGE_INTRO}</p>
 
       <section>
-        <h2 className="headline-md">Made-to-order furniture: no returns</h2>
-        <p>
-          Our cribs, dressers, nightstands, chests and other case goods are made to order to your
-          specifications (wood, stain and configuration) by our builders.{' '}
-          <strong>Made-to-order case goods cannot be returned, exchanged or refunded.</strong>
-        </p>
-        <p>
-          Other product types may carry a different return policy. Where they do, that policy is
-          stated on the product&rsquo;s own page.
-        </p>
+        <h2 className="headline-md">{NO_RETURNS_HEADING}</h2>
+        <p>{NO_RETURNS_BODY}</p>
       </section>
 
       <hr className="doc-rule" />
 
       <section>
-        <h2 className="headline-md">How an order becomes final</h2>
+        <h2 className="headline-md">How your order works</h2>
         <ol className="doc-list">
-          <li>You place your order. Nothing is charged at this point.</li>
+          <li>{ORDER_STEP_1}</li>
           <li>
-            We review it with you. We go over the order with you, confirm the details and the
-            estimated lead time, and send your invoice within 48 hours of the order.
-          </li>
-          <li>
-            You pay the deposit. Custom orders require a 50% deposit, and you must agree to our{' '}
+            {ORDER_STEP_2_BEFORE_LINK}{' '}
             <Link href="/terms" className="doc-link">
-              Terms of Sale
-            </Link>
-            . You can pay by credit card or Affirm.
+              {ORDER_STEP_2_LINK_TEXT}
+            </Link>{' '}
+            {ORDER_STEP_2_AFTER_LINK}
           </li>
-          <li>
-            Your order is placed with the builder. Once we receive the deposit, we place your order
-            with the builder, and the order can no longer be cancelled. The deposit is
-            non-refundable.
-          </li>
+          <li>{ORDER_STEP_3}</li>
+          <li>{ORDER_STEP_4}</li>
+          <li>{ORDER_STEP_5}</li>
+          <li>{ORDER_STEP_6}</li>
         </ol>
-        <p>
-          Cancelling: You can cancel at no cost at any point before your deposit is paid. Just tell
-          us in writing. After the deposit is received, the order cannot be cancelled.
-        </p>
+      </section>
+
+      <hr className="doc-rule" />
+
+      <section>
+        <h2 className="headline-md">Refunds</h2>
+        <p>{REFUND_LINE_TEXT}</p>
       </section>
 
       <hr className="doc-rule" />

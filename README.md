@@ -64,8 +64,9 @@ Server only:
 
 **Checkout takes no card.** It records a commitment and creates a *draft* Stripe
 invoice that waits in the dashboard until a person reviews it and presses Send.
-That is what the terms have always described: a 48-hour written cancellation
-window and a minimum 50% non-refundable deposit.
+That is what the terms have always described: a written cancellation
+right before the deposit is paid, a short written cancellation window after it (see src/lib/return-policy-text.ts), and a
+minimum 50% deposit (refunded in full inside that window, non-refundable after it).
 
 The client never sends prices. `src/lib/pricing.ts` re-derives every amount from
 `data/pricing.json`, validates quantities and add-ons against the catalogue, and

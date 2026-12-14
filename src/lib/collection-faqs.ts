@@ -1,4 +1,5 @@
 import { DELIVERY_AREA_SENTENCE } from '@/lib/published-contact';
+import { PRODUCT_NOTE_TEXT } from '@/lib/return-policy-text';
 
 /**
  * Pricing App #58 (lever c): answer-first FAQ blocks on the five collection
@@ -49,9 +50,8 @@ export function collectionFaqs(collectionName: string): CollectionFaq[] {
       question: `When am I charged, and can I cancel or return ${collectionName} furniture?`,
       answer:
         'Nothing is charged when you place your order. We call to confirm the details, then send a secure Stripe invoice ' +
-        'within 48 hours of your order for a 50% deposit. You can cancel at no cost before your deposit is paid. ' +
-        'After the deposit is received, the order cannot be cancelled and the deposit is non-refundable. ' +
-        'Made-to-order case goods cannot be returned, exchanged or refunded.',
+        'within 48 hours of your order for a 50% deposit. ' +
+        PRODUCT_NOTE_TEXT,
     },
     {
       question: `Are conversion kits included with ${collectionName} cribs?`,

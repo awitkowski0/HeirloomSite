@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SUPPORT_INBOX } from '@/lib/email';
+import { CANCEL_WINDOW_NAME, PRODUCT_NOTE_TEXT, orderGoesToBuilderText } from '@/lib/return-policy-text';
 import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 
 // Display the shared support inbox in lowercase, matching every other page.
@@ -97,7 +98,7 @@ export default function AboutHeirloomPage() {
         <section>
           <h2 className="headline-md" id="how-an-order-works">How an order works</h2>
           <p>
-            {`Every piece is made to order. Placing an order is a commitment, not a charge: we don't bill you until we've confirmed the details with you, and nothing is built until the deposit is in.`}
+            {`Every piece is made to order. Placing an order is a commitment, not a charge: we don't bill you until we've confirmed the details with you, and nothing is built until your ${CANCEL_WINDOW_NAME} ends.`}
           </p>
           <ol>
             <li>
@@ -110,7 +111,7 @@ export default function AboutHeirloomPage() {
               <strong>You pay a 50% deposit.</strong>{` We send a secure Stripe invoice. You can pay by credit card or Affirm.`}
             </li>
             <li>
-              <strong>The builder makes it.</strong>{` Once we receive the deposit, we place the order with the builder and the build starts. Our current estimates are about 6 to 8 weeks for Old Town Oak, about 8 weeks for Kids Comfort and 10 to 14 weeks for Fisher's. We confirm yours when you order.`}
+              <strong>The builder makes it.</strong>{` ${orderGoesToBuilderText('the builder')} Our current estimates are about 6 to 8 weeks for Old Town Oak, about 8 weeks for Kids Comfort and 10 to 14 weeks for Fisher's. We confirm yours when you order.`}
             </li>
             <li>
               <strong>We schedule delivery.</strong>{` When your furniture is ready, we contact you to set a delivery date. You pay the balance before we schedule final delivery.`}
@@ -118,7 +119,7 @@ export default function AboutHeirloomPage() {
           </ol>
           <div className="builder-note">
             <p>
-              {`Until you pay the deposit, you can cancel at no cost. Just tell us in writing. Once it's paid, the order is with the builder: it can't be cancelled, the deposit is non-refundable, and made-to-order furniture can't be returned. The full terms are on `}
+              {`${PRODUCT_NOTE_TEXT} The full terms are on `}
               <Link href="/returns" className="doc-link">Returns, Cancellations &amp; Refunds</Link>
               {` and `}
               <Link href="/terms" className="doc-link">Terms of Sale</Link>

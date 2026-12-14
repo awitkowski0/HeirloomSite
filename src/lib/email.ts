@@ -2,6 +2,7 @@ import 'server-only';
 import { fromCents } from './format';
 import type { PricedCart, ShippingDetails } from './pricing';
 import { variantLabel } from './labels';
+import { CANCEL_WINDOW_NAME } from './return-policy-text';
 import { shippingMethodById } from './order-terms';
 import { getStripe } from './stripe-server';
 import type { QuoteResult } from './quote';
@@ -658,9 +659,9 @@ export function sendInquiryAck(inquiry: InquiryDetails): Promise<boolean> {
     <p><strong>What to expect when you order:</strong></p>
     <ul>
       <li>Solid hardwood, US-made convertible cribs built for the long term</li>
-      <li>50% deposit starts production; balance due before shipping</li>
+      <li>50% deposit; production starts after your ${CANCEL_WINDOW_NAME}; balance due before shipping</li>
       <li>We&rsquo;ll confirm current lead time and delivery options for your location</li>
-      <li>48-hour cancellation window (as stated on the product page)</li>
+      <li>You can cancel in writing until the end of the next business day after we receive your deposit (as stated on the product page)</li>
     </ul>
 
     <p>

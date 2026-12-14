@@ -7,14 +7,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { JSONLD_RETURN_DESCRIPTION } from '../src/lib/return-policy-text';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   BRAND_SITE_URL,
-  CANCELLATION_POLICY_TEXT,
-  DEPOSIT_NON_REFUNDABLE_TEXT,
   DEPOSIT_POLICY_TEXT,
-  RETURNS_POLICY_TEXT,
   merchantReturnPolicyJsonLd,
   productJsonLd,
   returnPolicyPageJsonLd,
@@ -30,25 +28,24 @@ const pageText = (rel: string) =>
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ');
 
-test('#34 deposit sentences are verbatim from /terms and /returns', () => {
+test('#34 deposit sentence is verbatim from /terms; /returns step and /terms read the shared policy text', () => {
   assert.equal(DEPOSIT_POLICY_TEXT, 'Custom orders require a 50% deposit of the order total.');
-  assert.equal(DEPOSIT_NON_REFUNDABLE_TEXT, 'The deposit is non-refundable.');
   assert.ok(pageText('src/app/terms/page.tsx').includes(`Deposit. ${DEPOSIT_POLICY_TEXT}`));
-  assert.ok(pageText('src/app/returns/page.tsx').includes(DEPOSIT_NON_REFUNDABLE_TEXT));
+  assert.ok(pageText('src/app/terms/page.tsx').includes('Cancellation. {CANCELLATION_POLICY_TEXT}'));
+  assert.ok(pageText('src/app/returns/page.tsx').includes('{ORDER_STEP_5}'));
 });
 
-test('#34 return-policy description = returns + cancelling + deposit sentences, and no cancellation window', () => {
+test('#34 return-policy description is the locked JSON-LD text; schema says NotPermitted and claims no return window', () => {
   const policy = merchantReturnPolicyJsonLd();
-  assert.equal(
-    policy.description,
-    `${RETURNS_POLICY_TEXT} Cancelling: ${CANCELLATION_POLICY_TEXT} ${DEPOSIT_POLICY_TEXT} ${DEPOSIT_NON_REFUNDABLE_TEXT}`
-  );
+  assert.equal(policy.description, JSONLD_RETURN_DESCRIPTION);
+  // CoS on HS #209: GMC returns "Never"; no return window or refund claimed on delivered goods.
   assert.equal(policy.returnPolicyCategory, 'https://schema.org/MerchantReturnNotPermitted');
-  for (const k of ['merchantReturnDays', 'returnFees', 'restockingFee', 'returnMethod', 'refundType', 'cancellationWindow']) {
+  for (const k of ['merchantReturnDays', 'refundType', 'returnFees', 'restockingFee', 'returnMethod', 'cancellationWindow']) {
     assert.ok(!(k in policy), `no ${k}`);
   }
-  // No invented window: no hours/days figure anywhere in the policy text.
-  assert.doesNotMatch(String(policy.description), /\b\d+\s*(hours?|days?)\b/i);
+  // The window is stated once, in words: until the end of the next business day.
+  assert.equal(String(policy.description).split('until the end of the next business day').length - 1, 1);
+  assert.equal((String(policy.description).match(/non-refundable/g) ?? []).length, 1);
 });
 
 test('#34 /returns and /shipping page JSON-LD: Organization with the same MerchantReturnPolicy, brand host only', () => {

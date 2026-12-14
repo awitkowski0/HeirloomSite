@@ -12,6 +12,7 @@
  * tests/wave7-lp-qs-fixes.test.ts asserts each string still equals its source,
  * so the two cannot drift. The /returns page and its wording are not touched.
  */
+import { RETURNS_LINK_TEXT, SHORT_RETURN_LINE } from '@/lib/return-policy-text';
 import {
   DELIVERY_AREA_CONTACT_HREF,
   DELIVERY_AREA_CONTACT_TEXT,
@@ -21,9 +22,8 @@ import {
 /** Same as FACT_LEAD_TIME_OTO / FACT_LEAD_TIME_FQP in product-fact-block.ts. */
 export const SUMMARY_LEAD_TIME_OTO = 'about 6 to 8 weeks, confirmed when you order.';
 export const SUMMARY_LEAD_TIME_FQP = '10 to 14 weeks, confirmed when you order.';
-/** Same as FACT_RETURNS in product-fact-block.ts. */
-export const SUMMARY_RETURNS =
-  'made-to-order case goods cannot be returned, exchanged or refunded. You can cancel at no cost before your deposit is paid. After the deposit is received, the order cannot be cancelled and the deposit is non-refundable.';
+/** The short returns line (locked wording); the full note is FACT_RETURNS in product-fact-block.ts. */
+export const SUMMARY_RETURNS = SHORT_RETURN_LINE;
 
 export interface SummaryLine {
   label: string;
@@ -48,6 +48,6 @@ export function purchaseSummaryLines(sku: string | null | undefined): SummaryLin
   const code = skuPrefix(sku);
   if (code === 'OTO') lines.push({ label: 'Lead time', text: SUMMARY_LEAD_TIME_OTO });
   else if (code === 'FQP') lines.push({ label: 'Lead time', text: SUMMARY_LEAD_TIME_FQP });
-  lines.push({ label: 'Returns', text: SUMMARY_RETURNS });
+  lines.push({ label: 'Returns', text: SUMMARY_RETURNS, link: { text: RETURNS_LINK_TEXT, href: '/returns' } });
   return lines;
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { CANCEL_WINDOW_NAME } from '@/lib/return-policy-text';
 import BrandSketch from '@/components/marketing/BrandSketch';
 import GuideMoneyLinks from '@/components/guides/GuideMoneyLinks';
 import { faqPageJsonLd, jsonLdScript } from '@/lib/seo';
@@ -150,8 +151,8 @@ export default function ConversionPage() {
           </li>
           <li>
             <strong>Confirm Order.</strong> We call to confirm your finish, the kit list, and your
-            delivery before anything is built. Then we send a Stripe invoice, and a 50% deposit
-            begins production.
+            delivery before anything is built. Then we send a Stripe invoice for your 50% deposit,
+            and production begins once your {CANCEL_WINDOW_NAME} ends.
           </li>
           <li>
             <strong>Made to Order.</strong> Every piece is made to order. Lead times are estimates

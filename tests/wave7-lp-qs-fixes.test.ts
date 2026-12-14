@@ -25,6 +25,7 @@ import {
   FACT_RETURNS,
 } from '../src/lib/product-fact-block';
 import { DELIVERY_AREA_SENTENCE } from '../src/lib/published-contact';
+import { PRODUCT_NOTE_TEXT, SHORT_RETURN_LINE } from '../src/lib/return-policy-text';
 
 const SHIPTO_1 = 'We ship in PA, NJ and MD. Contact us for shipping in other states.';
 const src = (p: string) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
@@ -107,7 +108,9 @@ test('P0-1: the other OTO-1380-style products keep their own defaults (change is
 test('P1-2: the summary strings equal the published product-facts strings exactly', () => {
   assert.equal(SUMMARY_LEAD_TIME_OTO, FACT_LEAD_TIME_OTO);
   assert.equal(SUMMARY_LEAD_TIME_FQP, FACT_LEAD_TIME_FQP);
-  assert.equal(SUMMARY_RETURNS, FACT_RETURNS);
+  // HS #209: the summary under Add to Cart carries the locked short line; FACT_RETURNS carries the full product note.
+  assert.equal(SUMMARY_RETURNS, SHORT_RETURN_LINE);
+  assert.equal(FACT_RETURNS, PRODUCT_NOTE_TEXT);
   assert.equal(DELIVERY_AREA_SENTENCE, SHIPTO_1);
 });
 

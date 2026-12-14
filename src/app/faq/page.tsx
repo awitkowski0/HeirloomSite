@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { faqPageJsonLd, jsonLdScript } from '@/lib/seo';
 import { nodeTextCompact } from '@/lib/node-text';
 import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
+import { CANCELLATION_POLICY_TEXT, FAQ_CANCEL_ANSWER_BODY } from '@/lib/return-policy-text';
 
 export const metadata: Metadata = {
   title: 'FAQ',
@@ -225,8 +226,7 @@ const SECTIONS: Section[] = [
               </li>
             </ol>
             <p>
-              You can cancel at no cost until the deposit is paid. Once the deposit is received, the
-              order goes to the builder and cannot be cancelled. Read the{' '}
+              {CANCELLATION_POLICY_TEXT} Read the{' '}
               <Link href="/terms" className="doc-link">
                 Terms of Sale
               </Link>{' '}
@@ -254,15 +254,11 @@ const SECTIONS: Section[] = [
         question: 'Can I cancel after I order?',
         answer: (
           <p>
-            Nothing is charged when you first place the order, so you can cancel at no cost until
-            the deposit is paid — just tell us in writing. Once the deposit is received, the order
-            goes to the builder and cannot be cancelled, and the deposit is{' '}
-            <strong>non-refundable</strong>. Made-to-order case goods cannot be returned, exchanged
-            or refunded; other product types follow the policy on their product page. See{' '}
+            {FAQ_CANCEL_ANSWER_BODY} See{' '}
             <Link href="/returns" className="doc-link">
               Returns, Cancellations &amp; Refunds
-            </Link>
-            .
+            </Link>{' '}
+            for full details.
           </p>
         ),
       },

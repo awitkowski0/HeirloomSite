@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
+import { CANCEL_AFTER_DEPOSIT_TEXT, CANCEL_BEFORE_DEPOSIT_TEXT, CANCEL_WINDOW_NAME } from '@/lib/return-policy-text';
 
 export const metadata: Metadata = {
   title: 'Custom Order Timeline',
@@ -28,7 +29,7 @@ export default function TimelinePage() {
           Each crib we offer is made to order by independent builders. Heirloom Cribs &amp; More is the reseller, not the factory. Nothing is pulled from a finished-goods warehouse for your configuration.
         </p>
         <p>
-          Because each piece is built after Confirm Order and deposit, timing depends on the
+          Because each piece is built after Confirm Order, your deposit and your {CANCEL_WINDOW_NAME}, timing depends on the
           builder and your finish choices. Lead times are estimates we confirm at order time, per
           builder: Old Town Oak about <strong>6–8 weeks</strong>, Kids Comfort about{' '}
           <strong>8 weeks</strong>, Fisher&rsquo;s <strong>10–14 weeks</strong>. See{' '}
@@ -87,11 +88,10 @@ export default function TimelinePage() {
       <section>
         <h2 className="headline-md">Deposits, cancellation, and balance</h2>
         <ul className="doc-list">
-          <li><strong>Before deposit:</strong> Nothing is charged at checkout. You can cancel at
-            no cost until the deposit is paid — tell us in writing.</li>
-          <li><strong>Deposit:</strong> Custom orders require a 50% deposit. Once the deposit is
-            received, the order goes to the builder and cannot be cancelled, and the deposit is
-            non-refundable. See{' '}
+          <li><strong>Before deposit:</strong> Nothing is charged at checkout.{' '}
+            {CANCEL_BEFORE_DEPOSIT_TEXT}</li>
+          <li><strong>Deposit:</strong> Custom orders require a 50% deposit.{' '}
+            {CANCEL_AFTER_DEPOSIT_TEXT} See{' '}
             <Link href="/terms" className="doc-link">Terms of Sale</Link>
             {' '}and{' '}
             <Link href="/returns" className="doc-link">Returns, Cancellations &amp; Refunds</Link>.</li>
@@ -121,7 +121,7 @@ export default function TimelinePage() {
       <section>
         <h2 className="headline-md">Common questions</h2>
         <h3>Is the crib really made after I order?</h3>
-        <p>Yes. The builder makes it to order after Confirm Order and deposit; it is not pulled from stock.</p>
+        <p>Yes. The builder makes it to order after you confirm your order, pay your deposit and your {CANCEL_WINDOW_NAME} ends. It is not pulled from stock.</p>
         <h3>Can I hit a specific month?</h3>
         <p>Tell us the target month before you order. We&rsquo;ll tell you if it&rsquo;s realistic for the
           style and finish you want.</p>

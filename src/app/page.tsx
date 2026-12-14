@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { socialMeta } from '@/lib/social-meta';
 import Link from 'next/link';
+import { CANCEL_WINDOW_NAME } from '@/lib/return-policy-text';
 import { getShowroom, getInventory } from '@/lib/content';
 import { variantHref } from '@/lib/variants';
 import { webSiteJsonLd, jsonLdScript } from '@/lib/seo';
@@ -109,7 +110,7 @@ export default function HomePage() {
             points={[
               'No card is taken at checkout — the order is a commitment, not a charge.',
               'We call to confirm the stain, the kit list, and the delivery before anything is built.',
-              'A secure Stripe invoice follows within 48 hours of your order. A minimum 50% deposit begins production.',
+              'A secure Stripe invoice follows within 48 hours of your order. A minimum 50% deposit is due, and production begins once your ' + CANCEL_WINDOW_NAME + ' ends.',
             ]}
           />
         </JourneyStep>

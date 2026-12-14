@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react';
 import Link from 'next/link';
+import { CANCELLATION_POLICY_TEXT, NO_RETURNS_TERMS_TEXT, REFUND_LINE_TEXT } from '@/lib/return-policy-text';
 
 const TERMS: { heading: string; body: ReactNode }[] = [
   {
@@ -18,25 +19,26 @@ const TERMS: { heading: string; body: ReactNode }[] = [
   },
   {
     heading: '4. Cancellation',
-    body: 'You may cancel in writing at no cost before the deposit is paid. Once the deposit is received we place the order with the builder, the order can no longer be cancelled, and the deposit is non-refundable.',
+    body: CANCELLATION_POLICY_TEXT,
   },
   {
-    heading: '5. All sales final: no returns',
+    heading: '5. No returns',
     body: (
       <>
-        Made-to-order case goods (cribs, dressers, nightstands, chests) are built to your
-        specifications and cannot be returned or exchanged. Other product types may have a
-        different policy, stated on their product page. See{' '}
-        <Link href="/returns">Returns, Cancellations &amp; Refunds</Link>.
+        {NO_RETURNS_TERMS_TEXT} See <Link href="/returns">Returns, Cancellations &amp; Refunds</Link>.
       </>
     ),
   },
   {
-    heading: '6. Balance',
+    heading: '6. Refunds',
+    body: REFUND_LINE_TEXT,
+  },
+  {
+    heading: '7. Balance',
     body: 'The remaining balance must be paid before we schedule final delivery.',
   },
   {
-    heading: '7. Delivery',
+    heading: '8. Delivery',
     body: (
       <>
         Lead times and delivery dates are estimates, confirmed at order time. White Glove includes
@@ -46,11 +48,11 @@ const TERMS: { heading: string; body: ReactNode }[] = [
     ),
   },
   {
-    heading: '8. Inspection, damage and defects',
+    heading: '9. Inspection, damage and defects',
     body: 'You must inspect the goods at delivery and note any visible damage on the delivery receipt when you sign it. Concealed defects must be reported to us in writing within 5 business days of delivery. We coordinate repair or replacement with the builder and the claim with the delivery carrier.',
   },
   {
-    heading: '9. Warranty',
+    heading: '10. Warranty',
     body: "Seller makes no independent warranties. The manufacturer's warranty passes through to you.",
   },
 ];
