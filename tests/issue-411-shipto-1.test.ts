@@ -17,7 +17,7 @@ import { FACT_DELIVERY } from '../src/lib/product-fact-block';
  */
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const EXACT = 'We ship to PA, NJ and MD. Contact us for shipping in other states.';
+const EXACT = 'We ship in PA, NJ and MD. Contact us for shipping in other states.';
 
 function walk(dir: string, acc: string[] = []): string[] {
   for (const name of readdirSync(dir)) {
@@ -42,7 +42,7 @@ test('src has no retired ship-to variants; every ship-to line is the exact sente
   // Needles built in parts so this file is not itself a retired-variant hit.
   const oldNames = 'We ship to ' + 'Pennsylvania';
   const oldTo = 'shipping to ' + 'other states';
-  const serialPa = 'We ship to PA, NJ,' + ' and MD';
+  const serialPa = 'We ship in PA, NJ,' + ' and MD';
   const hits: string[] = [];
   for (const file of walk(root)) {
     const rel = relative(root, file);
@@ -54,7 +54,7 @@ test('src has no retired ship-to variants; every ship-to line is the exact sente
     for (const [i, line] of text.split(/\n/).entries()) {
       if (!re.test(line)) continue;
       const flat = line.replace(/\s+/g, ' ').trim();
-      const ok = flat.includes(EXACT) || flat.includes('We ship to PA, NJ and MD.');
+      const ok = flat.includes(EXACT) || flat.includes('We ship in PA, NJ and MD.');
       if (!ok) hits.push(`${rel}:${i + 1}: ${flat}`);
     }
   }

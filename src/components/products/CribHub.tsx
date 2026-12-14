@@ -1,59 +1,94 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { faqPageJsonLd, jsonLdScript } from '@/lib/seo';
-import { CRIB_HUB_FAQ, CRIB_HUB_SECTIONS } from '@/lib/crib-hub-copy';
+import {
+  HUB_BUILDERS,
+  HUB_BUILDERS_HEADING,
+  HUB_BUILDERS_SUB,
+  HUB_MORE_QUESTIONS,
+  HUB_QUESTIONS,
+  HUB_QUESTIONS_HEADING,
+  HUB_WHY,
+  HUB_WHY_HEADING,
+  type Segment,
+} from '@/lib/crib-hub-copy';
+
+function Segments({ segments }: { segments: readonly Segment[] }) {
+  return (
+    <>
+      {segments.map((s, i) =>
+        typeof s === 'string' ? (
+          s
+        ) : (
+          <Link key={i} href={s.href}>
+            {s.text}
+          </Link>
+        )
+      )}
+    </>
+  );
+}
 
 /**
- * Pricing App #387: the long-form guide and FAQ on the canonical crib hub
- * (/products/cribs). The FAQPage JSON-LD is built from the same strings the
- * visitor reads, so the markup and the page cannot drift apart.
+ * Pricing App #387, v4 crib hub (Phil t2998u): builder cards, why solid
+ * hardwood, and plain question paragraphs, below the product grid on
+ * /products/cribs. Copy lives in src/lib/crib-hub-copy.ts.
  */
 export default function CribHub() {
   return (
-    <div className="crib-hub doc-page">
-      {CRIB_HUB_SECTIONS.map(s => (
-        <section key={s.id} id={s.id} aria-labelledby={s.id + '-heading'}>
-          <h2 id={s.id + '-heading'} className="headline-md">
-            {s.heading}
-          </h2>
-          {s.paragraphs.map(p => (
-            <p key={p.slice(0, 40)}>{p}</p>
-          ))}
-        </section>
-      ))}
-
-      <section aria-labelledby="crib-hub-links-heading">
-        <h2 id="crib-hub-links-heading" className="headline-md">
-          Keep reading
+    <div className="ch-hub">
+      <section className="ch-builders-sec" aria-labelledby="ch-builders-heading">
+        <h2 id="ch-builders-heading" className="headline-md">
+          {HUB_BUILDERS_HEADING}
         </h2>
-        <ul>
-          <li><Link href="/builders/old-town-oak" className="doc-link">Old Town Oak builder page</Link></li>
-          <li><Link href="/builders/fishers-quality-products" className="doc-link">Fisher&rsquo;s Quality Products builder page</Link></li>
-          <li><Link href="/builders/kids-comfort" className="doc-link">Kids Comfort builder page</Link></li>
-          <li><Link href="/how-conversion-works" className="doc-link">How conversion works</Link></li>
-          <li><Link href="/guides/crib-conversion-kit-compatibility-checks" className="doc-link">Crib conversion kit compatibility checks</Link></li>
-          <li><Link href="/woods-and-finishes" className="doc-link">Woods and finishes</Link></li>
-          <li><Link href="/shipping" className="doc-link">Delivery</Link></li>
-        </ul>
+        <p className="body-md text-on-surface-variant ch-sub">{HUB_BUILDERS_SUB}</p>
+        <div className="ch-builders">
+          {HUB_BUILDERS.map(b => (
+            <Link key={b.name} className="ch-builder" href={b.href}>
+              <span className="ch-builder-img">
+                <Image
+                  src={b.image.src}
+                  alt={b.image.alt}
+                  width={b.image.width}
+                  height={b.image.height}
+                  sizes="(max-width: 420px) 300px, (max-width: 767px) 34vw, 220px"
+                />
+              </span>
+              <span className="ch-builder-txt">
+                <span className="headline-md ch-builder-name">{b.name}</span>
+                <span className="body-md text-on-surface-variant ch-builder-body">{b.body}</span>
+                <span className="body-md ch-link">{b.linkText} &rarr;</span>
+              </span>
+            </Link>
+          ))}
+          {/* Kids Comfort builder card: coming soon, once Kids Comfort cribs are listed. */}
+        </div>
       </section>
 
-      <section className="collection-faq" aria-labelledby="crib-hub-faq-heading">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: jsonLdScript(
-              faqPageJsonLd(CRIB_HUB_FAQ.map(f => ({ question: f.question, answerText: f.answer })))
-            ),
-          }}
-        />
-        <h2 id="crib-hub-faq-heading" className="headline-md">
-          Convertible crib questions, answered
+      <section className="ch-why" aria-labelledby="ch-why-heading">
+        <h2 id="ch-why-heading" className="headline-md">
+          {HUB_WHY_HEADING}
         </h2>
-        {CRIB_HUB_FAQ.map(f => (
-          <div key={f.question} className="collection-faq-item">
-            <h3 className="collection-faq-question">{f.question}</h3>
-            <p className="collection-faq-answer">{f.answer}</p>
-          </div>
+        {HUB_WHY.map((p, i) => (
+          <p key={i} className="body-md text-on-surface-variant ch-p">
+            <Segments segments={p} />
+          </p>
         ))}
+      </section>
+
+      <section className="ch-questions" aria-labelledby="ch-questions-heading">
+        <h2 id="ch-questions-heading" className="headline-md">
+          {HUB_QUESTIONS_HEADING}
+        </h2>
+        {HUB_QUESTIONS.map(item => (
+          <p key={item.q} className="body-md text-on-surface-variant ch-p">
+            <strong>{item.q}</strong> {item.a}
+          </p>
+        ))}
+        <p className="body-md ch-faq-more">
+          <Link className="ch-link" href={HUB_MORE_QUESTIONS.href}>
+            {HUB_MORE_QUESTIONS.text} &rarr;
+          </Link>
+        </p>
       </section>
     </div>
   );

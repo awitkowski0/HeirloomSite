@@ -51,7 +51,7 @@ The Newport Crib converts to a toddler bed and then a full-size (double) bed, so
 
 ## Where do you deliver?
 
-We ship to PA, NJ and MD. Contact us for shipping in other states.
+We ship in PA, NJ and MD. Contact us for shipping in other states.
 
 White Glove delivery includes assembly. Curbside delivery is drop-off only, with no assembly.
 

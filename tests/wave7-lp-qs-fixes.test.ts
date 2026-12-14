@@ -26,7 +26,7 @@ import {
 } from '../src/lib/product-fact-block';
 import { DELIVERY_AREA_SENTENCE } from '../src/lib/published-contact';
 
-const SHIPTO_1 = 'We ship to PA, NJ and MD. Contact us for shipping in other states.';
+const SHIPTO_1 = 'We ship in PA, NJ and MD. Contact us for shipping in other states.';
 const src = (p: string) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 
 // Needles are built in parts so this file never contains a banned word itself.

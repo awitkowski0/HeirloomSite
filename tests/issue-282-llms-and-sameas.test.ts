@@ -15,7 +15,7 @@ import { INSTAGRAM_URL } from '../src/lib/published-contact';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const LLMS = resolve(root, 'public/llms.txt');
-const SHIPTO_1 = 'We ship to PA, NJ and MD. Contact us for shipping in other states.';
+const SHIPTO_1 = 'We ship in PA, NJ and MD. Contact us for shipping in other states.';
 const BRAND = 'https://heirloomcribsandmore.com';
 
 const BANNED: Array<[RegExp, string]> = [

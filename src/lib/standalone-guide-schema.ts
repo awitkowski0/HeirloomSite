@@ -8,7 +8,7 @@ import { articleJsonLd } from '@/lib/seo';
  *
  * Dates come from STANDALONE_GUIDES (the same dateModified the /guides index
  * and the sitemap use), so the markup, the index and the sitemap agree. URLs
- * are built by absoluteUrl(), i.e. the brand host, never *.vercel.app.
+ * are built by absoluteUrl(), i.e. the brand host.
  */
 export function standaloneGuideArticleJsonLd(opts: {
   slug: string;

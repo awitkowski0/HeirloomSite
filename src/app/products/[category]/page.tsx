@@ -9,14 +9,15 @@ import {
   getTaxonomyNodeBySlug,
   getProductsForNode,
 } from '@/lib/content';
-import { itemListJsonLd, breadcrumbJsonLd, jsonLdScript } from '@/lib/seo';
+import { itemListJsonLd, breadcrumbJsonLd, collectionPageJsonLd, jsonLdScript } from '@/lib/seo';
 import { TAXONOMY } from '@/lib/taxonomy';
 import CategoryPills from '@/components/products/CategoryPills';
 import ShopBrowser from '@/components/shop/ShopBrowser';
 import { toShopItems } from '@/lib/shop';
 import ListingAnalytics from '@/components/products/ListingAnalytics';
 import CribHub from '@/components/products/CribHub';
-import { CRIBS_H1, CRIBS_INTRO, CRIBS_META, CRIBS_TITLE } from '@/lib/s2a-home-cribs-copy';
+import { HUB_INTRO } from '@/lib/crib-hub-copy';
+import { CRIBS_H1, CRIBS_META, CRIBS_TITLE } from '@/lib/s2a-home-cribs-copy';
 
 export const dynamicParams = false;
 
@@ -96,6 +97,16 @@ export default async function CategoryPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(breadcrumbJsonLd(crumbs)) }}
       />
+      {slug === 'cribs' && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: jsonLdScript(
+              collectionPageJsonLd({ name: CRIBS_H1, description: CRIBS_META, path: '/products/cribs' })
+            ),
+          }}
+        />
+      )}
 
       <header className="page-header">
         {parent && (
@@ -104,7 +115,11 @@ export default async function CategoryPage({
           </p>
         )}
         <h1 className="headline-lg text-primary">{slug === 'cribs' ? CRIBS_H1 : node.name}</h1>
-        <p className="body-lg text-on-surface-variant">{slug === 'cribs' ? CRIBS_INTRO : node.description}</p>
+        {slug === 'cribs' ? (
+          <p className="body-lg text-on-surface-variant ch-intro">{HUB_INTRO}</p>
+        ) : (
+          <p className="body-lg text-on-surface-variant">{node.description}</p>
+        )}
       </header>
 
       <CategoryPills categories={categories} activeSlug={parent?.slug ?? slug} />

@@ -43,7 +43,7 @@ function visible(rel: string): string {
 
 const S4 =
   'Assembly may not be available everywhere our delivery partners go, because of local limits. Please contact us for full shipping and delivery details before you order.';
-const AREA = 'We ship to PA, NJ and MD. Contact us for shipping in other states.';
+const AREA = 'We ship in PA, NJ and MD. Contact us for shipping in other states.';
 
 test('the two approved sentences are exact', () => {
   assert.equal(ASSEMBLY_LOCAL_LIMITS_LINE, S4);
@@ -157,7 +157,7 @@ test('alignment everywhere: the old "We deliver in ..." delivery-area sentence i
 test('alignment everywhere: page list carries the one sentence (with a relative /contact link where HTML allows)', () => {
   for (const f of ['src/app/timeline/page.tsx', 'src/app/faq/page.tsx', 'src/app/about-heirloom/page.tsx']) {
     const flat = visible(f);
-    assert.ok(flat.includes('We ship to PA, NJ and MD.'), f);
+    assert.ok(flat.includes('We ship in PA, NJ and MD.'), f);
     assert.match(read(f), /<Link href="\/contact" className="doc-link">Contact us<\/Link>/, f);
   }
   const contact = read('src/app/contact/page.tsx');

@@ -22,7 +22,7 @@ const OTHER_STATE_NAMES = [
   'Washington State', 'West Virginia', 'Wisconsin', 'Wyoming',
 ];
 
-export const SHIPTO_1 = 'We ship to PA, NJ and MD. Contact us for shipping in other states.';
+export const SHIPTO_1 = 'We ship in PA, NJ and MD. Contact us for shipping in other states.';
 
 /** [pattern, label]. Case-insensitive unless the pattern says otherwise. */
 export const BANNED_WORDS = [
@@ -111,7 +111,7 @@ export function checkCopy(text, startLine = 1) {
  * issue-411-shipto-1 src scan does not flag the checker itself.)
  */
 export function checkShipTo(fullText) {
-  if (/\b(we\s+ship|ships|shipping|we\s+deliver)\s+to\b/i.test(fullText) && !fullText.includes(SHIPTO_1))
+  if (/\b(we\s+ship|ships|shipping|we\s+deliver)\s+(?:to|in)\b/i.test(fullText) && !fullText.includes(SHIPTO_1))
     return [{ line: 0, label: `shipping area stated without the exact SHIPTO-1 sentence: "${SHIPTO_1}"`, text: '' }];
   return [];
 }

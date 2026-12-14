@@ -20,7 +20,7 @@ import { faqPageJsonLd } from '../src/lib/seo';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel: string) => readFileSync(resolve(root, rel), 'utf8');
 
-const SHIP_LINE = 'We ship to PA, NJ and MD. Contact us for shipping in other states.';
+const SHIP_LINE = 'We ship in PA, NJ and MD. Contact us for shipping in other states.';
 
 // Built in parts so this file does not itself contain the banned words.
 const BANNED: RegExp[] = [

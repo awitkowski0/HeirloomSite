@@ -11,11 +11,11 @@ export const PUBLISHED_EMAIL = 'HeirloomCribs.Care@HeirloomCribsandMore.com';
 
 /** Approved footer replacement (#269 / 7064327144). Includes the delivery sentence. */
 export const WAREHOUSE_FOOTER_LINE =
-  "Warehouse: 4651 A Hanoverville Rd, Bethlehem, PA 18020. We ship to PA, NJ and MD. Contact us for shipping in other states.";
+  "Warehouse: 4651 A Hanoverville Rd, Bethlehem, PA 18020. We ship in PA, NJ and MD. Contact us for shipping in other states.";
 
 /** Service-area sentence for /contact (no street). Same as the one delivery-area sentence (Phil t2506u). */
 export const SERVICE_AREA_LINE =
-  'We ship to PA, NJ and MD. Contact us for shipping in other states.';
+  'We ship in PA, NJ and MD. Contact us for shipping in other states.';
 
 /**
  * One family-owned line added to the existing footer tagline (Phil t2095u:
@@ -23,7 +23,7 @@ export const SERVICE_AREA_LINE =
  * LanguageTool en-US: 0 matches.
  */
 export const FOOTER_FAMILY_OWNED_LINE =
-  'Heirloom Cribs & More is a family-owned, women-owned shop.';
+  'Heirloom Cribs & More is a women-owned, family-run shop.';
 
 /** Public Instagram profile. Used as a footer link only. */
 export const INSTAGRAM_URL = 'https://www.instagram.com/heirloomcribs/';
@@ -40,7 +40,7 @@ export const FACEBOOK_URL: string | null = 'https://www.facebook.com/heirloomcri
  * pages. "Contact us" links to /contact.
  */
 export const DELIVERY_AREA_SENTENCE =
-  'We ship to PA, NJ and MD. Contact us for shipping in other states.';
+  'We ship in PA, NJ and MD. Contact us for shipping in other states.';
 export const DELIVERY_AREA_CONTACT_TEXT = 'Contact us';
 export const DELIVERY_AREA_CONTACT_HREF = '/contact';
 

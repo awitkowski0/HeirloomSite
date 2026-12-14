@@ -9,8 +9,7 @@
  * Meta Commerce titles are untouched (SYNC-1). H1s are unchanged too.
  *
  * Origins (#25 Q10 / HOLD-1): Old Town Oak = made in USA, Fisher's Quality
- * Products = made in PA. Never "made by Old Town Oak", never the apostrophe misspelling of Kids Comfort,
- * never a claim that every builder is Amish.
+ * Products = made in PA, with the exact builder names.
  */
 
 export type CribBuilder = 'OTO' | 'FQP';
@@ -27,19 +26,19 @@ export const CRIB_SEO: Readonly<Record<string, CribSeo>> = {
     builder: 'OTO',
     title: "Addison Convertible Crib, Solid Hardwood",
     description:
-      "Addison 4-in-1 convertible crib in solid brown maple with classic lines, made to order in 10 stains. From Old Town Oak, made in USA. Ships to PA, NJ and MD.",
+      "Addison 4-in-1 convertible crib in solid brown maple with classic lines, made to order in 10 stains. From Old Town Oak, made in USA. Ships in PA, NJ and MD.",
   },
   'addison-crib-with-raised-panel-headboard': {
     builder: 'OTO',
     title: "Addison Raised Panel Convertible Crib",
     description:
-      "Addison crib with a raised panel headboard: a 4-in-1 convertible crib in solid brown maple, made to order. Old Town Oak, made in USA. Ships to PA, NJ, MD.",
+      "Addison crib with a raised panel headboard: a 4-in-1 convertible crib in solid brown maple, made to order. Old Town Oak, made in USA. Ships in PA, NJ, MD.",
   },
   'french-country-crib-panel-style-front': {
     builder: 'OTO',
     title: "French Country Panel Front Convertible Crib",
     description:
-      "French Country panel front 4-in-1 convertible crib in solid brown maple, made to order in your stain. Old Town Oak, made in USA. Ships to PA, NJ, MD.",
+      "French Country panel front 4-in-1 convertible crib in solid brown maple, made to order in your stain. Old Town Oak, made in USA. Ships in PA, NJ, MD.",
   },
   'french-country-crib-slat-style-front': {
     builder: 'OTO',
@@ -51,31 +50,31 @@ export const CRIB_SEO: Readonly<Record<string, CribSeo>> = {
     builder: 'OTO',
     title: "Mackenzie Panel Back Convertible Crib",
     description:
-      "Mackenzie panel back 4-in-1 convertible crib in solid brown maple, made to order in 10 stains. From Old Town Oak, made in USA. Ships to PA, NJ and MD.",
+      "Mackenzie panel back 4-in-1 convertible crib in solid brown maple, made to order in 10 stains. From Old Town Oak, made in USA. Ships in PA, NJ and MD.",
   },
   'mackenzie-crib-slat-back': {
     builder: 'OTO',
     title: "Mackenzie Slat Back Convertible Crib",
     description:
-      "Mackenzie slat back 4-in-1 convertible crib in solid brown maple, clean lines, made to order in 10 stains. Old Town Oak, made in USA. Ships to PA, NJ, MD.",
+      "Mackenzie slat back 4-in-1 convertible crib in solid brown maple, clean lines, made to order in 10 stains. Old Town Oak, made in USA. Ships in PA, NJ, MD.",
   },
   'newport-crib': {
     builder: 'OTO',
     title: "Newport Convertible Crib, Solid Hardwood",
     description:
-      "Newport 4-in-1 convertible crib in solid brown maple with clean, classic lines, made to order in 10 stains. Old Town Oak, made in USA. Ships to PA, NJ, MD.",
+      "Newport 4-in-1 convertible crib in solid brown maple with clean, classic lines, made to order in 10 stains. Old Town Oak, made in USA. Ships in PA, NJ, MD.",
   },
   'west-lake-crib': {
     builder: 'OTO',
     title: "West Lake Convertible Crib, Solid Wood",
     description:
-      "West Lake 4-in-1 convertible crib with raised panels and shaped legs, solid hardwood, made to order. From Old Town Oak, made in USA. Ships to PA, NJ, MD.",
+      "West Lake 4-in-1 convertible crib with raised panels and shaped legs, solid hardwood, made to order. From Old Town Oak, made in USA. Ships in PA, NJ, MD.",
   },
   'mini-newport-with-mattress': {
     builder: 'OTO',
     title: "Mini Newport Crib with Mattress, Solid Maple",
     description:
-      "Mini Newport compact crib in solid brown maple with a 24x40-inch mattress, made to order in 10 stains. From Old Town Oak, made in USA. Ships to PA, NJ, MD.",
+      "Mini Newport compact crib in solid brown maple with a 24x40-inch mattress, made to order in 10 stains. From Old Town Oak, made in USA. Ships in PA, NJ, MD.",
   },
   'arched-top': {
     builder: 'FQP',
@@ -87,19 +86,19 @@ export const CRIB_SEO: Readonly<Record<string, CribSeo>> = {
     builder: 'FQP',
     title: "Bloomington Convertible Crib, Made in PA",
     description:
-      "Bloomington convertible crib in solid brown maple, made to order in PA by Fisher's Quality Products. Converts to toddler, day and full bed. Ships to PA, NJ, MD.",
+      "Bloomington convertible crib in solid brown maple, made to order in PA by Fisher's Quality Products. Converts to toddler, day and full bed. Ships in PA, NJ, MD.",
   },
   'darlington': {
     builder: 'FQP',
     title: "Darlington Convertible Crib, Made in PA",
     description:
-      "Darlington 4-in-1 convertible crib in solid brown maple with graceful detailing, made to order in PA by Fisher's Quality Products. Ships to PA, NJ and MD.",
+      "Darlington 4-in-1 convertible crib in solid brown maple with graceful detailing, made to order in PA by Fisher's Quality Products. Ships in PA, NJ and MD.",
   },
   'hudson': {
     builder: 'FQP',
     title: "Hudson 4-in-1 Convertible Crib, Made in PA",
     description:
-      "Hudson 4-in-1 convertible crib in solid brown maple with clean, modern lines, made to order in PA by Fisher's Quality Products. Ships to PA, NJ and MD.",
+      "Hudson 4-in-1 convertible crib in solid brown maple with clean, modern lines, made to order in PA by Fisher's Quality Products. Ships in PA, NJ and MD.",
   },
   'mission': {
     builder: 'FQP',
@@ -111,13 +110,13 @@ export const CRIB_SEO: Readonly<Record<string, CribSeo>> = {
     builder: 'FQP',
     title: "Moyerton Convertible Crib, Made in PA",
     description:
-      "Moyerton convertible crib in solid brown maple with rustic panel details, made to order in PA by Fisher's Quality Products. Ships to PA, NJ and MD.",
+      "Moyerton convertible crib in solid brown maple with rustic panel details, made to order in PA by Fisher's Quality Products. Ships in PA, NJ and MD.",
   },
   'princeton': {
     builder: 'FQP',
     title: "Princeton Convertible Crib, Made in PA",
     description:
-      "Princeton convertible crib in solid brown maple with raised-panel style, made to order in PA by Fisher's Quality Products. Ships to PA, NJ and MD.",
+      "Princeton convertible crib in solid brown maple with raised-panel style, made to order in PA by Fisher's Quality Products. Ships in PA, NJ and MD.",
   },
 };
 

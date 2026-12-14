@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import CookieSettingsLink from '@/components/consent/CookieSettingsLink';
-import BrandLogo from './BrandLogo';
 import { hasGuides } from '@/content/guides';
 import {
   DELIVERY_AREA_CONTACT_HREF,
@@ -20,9 +19,13 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <BrandLogo className="footer-brand" />
+            {/* v4 (Phil t2998u): the full logo at every width (the header keeps BrandLogo). */}
+            <Link href="/" className="footer-brand" aria-label="Heirloom Cribs & More, home">
+              {/* eslint-disable-next-line @next/next/no-img-element -- static brand PNG, sized by CSS. */}
+              <img src="/brand/logo-wide.png" alt="" width={562} height={128} />
+            </Link>
             <p className="body-md text-on-surface-variant footer-tagline">
-              Solid hardwood nursery furniture, made to order. Choose Curbside or White Glove delivery.
+              Solid hardwood nursery furniture, made to order and made to be handed down.
             </p>
             <p className="body-md text-on-surface-variant footer-tagline">{FOOTER_FAMILY_OWNED_LINE}</p>
             <p className="body-md text-on-surface-variant footer-contact">

@@ -275,7 +275,7 @@ const SECTIONS: Section[] = [
         question: 'Where do you deliver?',
         answer: (
           <p>
-            We ship to PA, NJ and MD.{' '}
+            We ship in PA, NJ and MD.{' '}
             <Link href="/contact" className="doc-link">Contact us</Link> for shipping in other
             states. Delivery to some
             Newark, NJ ZIP codes is quoted individually. Once you enter your state and ZIP at checkout, you&rsquo;ll see

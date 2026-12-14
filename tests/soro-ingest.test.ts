@@ -278,7 +278,7 @@ const BANNED_CASES: [string, string][] = [
   ['Kids Comfort apostrophe', 'Built by Kid' + "'s Comfort."],
   ['old company name', 'Heirloom Cribs and More sells cribs.'],
   ['unattributed safety claim', 'This crib is non-toxic and baby-safe.'],
-  ['shipping area without SHIPTO-1', 'We ship to PA, NJ and Maryland.'],
+  ['shipping area without SHIPTO-1', 'We ship in PA, NJ and Maryland.'],
 ];
 
 for (const [name, sentence] of BANNED_CASES) {
@@ -323,14 +323,14 @@ test('the other Soro wording rules still hold after the wood-name change', () =>
 
 test('allowed wording passes: the SHIPTO-1 sentence, PA/NJ/MD, White Glove assembly, "Michaels Cherry", "Kids Comfort"', () => {
   for (const ok of [
-    'We ship to PA, NJ and MD. Contact us for shipping in other states.',
+    'We ship in PA, NJ and MD. Contact us for shipping in other states.',
     'White Glove delivery includes assembly. Curbside delivery is drop-off only, with no assembly.',
     'The Michaels Cherry finish and Kids Comfort builder pages.',
     'Delivery to Pennsylvania, New Jersey and Maryland.',
     'Our people can help you choose.',
   ]) assert.deepEqual(checkCopy(ok, 1), [], ok);
-  assert.deepEqual(checkShipTo('We ship to PA, NJ and MD. Contact us for shipping in other states.'), []);
-  assert.equal(checkShipTo('We ship to PA, NJ and MD.').length, 1);
+  assert.deepEqual(checkShipTo('We ship in PA, NJ and MD. Contact us for shipping in other states.'), []);
+  assert.equal(checkShipTo('We ship in PA, NJ and MD.').length, 1);
 });
 
 /* ---------------------------------------------------------------- images -- */

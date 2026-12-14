@@ -153,7 +153,7 @@ export default function AreConvertibleCribsWorthItPage() {
         Then confirm finish and component availability. Made-to-order furniture gives families meaningful choices in stain, paint color, hardware, and silhouette, but those choices should be reviewed carefully. A personal order review can verify the selected finish, the correct conversion kit list, and delivery needs before the builder begins production.
       </p>
       <p>
-        Finally, think about delivery. Solid hardwood furniture is substantial. We ship to PA, NJ and MD. Contact us for shipping in other states. Curbside is drop-off only. <Link href="/faq" className="doc-link">White Glove</Link> is the only option that includes assembly. Assembly may not be available everywhere our delivery partners go, because of local limits. Please contact us for full shipping and delivery details before you order. This is not a minor detail when the furniture is heavy, custom-built, and intended to remain in place for years.
+        Finally, think about delivery. Solid hardwood furniture is substantial. We ship in PA, NJ and MD. Contact us for shipping in other states. Curbside is drop-off only. <Link href="/faq" className="doc-link">White Glove</Link> is the only option that includes assembly. Assembly may not be available everywhere our delivery partners go, because of local limits. Please contact us for full shipping and delivery details before you order. This is not a minor detail when the furniture is heavy, custom-built, and intended to remain in place for years.
       </p>
       <hr className="doc-rule" />
       <h2 className="headline-md">A Better Way to Decide</h2>

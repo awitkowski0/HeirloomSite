@@ -1,14 +1,21 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import nextConfig from '../next.config';
 import sitemap from '../src/app/sitemap';
 import { getBrowsableProducts, getInventory, getTaxonomyNodes } from '../src/lib/content';
 import { CRIB_SEO } from '../src/lib/crib-seo';
-import { CRIB_HUB_FAQ, CRIB_HUB_SECTIONS, SHIPTO_1 } from '../src/lib/crib-hub-copy';
-import { CRIBS_INTRO } from '../src/lib/s2a-home-cribs-copy';
+import {
+  HUB_BUILDERS,
+  HUB_BUILDERS_HEADING,
+  HUB_BUILDERS_SUB,
+  HUB_INTRO,
+  HUB_QUESTIONS,
+  HUB_WHY,
+  segmentsText,
+} from '../src/lib/crib-hub-copy';
 import { merchantFeedXml } from '../src/lib/merchant-feed';
 import { STANDALONE_GUIDES } from '../src/content/guides/standalone';
 import { standaloneGuideArticleJsonLd } from '../src/lib/standalone-guide-schema';
@@ -70,24 +77,35 @@ test('product page metadata uses CRIB_SEO; feed.xml titles do not read it (SYNC-
   for (const seo of Object.values(CRIB_SEO)) assert.ok(!xml.includes(seo.title), 'feed carries ' + seo.title);
 });
 
-test('one canonical crib hub: ~1,200 words, visible FAQ, FAQPage parity, SHIPTO-1', () => {
-  const sectionText = CRIB_HUB_SECTIONS.flatMap(s => [s.heading, ...s.paragraphs]).join(' ');
-  const faqText = CRIB_HUB_FAQ.flatMap(f => [f.question, f.answer]).join(' ');
-  const total = words(CRIBS_INTRO) + words(sectionText) + words(faqText);
-  assert.ok(total >= 1100 && total <= 1400, 'hub words ' + total);
-  checkCopy('hub', sectionText + ' ' + faqText);
-  assert.equal(SHIPTO_1, 'We ship to PA, NJ and MD. Contact us for shipping in other states.');
-  assert.ok(sectionText.includes(SHIPTO_1));
-  assert.match(sectionText, /Amish and craft builders/);
-  assert.match(sectionText, /Old Town Oak furniture is made in the USA/);
-  assert.match(sectionText, /Fisher's pieces are made in PA/);
-  assert.match(sectionText, /Kids Comfort furniture is made in the USA/);
-  assert.match(sectionText, /assembly is included only with White Glove/);
-  assert.ok(CRIB_HUB_FAQ.length >= 5);
+test('v4 crib hub (Phil t2998u): approved copy word for word, two builder cards, no FAQPage', () => {
+  const copy = {
+    intro: 'Our solid hardwood cribs are made to order in brown maple by Amish and craft builders, in the stain you choose. Each 4-in-1 convertible crib grows from a crib into a toddler bed, a day bed and a full-size bed with the conversion kits made for that model.',
+    why3: 'Each crib is made to order. See the timeline from order to delivery.',
+    q5: 'Where do you deliver? Delivery is available in PA, NJ and MD, with Curbside or White Glove delivery. Shipping is charged separately, and assembly comes only with White Glove. For other states, contact us.',
+  };
+  assert.equal(HUB_INTRO, copy.intro);
+  assert.equal(segmentsText(HUB_WHY[2]), copy.why3);
+  assert.equal(HUB_WHY.length, 3);
+  assert.equal(HUB_QUESTIONS.length, 5);
+  const q5 = HUB_QUESTIONS[4];
+  assert.equal(q5.q + ' ' + q5.a, copy.q5);
+  assert.equal(HUB_BUILDERS_HEADING, 'Our Amish and craft builders');
+  assert.equal(HUB_BUILDERS_SUB, 'Choose a builder to see its cribs.');
+  assert.deepEqual(HUB_BUILDERS.map(b => [b.name, b.href]), [
+    ['Old Town Oak', '/builders/old-town-oak'],
+    ["Fisher's Quality Products", '/builders/fishers-quality-products/cribs'],
+  ]);
+  const all = [HUB_INTRO, ...HUB_BUILDERS.map(b => b.body), ...HUB_WHY.map(segmentsText), ...HUB_QUESTIONS.map(x => x.q + ' ' + x.a)].join(' ');
+  checkCopy('hub', all);
+  assert.doesNotMatch(all, /(Old Town Oak|Fisher's Quality Products|Kids Comfort) (is|are) Amish/);
   const comp = read('src/components/products/CribHub.tsx');
-  assert.match(comp, /faqPageJsonLd\(CRIB_HUB_FAQ\.map\(f => \(\{ question: f\.question, answerText: f\.answer \}\)\)\)/);
-  assert.match(comp, /\{f\.question\}[\s\S]*\{f\.answer\}/);
-  assert.match(read('src/app/products/[category]/page.tsx'), /slug === 'cribs' && <CribHub \/>/);
+  assert.doesNotMatch(comp, /faqPageJsonLd|FAQPage/);
+  assert.ok(/Kids Comfort builder card: coming soon/.test(comp));
+  const page = read('src/app/products/[category]/page.tsx');
+  assert.ok(/slug === 'cribs' && <CribHub \/>/.test(page));
+  assert.ok(/collectionPageJsonLd\(/.test(page));
+  assert.doesNotMatch(page, /faqPageJsonLd/);
+  for (const b of HUB_BUILDERS) assert.ok(existsSync(resolve(root, 'public' + b.image.src)), b.image.src);
 });
 
 test('/products/all-cribs is gone as a route and 308s to /products/cribs', async () => {
@@ -149,7 +167,7 @@ test("Fisher's Quality Products page: rich, compliant, made in PA", () => {
   assert.ok(n > 650, 'Fisher story words ' + n);
   checkCopy('fishers', text);
   assert.match(text, /made in PA/);
-  assert.ok(text.includes('We ship to PA, NJ and MD. Contact us for shipping in other states.'));
+  assert.ok(text.includes('We ship in PA, NJ and MD. Contact us for shipping in other states.'));
   assert.doesNotMatch(text, /made in (?:the )?USA/i);
   assert.match(story, /href="\/products\/cribs"/);
   for (const s of ['arched-top', 'bloomington', 'darlington', 'hudson', 'mission', 'moyerton', 'princeton']) {

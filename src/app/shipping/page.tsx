@@ -26,7 +26,7 @@ export default function ShippingPage() {
       <section>
         <h2 className="headline-md">Where we deliver</h2>
         <p>
-          We ship to PA, NJ and MD.{' '}
+          We ship in PA, NJ and MD.{' '}
           <Link href="/contact" className="doc-link">
             Contact us
           </Link>{' '}

@@ -62,7 +62,7 @@ integration screen before switching it on.
   unattributed safety claims. Wood names (cherry, oak, red oak, white oak)
   are allowed, since custom orders can request them (Phil, Dec 10 2026, Soro
   rules review). Any
-  "we ship to" must use the exact SHIPTO-1 sentence: "We ship to PA, NJ and MD.
+  "we ship to" must use the exact SHIPTO-1 sentence: "We ship in PA, NJ and MD.
   Contact us for shipping in other states."
 - Real product photos only. The one featured image is used only if it is a
   photo from this site's catalogue (`/data/products/<product>/<file>.jpg`) that

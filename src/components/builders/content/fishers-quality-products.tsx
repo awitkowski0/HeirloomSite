@@ -141,7 +141,7 @@ export function Story() {
           {`Fisher's lead time is 10 to 14 weeks, the longest of our three builders, and we confirm it when you order. If you're working toward a due date, tell us your target month through Get Personal Assistance before you order, and we will help you plan around it.`}
         </p>
         <p>
-          {`We ship to PA, NJ and MD. Contact us for shipping in other states. Shipping is charged separately. Curbside delivery brings your order to the curb; White Glove delivery brings it inside and assembles it, and assembly comes only with White Glove. See `}
+          {`We ship in PA, NJ and MD. Contact us for shipping in other states. Shipping is charged separately. Curbside delivery brings your order to the curb; White Glove delivery brings it inside and assembles it, and assembly comes only with White Glove. See `}
           <Link href="/shipping" className="doc-link">Delivery</Link>
           {` for how each method works.`}
         </p>
