@@ -138,6 +138,20 @@ export default async function CategoryPage({
           className="subcategory-nav subcategory-nav--desktop-only"
           aria-label={`${node.name} subcategories`}
         >
+          {/*
+            CoS decision on #207 (Phil t2993u: tiles never change): the cribs
+            hub keeps the "All Cribs" tile as it looks on live. It links to the
+            hub itself, /products/cribs, so it skips the /products/all-cribs
+            redirect. The tile has no active or selected style.
+          */}
+          {slug === 'cribs' && (
+            <Link href="/products/cribs" className="subcategory-card">
+              <span className="body-lg">All Cribs</span>
+              <span className="label-caps text-on-surface-variant">
+                {node.count} {node.count === 1 ? 'piece' : 'pieces'}
+              </span>
+            </Link>
+          )}
           {node.children.map(child => (
             <Link key={child.slug} href={`/products/${child.slug}`} className="subcategory-card">
               <span className="body-lg">{child.name}</span>
