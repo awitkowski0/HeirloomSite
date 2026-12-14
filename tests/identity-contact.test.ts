@@ -119,7 +119,8 @@ test('header and footer use the updated logo with the full company name as the a
   assert.ok(footer.includes('src="/brand/logo-wide.png"'), 'footer must use the full logo');
   assert.ok(!footer.includes('logo-text.png'), 'footer must not swap to the wordmark');
   assert.ok(logo.includes('/brand/logo-wide.png'), 'desktop logo path missing');
-  assert.ok(logo.includes('/brand/logo-text.png'), 'phone logo path missing');
+  // t3005u: the header shows the complete logo, the same asset as the footer.
+  assert.ok(!logo.includes('logo-text.png'), 'header must not swap to the wordmark');
   assert.ok(logo.includes('aria-label="Heirloom Cribs & More, home"'), 'accessible name must be the full company name');
   assert.doesNotMatch(logo, /aria-label="Heirloom"/);
 });
