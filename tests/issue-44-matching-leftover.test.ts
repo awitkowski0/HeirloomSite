@@ -101,7 +101,7 @@ test('Brand #177 7379651299 after-strings, plus /faq; Kids Comfort growth line i
   const arched = read('public/data/products/Arched Top/product.json');
   assert.ok(
     arched.includes(
-      'Versatile and finished in the wood tone you choose, it’s the crib parents fall in love with the first time they see it, and keep loving long after the baby years.'
+      'Versatile and finished in the wood tone you choose, it is the crib parents fall in love with the first time they see it, and keep loving long after the baby years.'
     ),
   );
   assert.doesNotMatch(arched, /finished to match your style/);
