@@ -100,11 +100,12 @@ test('HSS-60 no pre-window cancellation wording remains under src/', () => {
   }
 });
 
-test('HSS-60 the schema window is the one numeric constant; the text carries the phrase', () => {
+test('HSS-60 the schema says NotPermitted with no return window; the description carries the window phrase', () => {
   const policy = merchantReturnPolicyJsonLd();
-  assert.equal(policy.returnPolicyCategory, 'https://schema.org/MerchantReturnFiniteReturnWindow');
-  assert.equal(policy.merchantReturnDays, CANCEL_WINDOW_DAYS);
-  assert.equal(policy.refundType, 'https://schema.org/FullRefund');
+  assert.equal(policy.returnPolicyCategory, 'https://schema.org/MerchantReturnNotPermitted');
+  assert.ok(!('merchantReturnDays' in policy));
+  assert.ok(!('refundType' in policy));
+  assert.ok(!('returnFees' in policy));
   assert.ok(String(policy.description).includes('you have ' + CANCEL_WINDOW_PHRASE + ' to cancel, in writing'));
 });
 

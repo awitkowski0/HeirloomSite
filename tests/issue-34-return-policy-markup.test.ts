@@ -7,7 +7,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { CANCEL_WINDOW_DAYS, CANCEL_WINDOW_PHRASE } from '../src/lib/return-policy-text';
+import { CANCEL_WINDOW_PHRASE } from '../src/lib/return-policy-text';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -37,19 +37,15 @@ test('#34 deposit sentence is verbatim from /terms; /returns step and /terms rea
   assert.ok(pageText('src/app/returns/page.tsx').includes('{ORDER_PLACED_STEP_TEXT}'));
 });
 
-test('#34 return-policy description = returns + cancelling + deposit sentences; schema window comes from the one cancel-window constant', () => {
+test('#34 return-policy description = returns + cancelling + deposit sentences; schema says NotPermitted and claims no return window', () => {
   const policy = merchantReturnPolicyJsonLd();
   assert.equal(
     policy.description,
     `${RETURNS_POLICY_TEXT} Cancelling: ${CANCELLATION_POLICY_TEXT} ${DEPOSIT_POLICY_TEXT}`
   );
-  // HSS-60: a cancel window with a full refund, so not MerchantReturnNotPermitted.
-  assert.equal(policy.returnPolicyCategory, 'https://schema.org/MerchantReturnFiniteReturnWindow');
-  assert.equal(policy.merchantReturnDays, CANCEL_WINDOW_DAYS);
-  assert.ok(Number.isInteger(CANCEL_WINDOW_DAYS) && CANCEL_WINDOW_DAYS >= 1);
-  assert.equal(policy.refundType, 'https://schema.org/FullRefund');
-  assert.equal(policy.returnFees, 'https://schema.org/FreeReturn');
-  for (const k of ['restockingFee', 'returnMethod', 'cancellationWindow']) {
+  // CoS on HS #209: GMC returns "Never"; no return window or refund claimed on delivered goods.
+  assert.equal(policy.returnPolicyCategory, 'https://schema.org/MerchantReturnNotPermitted');
+  for (const k of ['merchantReturnDays', 'refundType', 'returnFees', 'restockingFee', 'returnMethod', 'cancellationWindow']) {
     assert.ok(!(k in policy), `no ${k}`);
   }
   // The window is stated once, through the phrase constant.

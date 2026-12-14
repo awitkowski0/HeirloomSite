@@ -14,7 +14,7 @@
 /** How the cancel window reads in customer-facing text: "1 day", "24 hours", "1 business day". */
 export const CANCEL_WINDOW_PHRASE = '1 day';
 
-/** The same window as a whole number of days, for the schema.org merchantReturnDays value. */
+/** The same window as a whole number of days. Not used in the schema: MerchantReturnNotPermitted carries no merchantReturnDays (CoS on HS #209). */
 export const CANCEL_WINDOW_DAYS = 1;
 
 /** Made-to-order case goods: no returns, exchanges or refunds. */

@@ -3,11 +3,7 @@ import type { ProductIndexItem } from './content';
 import { SHIPPABLE_STATE_CODES, deliveryChargeFor, type ShippingMethodId } from './order-terms';
 import { toCents } from './format';
 import { PUBLISHED_EMAIL, PUBLISHED_PHONE } from './published-contact';
-import {
-  CANCELLATION_POLICY_TEXT,
-  CANCEL_WINDOW_DAYS,
-  RETURNS_POLICY_TEXT,
-} from './return-policy-text';
+import { CANCELLATION_POLICY_TEXT, RETURNS_POLICY_TEXT } from './return-policy-text';
 
 /**
  * Canonical origin. Server-only values are fine here: sitemap.ts, robots.ts and
@@ -292,30 +288,22 @@ export const DEPOSIT_POLICY_TEXT = 'Custom orders require a 50% deposit of the o
 /**
  * schema.org MerchantReturnPolicy for the made-to-order furniture.
  *
- * HSS-60 (Phil t3014u, CoS): the policy has a cancel window with a full
- * refund, so the markup no longer says "no returns" (MerchantReturnNotPermitted
- * would contradict the window):
- *  - returnPolicyCategory MerchantReturnFiniteReturnWindow
- *  - merchantReturnDays CANCEL_WINDOW_DAYS, the one numeric constant that sits
- *    next to the CANCEL_WINDOW_PHRASE wording in ./return-policy-text
- *  - refundType FullRefund (the deposit is refunded in full inside the window)
- *  - returnFees FreeReturn (cancelling costs nothing)
- *  - no returnMethod: nothing is shipped back; the order is cancelled in writing
- * Caveat (flagged for CoS in the PR): schema.org counts merchantReturnDays from
- * delivery, but this window runs from the deposit and ends before the build.
- * `description` carries the exact policy text, including that made-to-order
- * case goods cannot be returned, exchanged or refunded, and merchantReturnLink
- * points at /returns, where the same text lives. Delivery is US only, hence
- * applicableCountry US.
+ * MerchantReturnNotPermitted (CoS decision on HS #209): delivered made-to-order
+ * goods cannot be returned, which is what Merchant Center's returns setting
+ * "Never" states. The cancel window runs from the deposit and ends before the
+ * build; it is a cancellation of an order not yet placed with the builder, not
+ * a return of delivered goods. So no merchantReturnDays, refundType or
+ * returnFees is set: they are not valid next to NotPermitted and would claim a
+ * return window or refund on delivered goods. The window rides only in
+ * `description`, quoted exactly from ./return-policy-text, and
+ * merchantReturnLink points at /returns, where the same text lives. Delivery
+ * is US only, hence applicableCountry US.
  */
 export function merchantReturnPolicyJsonLd(): Record<string, unknown> {
   return {
     '@type': 'MerchantReturnPolicy',
     applicableCountry: 'US',
-    returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-    merchantReturnDays: CANCEL_WINDOW_DAYS,
-    refundType: 'https://schema.org/FullRefund',
-    returnFees: 'https://schema.org/FreeReturn',
+    returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
     merchantReturnLink: absoluteUrl(RETURNS_PATH),
     description: `${RETURNS_POLICY_TEXT} Cancelling: ${CANCELLATION_POLICY_TEXT} ${DEPOSIT_POLICY_TEXT}`,
   };

@@ -55,13 +55,10 @@ test('brand is the builder (same table as the feed g:brand); Heirloom is the sel
   assert.deepEqual(ld({ sku: 'rdir-1' }).brand, { '@type': 'Brand', name: SITE_NAME });
 });
 
-test('return policy: cancel window with full refund (FiniteReturnWindow, days from the constant), US, links /returns', async () => {
-  const { CANCEL_WINDOW_DAYS } = await import('../src/lib/return-policy-text');
+test('return policy: delivered made-to-order goods cannot be returned (MerchantReturnNotPermitted), US, links /returns', () => {
   const policy = ld().offers.hasMerchantReturnPolicy as Record<string, unknown>;
   assert.equal(policy['@type'], 'MerchantReturnPolicy');
-  assert.equal(policy.returnPolicyCategory, 'https://schema.org/MerchantReturnFiniteReturnWindow');
-  assert.equal(policy.merchantReturnDays, CANCEL_WINDOW_DAYS);
-  assert.equal(policy.refundType, 'https://schema.org/FullRefund');
+  assert.equal(policy.returnPolicyCategory, 'https://schema.org/MerchantReturnNotPermitted');
   assert.equal(policy.applicableCountry, 'US');
   assert.match(String(policy.merchantReturnLink), /\/returns$/);
 });
@@ -124,8 +121,8 @@ test('return policy text is the exact /returns wording (returns + cancellation),
     policy.description,
     `${RETURNS_POLICY_TEXT} Cancelling: ${CANCELLATION_POLICY_TEXT} ${DEPOSIT_POLICY_TEXT}`
   );
-  for (const k of ['returnMethod', 'returnShippingFeesAmount', 'restockingFee']) {
-    assert.ok(!(k in policy), `no ${k}: nothing is shipped back`);
+  for (const k of ['merchantReturnDays', 'returnFees', 'returnMethod', 'refundType', 'returnShippingFeesAmount']) {
+    assert.ok(!(k in policy), `no ${k} for a no-returns policy`);
   }
 });
 
