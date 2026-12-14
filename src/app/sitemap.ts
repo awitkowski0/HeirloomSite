@@ -6,19 +6,18 @@ import { BUILDERS } from '@/lib/builders';
 import { storeSections } from '@/lib/builder-stores';
 import { getAllGuides } from '@/lib/soro/guides';
 import { guideSitemapEntries } from '@/lib/guides';
+import { sitemapLastModified } from '@/lib/sitemap-lastmod';
 
 /**
  * Every indexable URL. Deliberately excludes /checkout and /search, which are
  * noindex, and the unlisted conversion kits, which are not browsable - see
  * src/lib/taxonomy.ts.
  *
- * No `lastModified` anywhere, deliberately. Nothing in this repo records when a
- * page's content actually changed: the entries used `new Date()`, so every
- * deploy restamped every URL as modified that instant. Google discounts a
- * lastmod it can see is unreliable, for the whole site - which is worse than
- * omitting it, since the field is optional in the sitemap protocol. To get the
- * signal back, stamp a real per-item date in scripts/build-data.mjs (source
- * file mtime) and read it here; do not reintroduce a build timestamp.
+ * lastModified on every entry (#387). Entries used to carry `new Date()`,
+ * which restamped every URL on every deploy, so Google discounted it. Dates
+ * now come from src/lib/sitemap-lastmod.ts (generated from git history: the
+ * last commit touching each page's own source) or, for guides, the article's
+ * own dateModified. Never reintroduce a build timestamp.
  */
 export const revalidate = 600;
 
@@ -101,5 +100,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return true;
   });
 
-  return [...staticRoutes, ...categoryRoutes, ...collectionRoutes, ...productRoutes, ...guideRoutes];
+  return [...staticRoutes, ...categoryRoutes, ...collectionRoutes, ...productRoutes, ...guideRoutes].map(e => ({
+    ...e,
+    lastModified: e.lastModified ?? sitemapLastModified(e.url.slice(SITE_URL.length) || '/'),
+  }));
 }

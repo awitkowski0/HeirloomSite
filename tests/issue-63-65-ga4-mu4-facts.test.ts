@@ -33,7 +33,7 @@ const WOMAN_OWNED = 'Heirloom Cribs & More is a woman-owned business.';
 test('#63 slice 3: /about-heirloom uses the canonical Newark, NJ sentence', () => {
   const src = read('src/app/about-heirloom/page.tsx');
   // Phil t2506u: the delivery sentence is split around a relative /contact link.
-  assert.ok(src.includes("We ship to PA, NJ and MD. `}") && src.includes('>Contact us</Link>') && src.includes('for shipping in other states. Delivery to some Newark, NJ ZIP codes is quoted individually.'));
+  assert.ok(src.includes("We ship in PA, NJ and MD. `}") && src.includes('>Contact us</Link>') && src.includes('for shipping in other states. Delivery to some Newark, NJ ZIP codes is quoted individually.'));
   assert.equal(src.includes('delivery to some ZIP codes in Newark is quoted individually'), false);
 });
 
@@ -175,7 +175,8 @@ test('L-20261123-7: canonical host is the brand site; sitemap and feed are uncha
   assert.equal(urls.some(u => u.includes('vercel.app')), false);
   // Current origin/dev sitemap is the trimmed set from HS #170, plus later additions (guides), the /guides index and /guides/are-convertible-cribs-worth-it (79), plus /guides/crib-conversion-kit-compatibility-checks (80).
   // #159 (stack 2/3) adds 10 builder-store URLs: /builders, /pick and 8 store shelves.
-  assert.equal(urls.length, 90);
+  // #387 consolidates /products/all-cribs into /products/cribs (308), so 90 -> 89.
+  assert.equal(urls.length, 89);
   const inventory = getInventory();
   const xml = merchantFeedXml(inventory);
   assert.equal(feedItems(inventory).length, 136);

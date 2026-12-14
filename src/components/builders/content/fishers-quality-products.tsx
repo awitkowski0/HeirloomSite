@@ -11,7 +11,7 @@ const Q = {
 export const metadata: Metadata = {
   title: { absolute: "Fisher's Quality Products Cribs | Heirloom Cribs & More" },
   description:
-    "Fisher's Quality Products, a shop that describes itself as family-owned, makes convertible cribs and changing tables. Read its story and order with us.",
+    "Solid hardwood convertible cribs from Fisher's Quality Products, made to order in PA in brown maple and 11 stains. Read its story and order with us.",
   alternates: { canonical: '/builders/fishers-quality-products' },
   ...socialMeta({ path: '/builders/fishers-quality-products', title: "Fisher's Quality Products Cribs | Heirloom Cribs & More" }),
 };
@@ -70,6 +70,42 @@ export function Story() {
       </section>
 
       <section>
+        <h2 className="headline-md">Made in PA, in solid hardwood</h2>
+        <p>
+          {`Fisher's Quality Products pieces are made in PA. Every Fisher's crib on our site is a solid hardwood convertible crib, listed in brown maple, and each one is built to order after you choose it rather than pulled from a warehouse shelf. That is why the lead time is longer than a store-bought crib: your crib is stained in the finish you pick and then built for your order.`}
+        </p>
+        <p>
+          {`Solid hardwood matters on a convertible crib for a practical reason. The same frame is taken apart and put back together as it changes from a crib to a toddler bed or day bed and then to a full-size bed, so the wood and the joints have to hold up to more than one assembly. Brown maple is a dense hardwood that takes stain evenly, which is why it is the wood we list for every Fisher's piece.`}
+        </p>
+        <p>
+          {`Heirloom Cribs & More resells cribs from Amish and craft builders, and Fisher's is one of three builders we work with, alongside Old Town Oak and Kids Comfort. We are the reseller, not the factory: you order through us, and we place the order with Fisher's and look after it from the first call to delivery day.`}
+        </p>
+      </section>
+
+      <section>
+        <h2 className="headline-md">The seven Fisher's cribs</h2>
+        <p>{`Each crib below is a convertible design in brown maple, made to order in PA. Open a product page for photos of every stain, the conversion kits for that model and its price.`}</p>
+        <ul>
+          <li><Link href="/product/arched-top" className="doc-link">Arched Top</Link>{` - a gently curved headboard that softens the room; a 4-in-1 design that converts with one kit to a toddler bed or day bed, and then to a full-size bed.`}</li>
+          <li><Link href="/product/bloomington" className="doc-link">Bloomington</Link>{` - classic, warm lines for everyday use; one conversion kit makes it a toddler bed or day bed, and a full-size bed after that.`}</li>
+          <li><Link href="/product/darlington" className="doc-link">Darlington</Link>{` - graceful detailing on a sturdy hardwood frame, in a 4-in-1 design.`}</li>
+          <li><Link href="/product/hudson" className="doc-link">Hudson</Link>{` - clean, contemporary lines on a 4-in-1 convertible crib, modern without feeling cold.`}</li>
+          <li><Link href="/product/mission" className="doc-link">Mission</Link>{` - inspired by the early 20th-century Arts and Crafts movement, with clean geometric lines, vertical slats and bold square posts.`}</li>
+          <li><Link href="/product/moyerton" className="doc-link">Moyerton</Link>{` - rustic panel details for a cozy, farmhouse feel.`}</li>
+          <li><Link href="/product/princeton" className="doc-link">Princeton</Link>{` - timeless raised-panel style with your choice of stain.`}</li>
+        </ul>
+        <p>
+          {`Two Fisher's case pieces sit beside the cribs: the `}
+          <Link href="/product/changing-table-6-drawer" className="doc-link">6-drawer changing table</Link>
+          {` and the `}
+          <Link href="/product/nightstand-2-drawer" className="doc-link">2-drawer nightstand</Link>
+          {`. Fisher's says its changing tables have a removable top, so they can later be used as dressers. To compare these cribs with the rest of our range, see all `}
+          <Link href="/products/cribs" className="doc-link">solid hardwood convertible cribs</Link>
+          {`.`}
+        </p>
+      </section>
+
+      <section>
         <h2 className="headline-md">Built to change with your child</h2>
         <p>
           {`Fisher's states: "We know how difficult and expensive it can be to transition children from cribs, to toddler beds, to day beds, to full sized beds, so we make it easy."`}
@@ -79,7 +115,9 @@ export function Story() {
           <li>{`"Toddler Bed/Day Bed Conversion Kits include day bed frame, toddler bed rail, and hardware"`}</li>
           <li>{`"Our Full Size Bed Conversion Kit includes bed rails, slats, and hardware"`}</li>
         </ul>
-        <p>{`Its catalog marks these "Conversions Sold Separately." Fisher's also says its changing tables have a removable top, so they can later be used as dressers.`}</p>
+        <p>
+          {`Its catalog marks these "Conversions Sold Separately." Many families add the kits to the crib order so they are stained with the crib; you can also add them later, when your child is ready. Each crib's product page lists the kits made for it, and the full crib range is on our convertible cribs page.`}
+        </p>
       </section>
 
       <section>
@@ -91,31 +129,21 @@ export function Story() {
           {`Fisher's catalog shows pieces in Tundra, Antique Slate, Asbury, Husk and "341 White Paint," and tells buyers to "Ask About Our Stain Color & Hardware Choices."`}
         </p>
         <p>
-          {`${Q.q7} More on how woods and stains work: `}
+          {`Stain on maple varies a little from board to board, which is part of the character of real wood. If you plan to add the changing table or nightstand, order them in the same stain so the pieces read as one set. ${Q.q7} More on how woods and stains work: `}
           <Link href="/woods-and-finishes" className="doc-link">Woods and finishes</Link>
           {`.`}
         </p>
       </section>
 
       <section>
-        <h2 className="headline-md">Fisher's pieces on our site</h2>
-        <p>{`Seven cribs:`}</p>
+        <h2 className="headline-md">Lead time and delivery</h2>
         <p>
-          <Link href="/product/arched-top" className="doc-link">Arched Top</Link>{` · `}
-          <Link href="/product/bloomington" className="doc-link">Bloomington</Link>{` · `}
-          <Link href="/product/darlington" className="doc-link">Darlington</Link>{` · `}
-          <Link href="/product/hudson" className="doc-link">Hudson</Link>{` · `}
-          <Link href="/product/mission" className="doc-link">Mission</Link>{` · `}
-          <Link href="/product/moyerton" className="doc-link">Moyerton</Link>{` · `}
-          <Link href="/product/princeton" className="doc-link">Princeton</Link>
-        </p>
-        <p>{`Two case pieces:`}</p>
-        <p>
-          <Link href="/product/changing-table-6-drawer" className="doc-link">6-drawer changing table</Link>{` · `}
-          <Link href="/product/nightstand-2-drawer" className="doc-link">2-drawer nightstand</Link>
+          {`Fisher's lead time is 10 to 14 weeks, the longest of our three builders, and we confirm it when you order. If you're working toward a due date, tell us your target month through Get Personal Assistance before you order, and we will help you plan around it.`}
         </p>
         <p>
-          {`Fisher's lead time is 10 to 14 weeks, the longest of our three builders, and we confirm it when you order. If you're working toward a due date, tell us your target month through Get Personal Assistance before you order.`}
+          {`We ship in PA, NJ and MD. Contact us for shipping in other states. Shipping is charged separately. Curbside delivery brings your order to the curb; White Glove delivery brings it inside and assembles it, and assembly comes only with White Glove. See `}
+          <Link href="/shipping" className="doc-link">Delivery</Link>
+          {` for how each method works.`}
         </p>
       </section>
 
@@ -124,24 +152,15 @@ export function Story() {
         <ul>
           <li>{`We read your order and call to confirm the stain, the kit list, and the delivery. Nothing is charged until you pay the deposit invoice.`}</li>
           <li>{`We send a Stripe invoice for the 50% deposit. Once it's paid, we place the order with Fisher's and the build starts.`}</li>
-          <li>
-            {`When your furniture is ready, we contact you to schedule delivery. Curbside brings it to the curb; White Glove brings it in and assembles it. Shipping is charged by cart subtotal; see `}
-            <Link href="/shipping" className="doc-link">Delivery</Link>
-            {`.`}
-          </li>
+          <li>{`When your furniture is ready, we contact you to schedule delivery by Curbside or White Glove.`}</li>
           <li>{`If anything arrives damaged, we arrange the repair or replacement with Fisher's and handle the carrier claim.`}</li>
         </ul>
         <p>
           {`The full order steps are on `}
           <Link href="/about-heirloom#how-an-order-works" className="doc-link">About Us</Link>
-          {`.`}
-        </p>
-        <p>
+          {`. Questions about a Fisher's crib before you order? `}
           <Link href="/contact" className="doc-link">Get Personal Assistance</Link>
-          {` · `}
-          <a href="tel:+14842931840" className="doc-link">(484) 293-1840</a>
-          {` · `}
-          <a href="mailto:heirloomcribs.care@heirloomcribsandmore.com" className="doc-link">heirloomcribs.care<wbr />@heirloomcribsandmore.com</a>
+          {`.`}
         </p>
       </section>
     </div>

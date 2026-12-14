@@ -122,7 +122,7 @@ test('#535 17-row drift stays resolved: the 17 Fisher cribs use the live 3-level
 });
 
 test('wave 4 feed copy invariants: SHIPTO-1 on every item, brand host only, no banned words', () => {
-  const ship = 'We ship to PA, NJ and MD. Contact us for shipping in other states.';
+  const ship = 'We ship in PA, NJ and MD. Contact us for shipping in other states.';
   for (const item of items) {
     assert.ok(tag(item, 'g:product_highlight').includes(ship), tag(item, 'g:id')[0]);
   }

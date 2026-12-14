@@ -1,6 +1,6 @@
 # Heirloom Cribs & More
 
-> Heirloom Cribs & More is an online store for cribs and nursery furniture made to order by independent builders: Old Town Oak, Fisher's Quality Products and Kids Comfort. We are the reseller, not the factory. We ship to PA, NJ and MD. Contact us for shipping in other states.
+> Heirloom Cribs & More is an online store for cribs and nursery furniture made to order by independent builders: Old Town Oak, Fisher's Quality Products and Kids Comfort. We are the reseller, not the factory. We ship in PA, NJ and MD. Contact us for shipping in other states.
 
 Every piece is made to order. No card is taken at checkout: after you order, we call to confirm the details, then send a secure Stripe invoice. You can choose Curbside or White Glove delivery. White Glove is the only service that includes assembly. Shipping is charged separately at checkout.
 
@@ -9,7 +9,6 @@ Every piece is made to order. No card is taken at checkout: after you order, we 
 - [All products](https://heirloomcribsandmore.com/products): the full catalog of cribs, dressers, changing tables, nightstands and storage.
 - [Collections](https://heirloomcribsandmore.com/collections): shop by collection.
 - [Cribs](https://heirloomcribsandmore.com/products/cribs): convertible cribs made to order.
-- [All cribs](https://heirloomcribsandmore.com/products/all-cribs)
 - [Mini cribs](https://heirloomcribsandmore.com/products/mini-cribs)
 - [Dressers & Changing Tables](https://heirloomcribsandmore.com/products/dressers-changing-tables)
 - [Nightstands & Storage](https://heirloomcribsandmore.com/products/nightstands-storage)
@@ -39,7 +38,7 @@ Every piece is made to order. No card is taken at checkout: after you order, we 
 
 - [About Heirloom Cribs & More](https://heirloomcribsandmore.com/about-heirloom)
 - [Contact](https://heirloomcribsandmore.com/contact)
-- [Shipping and delivery](https://heirloomcribsandmore.com/shipping): We ship to PA, NJ and MD. Contact us for shipping in other states.
+- [Shipping and delivery](https://heirloomcribsandmore.com/shipping): We ship in PA, NJ and MD. Contact us for shipping in other states.
 - [Returns](https://heirloomcribsandmore.com/returns)
 - [Terms](https://heirloomcribsandmore.com/terms)
 - [Privacy](https://heirloomcribsandmore.com/privacy)

@@ -9,13 +9,15 @@ import {
   getTaxonomyNodeBySlug,
   getProductsForNode,
 } from '@/lib/content';
-import { itemListJsonLd, breadcrumbJsonLd, jsonLdScript } from '@/lib/seo';
+import { itemListJsonLd, breadcrumbJsonLd, collectionPageJsonLd, jsonLdScript } from '@/lib/seo';
 import { TAXONOMY } from '@/lib/taxonomy';
 import CategoryPills from '@/components/products/CategoryPills';
 import ShopBrowser from '@/components/shop/ShopBrowser';
 import { toShopItems } from '@/lib/shop';
 import ListingAnalytics from '@/components/products/ListingAnalytics';
-import { CRIBS_H1, CRIBS_INTRO, CRIBS_META, CRIBS_TITLE } from '@/lib/s2a-home-cribs-copy';
+import CribHub from '@/components/products/CribHub';
+import { HUB_INTRO } from '@/lib/crib-hub-copy';
+import { CRIBS_H1, CRIBS_META, CRIBS_TITLE } from '@/lib/s2a-home-cribs-copy';
 
 export const dynamicParams = false;
 
@@ -73,6 +75,8 @@ export default async function CategoryPage({
   if (!node) notFound();
 
   const products = getProductsForNode(slug);
+  const allCribsCount =
+    node.count - (node.children ?? []).filter(c => c.slug === 'mini-cribs').reduce((n, c) => n + c.count, 0);
   const categories = getCategories();
   const parent = parentOf(slug);
 
@@ -95,6 +99,16 @@ export default async function CategoryPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(breadcrumbJsonLd(crumbs)) }}
       />
+      {slug === 'cribs' && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: jsonLdScript(
+              collectionPageJsonLd({ name: CRIBS_H1, description: CRIBS_META, path: '/products/cribs' })
+            ),
+          }}
+        />
+      )}
 
       <header className="page-header">
         {parent && (
@@ -103,7 +117,11 @@ export default async function CategoryPage({
           </p>
         )}
         <h1 className="headline-lg text-primary">{slug === 'cribs' ? CRIBS_H1 : node.name}</h1>
-        <p className="body-lg text-on-surface-variant">{slug === 'cribs' ? CRIBS_INTRO : node.description}</p>
+        {slug === 'cribs' ? (
+          <p className="body-lg text-on-surface-variant ch-intro">{HUB_INTRO}</p>
+        ) : (
+          <p className="body-lg text-on-surface-variant">{node.description}</p>
+        )}
       </header>
 
       <CategoryPills categories={categories} activeSlug={parent?.slug ?? slug} />
@@ -122,6 +140,21 @@ export default async function CategoryPage({
           className="subcategory-nav subcategory-nav--desktop-only"
           aria-label={`${node.name} subcategories`}
         >
+          {/*
+            CoS decision on #207 (Phil t2993u: tiles never change): the cribs
+            hub keeps the "All Cribs" tile as it looks on live. It links to the
+            hub itself, /products/cribs, so it skips the /products/all-cribs
+            redirect. The tile has no active or selected style.
+          */}
+          {slug === 'cribs' && (
+            <Link href="/products/cribs" className="subcategory-card">
+              <span className="body-lg">All Cribs</span>
+              <span className="label-caps text-on-surface-variant">
+                {/* Same count as the live tile: the Cribs node without its Mini Cribs child. */}
+                {allCribsCount} {allCribsCount === 1 ? 'piece' : 'pieces'}
+              </span>
+            </Link>
+          )}
           {node.children.map(child => (
             <Link key={child.slug} href={`/products/${child.slug}`} className="subcategory-card">
               <span className="body-lg">{child.name}</span>
@@ -142,6 +175,9 @@ export default async function CategoryPage({
         <ShopBrowser items={toShopItems(products)} priorityCount={3} />
         <ListingAnalytics />
       </section>
+
+      {/* #387: the one canonical crib hub carries the long-form guide and FAQ. */}
+      {slug === 'cribs' && <CribHub />}
     </div>
   );
 }

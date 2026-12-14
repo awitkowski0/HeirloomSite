@@ -140,7 +140,7 @@ export function organizationJsonLd(): JsonLd {
     logo: absoluteUrl('/logo-wide.png'),
     sameAs: [...ORGANIZATION_SAME_AS],
     description:
-      'Online retailer of hardwood nursery furniture. The Bethlehem location is a warehouse and fulfillment site and is not open to the public. No showroom or walk-in shopping. We ship to PA, NJ and MD. Contact us for shipping in other states.',
+      'Online retailer of hardwood nursery furniture. The Bethlehem location is a warehouse and fulfillment site and is not open to the public. No showroom or walk-in shopping. We ship in PA, NJ and MD. Contact us for shipping in other states.',
     telephone: PUBLISHED_PHONE,
     email: PUBLISHED_EMAIL,
     address: {
@@ -500,5 +500,17 @@ export function articleJsonLd(opts: {
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': absoluteUrl(opts.path) },
     url: absoluteUrl(opts.path),
+  };
+}
+
+/** CollectionPage for a category hub (#387 v4: /products/cribs). Brand host via absoluteUrl(). */
+export function collectionPageJsonLd(opts: { name: string; description: string; path: string }): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: opts.name,
+    description: opts.description,
+    url: absoluteUrl(opts.path),
+    isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: SITE_URL },
   };
 }

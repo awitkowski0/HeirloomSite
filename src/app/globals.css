@@ -2251,23 +2251,18 @@ main {
   }
 }
 .footer-brand {
-  display: inline-flex;
-  align-items: center;
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
   margin-bottom: 16px;
   text-decoration: none;
 }
-.footer-brand picture {
-  display: block;
-}
+/* v4 (Phil t2998u): the full logo at every width, up to 240px wide. */
 .footer-brand img {
   display: block;
-  width: auto;
-  height: 36px;
-}
-@media (min-width: 768px) {
-  .footer-brand img {
-    height: 44px;
-  }
+  width: min(240px, 100%);
+  max-width: 100%;
+  height: auto;
 }
 .price-starting-at {
   letter-spacing: 0.08em;
@@ -5961,4 +5956,101 @@ a.product-inline-link:focus-visible {
 }
 .collection-next-steps-others {
   margin-top: 16px;
+}
+
+/*
+ * Pricing App #387, v4 crib hub on /products/cribs (Phil t2998u): borderless
+ * builder cards on the page background, then the hardwood paragraphs and the
+ * question paragraphs. Images scale with their column (no overflow at 390px).
+ */
+.ch-intro {
+  max-width: 760px;
+}
+.ch-hub {
+  margin-top: 56px;
+  max-width: 100%;
+}
+.ch-hub section {
+  margin: 0 0 44px;
+}
+.ch-hub h2 {
+  margin: 0 0 14px;
+}
+.ch-hub .ch-link,
+.ch-hub .ch-p a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ch-sub {
+  margin: 0 0 20px;
+}
+.ch-p {
+  max-width: 760px;
+  margin: 0 0 16px;
+}
+.ch-builders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+.ch-builder {
+  display: grid;
+  grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+.ch-builder-img {
+  display: block;
+  min-width: 0;
+}
+.ch-builder-img img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1.15 / 1;
+  object-fit: contain;
+}
+.ch-builder-txt {
+  display: block;
+  min-width: 0;
+}
+.ch-builder-name {
+  display: block;
+  margin: 0 0 6px;
+}
+.ch-builder-body {
+  display: block;
+  margin: 0 0 10px;
+}
+.ch-faq-more {
+  margin: 6px 0 0;
+}
+@media (max-width: 767px) {
+  .ch-hub {
+    margin-top: 40px;
+  }
+  .ch-hub section {
+    margin-bottom: 34px;
+  }
+  .ch-builders {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .ch-builder {
+    grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+@media (max-width: 420px) {
+  .ch-builder {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ch-builder-img img {
+    max-width: 300px;
+  }
 }

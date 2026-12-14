@@ -24,10 +24,10 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel: string) => readFileSync(resolve(root, rel), 'utf8');
 
 const WAREHOUSE_FOOTER =
-  "Warehouse: 4651 A Hanoverville Rd, Bethlehem, PA 18020. We ship to PA, NJ and MD. Contact us for shipping in other states.";
+  "Warehouse: 4651 A Hanoverville Rd, Bethlehem, PA 18020. We ship in PA, NJ and MD. Contact us for shipping in other states.";
 
 const JSON_LD_DESCRIPTION =
-  'Online retailer of hardwood nursery furniture. The Bethlehem location is a warehouse and fulfillment site and is not open to the public. No showroom or walk-in shopping. We ship to PA, NJ and MD. Contact us for shipping in other states.';
+  'Online retailer of hardwood nursery furniture. The Bethlehem location is a warehouse and fulfillment site and is not open to the public. No showroom or walk-in shopping. We ship in PA, NJ and MD. Contact us for shipping in other states.';
 
 test('published contact values match the live /contact phone and email', () => {
   assert.equal(PUBLISHED_PHONE, '(484) 293-1840');
@@ -40,7 +40,7 @@ test('published contact values match the live /contact phone and email', () => {
   assert.equal(WAREHOUSE_FOOTER_LINE, WAREHOUSE_FOOTER);
   assert.equal(
     SERVICE_AREA_LINE,
-    'We ship to PA, NJ and MD. Contact us for shipping in other states.',
+    'We ship in PA, NJ and MD. Contact us for shipping in other states.',
   );
 });
 
@@ -64,10 +64,10 @@ test('footer has phone, email, the warehouse line, and the family-owned line; /c
   assert.doesNotMatch(footer, /href="https?:\/\/[^"]*contact/);
   assert.equal(
     FOOTER_FAMILY_OWNED_LINE,
-    'Heirloom Cribs & More is a family-owned, women-owned shop.',
+    'Heirloom Cribs & More is a women-owned, family-run shop.',
   );
   assert.ok(
-    footer.includes('Solid hardwood nursery furniture, made to order. Choose Curbside or White Glove delivery.'),
+    footer.includes('Solid hardwood nursery furniture, made to order and made to be handed down.'),
     'existing footer tagline was dropped',
   );
   assert.doesNotMatch(footer, /openingHours|Monday|hours:/i);
@@ -114,7 +114,10 @@ test('header and footer use the updated logo with the full company name as the a
   const footer = read('src/components/layout/Footer.tsx');
   const logo = read('src/components/layout/BrandLogo.tsx');
   assert.ok(header.includes('<BrandLogo className="wordmark"'), 'header missing BrandLogo');
-  assert.ok(footer.includes('<BrandLogo className="footer-brand"'), 'footer missing BrandLogo');
+  // v4 (Phil t2998u): the footer shows the full logo at every width.
+  assert.ok(footer.includes('className="footer-brand" aria-label="Heirloom Cribs & More, home"'), 'footer logo link missing');
+  assert.ok(footer.includes('src="/brand/logo-wide.png"'), 'footer must use the full logo');
+  assert.ok(!footer.includes('logo-text.png'), 'footer must not swap to the wordmark');
   assert.ok(logo.includes('/brand/logo-wide.png'), 'desktop logo path missing');
   assert.ok(logo.includes('/brand/logo-text.png'), 'phone logo path missing');
   assert.ok(logo.includes('aria-label="Heirloom Cribs & More, home"'), 'accessible name must be the full company name');

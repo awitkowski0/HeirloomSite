@@ -14,6 +14,8 @@ export interface GuideListItem {
   title: string;
   /** ISO 8601 with an offset, used to sort the index and stamp the sitemap. */
   dateModified: string;
+  /** First publication, ISO 8601 with an offset (Article JSON-LD). Defaults to dateModified. */
+  datePublished?: string;
   /** One- or two-sentence card text on the /guides index. */
   lede: string;
   ogImage?: Guide['ogImage'];
@@ -26,6 +28,8 @@ export const STANDALONE_GUIDES: readonly GuideListItem[] = [
     // Last content change of src/app/guides/how-to-clean-a-wooden-crib/page.tsx
     // (the refinishing section was dropped). The page itself carries no date.
     dateModified: '2026-11-23T07:55:41-05:00',
+    // First commit of src/app/guides/how-to-clean-a-wooden-crib/page.tsx.
+    datePublished: '2026-11-18T16:37:21-05:00',
     lede: "Dust, then wipe with a damp cloth and mild soap. See what Old Town Oak, Fisher's and Kids Comfort say in their crib instructions.",
   },
   {

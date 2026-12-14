@@ -70,15 +70,13 @@ export const TAXONOMY: readonly TaxonomyNode[] = [
     slug: 'cribs',
     description:
       'Convertible cribs made to order by independent builders, designed to grow with your child from newborn to full bed.',
-    sources: [],
+    /*
+     * #387: the crib hub is ONE page. 'Cribs' maps here directly; the old
+     * "All Cribs" child (/products/all-cribs) duplicated this page and now
+     * answers a permanent redirect to /products/cribs (next.config.ts).
+     */
+    sources: ['Cribs'],
     children: [
-      {
-        name: 'All Cribs',
-        slug: 'all-cribs',
-        description:
-          'Complete range of convertible cribs made to order by independent builders.',
-        sources: ['Cribs'],
-      },
       {
         name: 'Mini Cribs',
         slug: 'mini-cribs',

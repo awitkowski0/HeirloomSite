@@ -28,7 +28,7 @@ const DESCRIPTION =
   'Are convertible cribs worth it? See when solid hardwood, planned conversion kits, and lasting design make the investment practical for families over time.';
 const HERO_ALT =
   'French Country crib with a slat-style front, in a Natural finish, from Heirloom Cribs & More';
-const SHIPTO_1 = 'We ship to PA, NJ and MD. Contact us for shipping in other states.';
+const SHIPTO_1 = 'We ship in PA, NJ and MD. Contact us for shipping in other states.';
 
 test('page metadata: Brand title and description, relative canonical and og:url, never vercel.app', () => {
   const src = read(PAGE);

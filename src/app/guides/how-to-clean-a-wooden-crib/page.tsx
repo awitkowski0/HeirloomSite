@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { jsonLdScript } from '@/lib/seo';
+import { standaloneGuideArticleJsonLd } from '@/lib/standalone-guide-schema';
 
 /*
  * Brand v2 final copy from Pricing App #51 comment 6992083992
@@ -38,6 +40,14 @@ export const metadata: Metadata = {
 export default function HowToCleanAWoodenCribPage() {
   return (
     <div className="container doc-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdScript(
+            standaloneGuideArticleJsonLd({ slug: 'how-to-clean-a-wooden-crib', headline: TITLE, description: DESCRIPTION, image: HERO_SRC })
+          ),
+        }}
+      />
       <p className="label-caps text-on-surface-variant">Owner&rsquo;s guide</p>
       <h1 className="headline-xl">How to Clean a Wooden Crib</h1>
       <figure className="doc-hero">
