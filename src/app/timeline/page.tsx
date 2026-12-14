@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
+import { CANCEL_AFTER_DEPOSIT_TEXT, CANCEL_BEFORE_DEPOSIT_TEXT } from '@/lib/return-policy-text';
 
 export const metadata: Metadata = {
   title: 'Custom Order Timeline',
@@ -87,11 +88,10 @@ export default function TimelinePage() {
       <section>
         <h2 className="headline-md">Deposits, cancellation, and balance</h2>
         <ul className="doc-list">
-          <li><strong>Before deposit:</strong> Nothing is charged at checkout. You can cancel at
-            no cost until the deposit is paid — tell us in writing.</li>
-          <li><strong>Deposit:</strong> Custom orders require a 50% deposit. Once the deposit is
-            received, the order goes to the builder and cannot be cancelled, and the deposit is
-            non-refundable. See{' '}
+          <li><strong>Before deposit:</strong> Nothing is charged at checkout.{' '}
+            {CANCEL_BEFORE_DEPOSIT_TEXT}</li>
+          <li><strong>Deposit:</strong> Custom orders require a 50% deposit.{' '}
+            {CANCEL_AFTER_DEPOSIT_TEXT} See{' '}
             <Link href="/terms" className="doc-link">Terms of Sale</Link>
             {' '}and{' '}
             <Link href="/returns" className="doc-link">Returns, Cancellations &amp; Refunds</Link>.</li>

@@ -16,6 +16,12 @@ import {
 import { getCollections, getProductsInCollection, collectionToSlug } from '../src/lib/collections';
 import { getAllProductSlugs, getProductBySlug } from '../src/lib/content';
 import { faqPageJsonLd } from '../src/lib/seo';
+import {
+  CANCELLATION_POLICY_TEXT,
+  CANCEL_WINDOW_PHRASE,
+  RETURNS_POLICY_TEXT,
+  RETURN_AND_CANCEL_POLICY_TEXT,
+} from '../src/lib/return-policy-text';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel: string) => readFileSync(resolve(root, rel), 'utf8');
@@ -160,10 +166,12 @@ test('#58 FAQ copy: exact ship line, White Glove-only assembly, grounded in /shi
   assert.ok(shipping.includes('delivery 1 to 10 business days after your piece is ready'));
   assert.match(lead.answer, /about 6 to 8 weeks, confirmed when you order/);
   assert.match(lead.answer, /1 to 10 business days after your piece is ready/);
-  assert.ok(returns.includes('Made-to-order case goods cannot be returned, exchanged or refunded.'));
-  assert.ok(ordering.answer.includes('Made-to-order case goods cannot be returned, exchanged or refunded.'));
-  assert.ok(returns.includes('You can cancel at no cost at any point before your deposit is paid.'));
-  assert.match(ordering.answer, /cancel at no cost before your deposit is paid/);
+  // HSS-60: /returns and the collection FAQ both read the shared policy constants.
+  assert.ok(returns.includes('{RETURNS_POLICY_TEXT}') && returns.includes('{CANCELLATION_POLICY_TEXT}'));
+  assert.ok(RETURNS_POLICY_TEXT.includes('cannot be returned, exchanged or refunded.'));
+  assert.ok(ordering.answer.includes(RETURN_AND_CANCEL_POLICY_TEXT));
+  assert.ok(ordering.answer.includes(CANCELLATION_POLICY_TEXT));
+  assert.ok(ordering.answer.includes(`you have ${CANCEL_WINDOW_PHRASE} to cancel, in writing`));
   assert.match(ordering.answer, /50% deposit/);
   assert.match(ordering.answer, /Nothing is charged when you place your order/);
   assert.match(kits.answer, /^It depends on the model\./);

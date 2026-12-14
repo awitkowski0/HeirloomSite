@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
+import { CANCELLATION_POLICY_TEXT } from '@/lib/return-policy-text';
 
 export const metadata: Metadata = {
   title: 'Terms of Sale',
@@ -37,14 +38,12 @@ export default function TermsPage() {
             <strong>Deposit.</strong> Custom orders require a 50% deposit of the order total.
           </li>
           <li>
-            <strong>Cancellation.</strong> You may cancel in writing at no cost before the deposit
-            is paid. Once the deposit is received we place the order with the builder, the order
-            can no longer be cancelled, and the deposit is non-refundable.
+            <strong>Cancellation.</strong> {CANCELLATION_POLICY_TEXT}
           </li>
           <li>
             <strong>All sales final: no returns.</strong> Made-to-order case goods (cribs, dressers,
-            nightstands, chests) are built to your specifications and cannot be returned or
-            exchanged. Other product types may have a different policy, stated on their product
+            nightstands, chests) are built to your specifications and cannot be returned,
+            exchanged or refunded. Other product types may have a different policy, stated on their product
             page. See{' '}
             <Link href="/returns" className="doc-link">
               Returns, Cancellations &amp; Refunds

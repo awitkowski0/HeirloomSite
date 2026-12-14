@@ -55,10 +55,13 @@ test('brand is the builder (same table as the feed g:brand); Heirloom is the sel
   assert.deepEqual(ld({ sku: 'rdir-1' }).brand, { '@type': 'Brand', name: SITE_NAME });
 });
 
-test('return policy: made-to-order goods cannot be returned (MerchantReturnNotPermitted), US, links /returns', () => {
+test('return policy: cancel window with full refund (FiniteReturnWindow, days from the constant), US, links /returns', async () => {
+  const { CANCEL_WINDOW_DAYS } = await import('../src/lib/return-policy-text');
   const policy = ld().offers.hasMerchantReturnPolicy as Record<string, unknown>;
   assert.equal(policy['@type'], 'MerchantReturnPolicy');
-  assert.equal(policy.returnPolicyCategory, 'https://schema.org/MerchantReturnNotPermitted');
+  assert.equal(policy.returnPolicyCategory, 'https://schema.org/MerchantReturnFiniteReturnWindow');
+  assert.equal(policy.merchantReturnDays, CANCEL_WINDOW_DAYS);
+  assert.equal(policy.refundType, 'https://schema.org/FullRefund');
   assert.equal(policy.applicableCountry, 'US');
   assert.match(String(policy.merchantReturnLink), /\/returns$/);
 });
@@ -108,20 +111,21 @@ test('no invented identifiers, ratings or business address', () => {
 
 test('return policy text is the exact /returns wording (returns + cancellation), nothing invented', async () => {
   const { readFileSync } = await import('node:fs');
-  const { RETURNS_POLICY_TEXT, CANCELLATION_POLICY_TEXT, DEPOSIT_POLICY_TEXT, DEPOSIT_NON_REFUNDABLE_TEXT } = await import('../src/lib/seo');
+  const { RETURNS_POLICY_TEXT, CANCELLATION_POLICY_TEXT, DEPOSIT_POLICY_TEXT } = await import('../src/lib/seo');
   const page = readFileSync(new URL('../src/app/returns/page.tsx', import.meta.url), 'utf8')
     .replace(/\{' '\}/g, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ');
-  assert.ok(page.includes(RETURNS_POLICY_TEXT), 'returns sentence not on /returns');
-  assert.ok(page.includes(`Cancelling: ${CANCELLATION_POLICY_TEXT}`), 'cancellation wording not on /returns');
+  // HSS-60: /returns renders the shared constants, so the page source names them.
+  assert.ok(page.includes('{RETURNS_POLICY_TEXT}'), 'returns sentence not on /returns');
+  assert.ok(page.includes('Cancelling: {CANCELLATION_POLICY_TEXT}'), 'cancellation wording not on /returns');
   const policy = ld().offers.hasMerchantReturnPolicy as Record<string, unknown>;
   assert.equal(
     policy.description,
-    `${RETURNS_POLICY_TEXT} Cancelling: ${CANCELLATION_POLICY_TEXT} ${DEPOSIT_POLICY_TEXT} ${DEPOSIT_NON_REFUNDABLE_TEXT}`
+    `${RETURNS_POLICY_TEXT} Cancelling: ${CANCELLATION_POLICY_TEXT} ${DEPOSIT_POLICY_TEXT}`
   );
-  for (const k of ['merchantReturnDays', 'returnFees', 'returnMethod', 'refundType', 'returnShippingFeesAmount']) {
-    assert.ok(!(k in policy), `no ${k} for a no-returns policy`);
+  for (const k of ['returnMethod', 'returnShippingFeesAmount', 'restockingFee']) {
+    assert.ok(!(k in policy), `no ${k}: nothing is shipped back`);
   }
 });
 

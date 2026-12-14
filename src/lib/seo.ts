@@ -3,6 +3,11 @@ import type { ProductIndexItem } from './content';
 import { SHIPPABLE_STATE_CODES, deliveryChargeFor, type ShippingMethodId } from './order-terms';
 import { toCents } from './format';
 import { PUBLISHED_EMAIL, PUBLISHED_PHONE } from './published-contact';
+import {
+  CANCELLATION_POLICY_TEXT,
+  CANCEL_WINDOW_DAYS,
+  RETURNS_POLICY_TEXT,
+} from './return-policy-text';
 
 /**
  * Canonical origin. Server-only values are fine here: sitemap.ts, robots.ts and
@@ -269,53 +274,50 @@ function offerShippingDetails(
 export const RETURNS_PATH = '/returns';
 
 /**
- * The /returns wording the return policy markup quotes, verbatim.
- *
- * Returns: the "Made-to-order furniture: no returns" section. Cancellation:
- * the "Cancelling" paragraph. Keep these in step with src/app/returns/page.tsx
- * (tests/product-jsonld.test.ts reads that file and fails if they drift).
- * Nothing here is paraphrased and no period or number is added: the
- * cancellation window is "before your deposit is paid", an event rather than
- * a fixed number of days, so it has no schema.org property and is carried as
- * text only.
+ * The /returns wording the return policy markup quotes, verbatim. The text
+ * lives in ./return-policy-text (one place for Brand's edits) and is
+ * re-exported here so existing imports keep working.
+ * tests/product-jsonld.test.ts reads src/app/returns/page.tsx and fails if
+ * the page stops using it.
  */
-export const RETURNS_POLICY_TEXT =
-  'Made-to-order case goods cannot be returned, exchanged or refunded.';
-export const CANCELLATION_POLICY_TEXT =
-  'You can cancel at no cost at any point before your deposit is paid. Just tell us in ' +
-  'writing. After the deposit is received, the order cannot be cancelled.';
+export { RETURNS_POLICY_TEXT, CANCELLATION_POLICY_TEXT } from './return-policy-text';
 
 /**
- * The deposit wording, quoted verbatim from the site's own pages (#34, CoS
- * research /workspace/hcc-43/recommendation.md section 6):
- *  - DEPOSIT_POLICY_TEXT is the /terms "Deposit." sentence.
- *  - DEPOSIT_NON_REFUNDABLE_TEXT is the /returns sentence in "How an order
- *    becomes final".
- * tests/product-jsonld.test.ts reads both pages and fails if either drifts.
- * No cancellation window is stated or implied: after the deposit the order
- * cannot be cancelled (Phil has not decided on a window).
+ * The deposit sentence, quoted verbatim from /terms ("Deposit."). The
+ * deposit's refundability is part of CANCELLATION_POLICY_TEXT, so there is no
+ * separate non-refundable sentence any more.
  */
 export const DEPOSIT_POLICY_TEXT = 'Custom orders require a 50% deposit of the order total.';
-export const DEPOSIT_NON_REFUNDABLE_TEXT = 'The deposit is non-refundable.';
 
 /**
  * schema.org MerchantReturnPolicy for the made-to-order furniture.
  *
- * MerchantReturnNotPermitted: custom-built pieces cannot be returned. Delivery
- * is US only, hence applicableCountry US. schema.org has no cancellation
- * property, so the /returns cancellation wording rides in `description`
- * (a Thing property every MerchantReturnPolicy has), quoted exactly, and
- * merchantReturnLink points at /returns, where both texts live.
+ * HSS-60 (Phil t3014u, CoS): the policy has a cancel window with a full
+ * refund, so the markup no longer says "no returns" (MerchantReturnNotPermitted
+ * would contradict the window):
+ *  - returnPolicyCategory MerchantReturnFiniteReturnWindow
+ *  - merchantReturnDays CANCEL_WINDOW_DAYS, the one numeric constant that sits
+ *    next to the CANCEL_WINDOW_PHRASE wording in ./return-policy-text
+ *  - refundType FullRefund (the deposit is refunded in full inside the window)
+ *  - returnFees FreeReturn (cancelling costs nothing)
+ *  - no returnMethod: nothing is shipped back; the order is cancelled in writing
+ * Caveat (flagged for CoS in the PR): schema.org counts merchantReturnDays from
+ * delivery, but this window runs from the deposit and ends before the build.
+ * `description` carries the exact policy text, including that made-to-order
+ * case goods cannot be returned, exchanged or refunded, and merchantReturnLink
+ * points at /returns, where the same text lives. Delivery is US only, hence
+ * applicableCountry US.
  */
 export function merchantReturnPolicyJsonLd(): Record<string, unknown> {
   return {
     '@type': 'MerchantReturnPolicy',
     applicableCountry: 'US',
-    returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+    returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+    merchantReturnDays: CANCEL_WINDOW_DAYS,
+    refundType: 'https://schema.org/FullRefund',
+    returnFees: 'https://schema.org/FreeReturn',
     merchantReturnLink: absoluteUrl(RETURNS_PATH),
-    description:
-      `${RETURNS_POLICY_TEXT} Cancelling: ${CANCELLATION_POLICY_TEXT} ` +
-      `${DEPOSIT_POLICY_TEXT} ${DEPOSIT_NON_REFUNDABLE_TEXT}`,
+    description: `${RETURNS_POLICY_TEXT} Cancelling: ${CANCELLATION_POLICY_TEXT} ${DEPOSIT_POLICY_TEXT}`,
   };
 }
 

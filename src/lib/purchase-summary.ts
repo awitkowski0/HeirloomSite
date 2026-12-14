@@ -12,6 +12,7 @@
  * tests/wave7-lp-qs-fixes.test.ts asserts each string still equals its source,
  * so the two cannot drift. The /returns page and its wording are not touched.
  */
+import { RETURN_AND_CANCEL_POLICY_LOWER } from '@/lib/return-policy-text';
 import {
   DELIVERY_AREA_CONTACT_HREF,
   DELIVERY_AREA_CONTACT_TEXT,
@@ -22,8 +23,7 @@ import {
 export const SUMMARY_LEAD_TIME_OTO = 'about 6 to 8 weeks, confirmed when you order.';
 export const SUMMARY_LEAD_TIME_FQP = '10 to 14 weeks, confirmed when you order.';
 /** Same as FACT_RETURNS in product-fact-block.ts. */
-export const SUMMARY_RETURNS =
-  'made-to-order case goods cannot be returned, exchanged or refunded. You can cancel at no cost before your deposit is paid. After the deposit is received, the order cannot be cancelled and the deposit is non-refundable.';
+export const SUMMARY_RETURNS = RETURN_AND_CANCEL_POLICY_LOWER;
 
 export interface SummaryLine {
   label: string;

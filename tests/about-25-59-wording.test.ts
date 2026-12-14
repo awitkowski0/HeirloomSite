@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ORDER_TO_BUILDER_TEXT, RETURN_AND_CANCEL_POLICY_TEXT } from '../src/lib/return-policy-text';
 
 /*
  * Pricing App #25 About package (comment 6870905179, Brand 6871180582,
@@ -147,7 +148,7 @@ const PACKAGE_STRINGS: { id: string; text: string }[] = [
   },
   {
     id: 'order-step-4',
-    text: "The builder makes it. Once we receive the deposit, we place the order with the builder and the build starts. Our current estimates are about 6 to 8 weeks for Old Town Oak, about 8 weeks for Kids Comfort and 10 to 14 weeks for Fisher's. We confirm yours when you order.",
+    text: `The builder makes it. ${ORDER_TO_BUILDER_TEXT} Our current estimates are about 6 to 8 weeks for Old Town Oak, about 8 weeks for Kids Comfort and 10 to 14 weeks for Fisher's. We confirm yours when you order.`,
   },
   {
     id: 'order-step-5',
@@ -155,7 +156,8 @@ const PACKAGE_STRINGS: { id: string; text: string }[] = [
   },
   {
     id: 'order-cancel',
-    text: "Until you pay the deposit, you can cancel at no cost. Just tell us in writing. Once it's paid, the order is with the builder: it can't be cancelled, the deposit is non-refundable, and made-to-order furniture can't be returned. The full terms are on Returns, Cancellations & Refunds and Terms of Sale.",
+    // HSS-60 (Phil t3014u): the shared 1-day returns and cancel policy text.
+    text: `${RETURN_AND_CANCEL_POLICY_TEXT} The full terms are on Returns, Cancellations & Refunds and Terms of Sale.`,
   },
   {
     id: 'delivery-curbside',
@@ -210,7 +212,10 @@ const PACKAGE_STRINGS: { id: string; text: string }[] = [
 
 test('#25 package strings are on /about-heirloom, with the #243 story-3 exception and #59 sentence left in place', () => {
   const about = read('src/app/about-heirloom/page.tsx');
-  const flat = flatten(about);
+  // The About note interpolates the shared policy constant; expand it before comparing.
+  const flat = flatten(about)
+    .replace('${RETURN_AND_CANCEL_POLICY_TEXT}', RETURN_AND_CANCEL_POLICY_TEXT)
+    .replace('${ORDER_TO_BUILDER_TEXT}', ORDER_TO_BUILDER_TEXT);
 
   for (const { id, text } of PACKAGE_STRINGS) {
     assert.ok(flat.includes(text), `missing #25 package string ${id}`);

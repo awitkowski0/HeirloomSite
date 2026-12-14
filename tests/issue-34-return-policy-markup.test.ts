@@ -7,12 +7,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { CANCEL_WINDOW_DAYS, CANCEL_WINDOW_PHRASE } from '../src/lib/return-policy-text';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   BRAND_SITE_URL,
   CANCELLATION_POLICY_TEXT,
-  DEPOSIT_NON_REFUNDABLE_TEXT,
   DEPOSIT_POLICY_TEXT,
   RETURNS_POLICY_TEXT,
   merchantReturnPolicyJsonLd,
@@ -30,25 +30,31 @@ const pageText = (rel: string) =>
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ');
 
-test('#34 deposit sentences are verbatim from /terms and /returns', () => {
+test('#34 deposit sentence is verbatim from /terms; /returns step and /terms read the shared policy text', () => {
   assert.equal(DEPOSIT_POLICY_TEXT, 'Custom orders require a 50% deposit of the order total.');
-  assert.equal(DEPOSIT_NON_REFUNDABLE_TEXT, 'The deposit is non-refundable.');
   assert.ok(pageText('src/app/terms/page.tsx').includes(`Deposit. ${DEPOSIT_POLICY_TEXT}`));
-  assert.ok(pageText('src/app/returns/page.tsx').includes(DEPOSIT_NON_REFUNDABLE_TEXT));
+  assert.ok(pageText('src/app/terms/page.tsx').includes('Cancellation. {CANCELLATION_POLICY_TEXT}'));
+  assert.ok(pageText('src/app/returns/page.tsx').includes('{ORDER_PLACED_STEP_TEXT}'));
 });
 
-test('#34 return-policy description = returns + cancelling + deposit sentences, and no cancellation window', () => {
+test('#34 return-policy description = returns + cancelling + deposit sentences; schema window comes from the one cancel-window constant', () => {
   const policy = merchantReturnPolicyJsonLd();
   assert.equal(
     policy.description,
-    `${RETURNS_POLICY_TEXT} Cancelling: ${CANCELLATION_POLICY_TEXT} ${DEPOSIT_POLICY_TEXT} ${DEPOSIT_NON_REFUNDABLE_TEXT}`
+    `${RETURNS_POLICY_TEXT} Cancelling: ${CANCELLATION_POLICY_TEXT} ${DEPOSIT_POLICY_TEXT}`
   );
-  assert.equal(policy.returnPolicyCategory, 'https://schema.org/MerchantReturnNotPermitted');
-  for (const k of ['merchantReturnDays', 'returnFees', 'restockingFee', 'returnMethod', 'refundType', 'cancellationWindow']) {
+  // HSS-60: a cancel window with a full refund, so not MerchantReturnNotPermitted.
+  assert.equal(policy.returnPolicyCategory, 'https://schema.org/MerchantReturnFiniteReturnWindow');
+  assert.equal(policy.merchantReturnDays, CANCEL_WINDOW_DAYS);
+  assert.ok(Number.isInteger(CANCEL_WINDOW_DAYS) && CANCEL_WINDOW_DAYS >= 1);
+  assert.equal(policy.refundType, 'https://schema.org/FullRefund');
+  assert.equal(policy.returnFees, 'https://schema.org/FreeReturn');
+  for (const k of ['restockingFee', 'returnMethod', 'cancellationWindow']) {
     assert.ok(!(k in policy), `no ${k}`);
   }
-  // No invented window: no hours/days figure anywhere in the policy text.
-  assert.doesNotMatch(String(policy.description), /\b\d+\s*(hours?|days?)\b/i);
+  // The window is stated once, through the phrase constant.
+  assert.equal(String(policy.description).split(CANCEL_WINDOW_PHRASE).length - 1, 1);
+  assert.equal((String(policy.description).match(/non-refundable/g) ?? []).length, 1);
 });
 
 test('#34 /returns and /shipping page JSON-LD: Organization with the same MerchantReturnPolicy, brand host only', () => {

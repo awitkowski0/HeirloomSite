@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react';
 import Link from 'next/link';
+import { CANCELLATION_POLICY_TEXT } from '@/lib/return-policy-text';
 
 const TERMS: { heading: string; body: ReactNode }[] = [
   {
@@ -18,14 +19,14 @@ const TERMS: { heading: string; body: ReactNode }[] = [
   },
   {
     heading: '4. Cancellation',
-    body: 'You may cancel in writing at no cost before the deposit is paid. Once the deposit is received we place the order with the builder, the order can no longer be cancelled, and the deposit is non-refundable.',
+    body: CANCELLATION_POLICY_TEXT,
   },
   {
     heading: '5. All sales final: no returns',
     body: (
       <>
         Made-to-order case goods (cribs, dressers, nightstands, chests) are built to your
-        specifications and cannot be returned or exchanged. Other product types may have a
+        specifications and cannot be returned, exchanged or refunded. Other product types may have a
         different policy, stated on their product page. See{' '}
         <Link href="/returns">Returns, Cancellations &amp; Refunds</Link>.
       </>
