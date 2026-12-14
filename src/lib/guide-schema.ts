@@ -25,7 +25,7 @@ export const FINISHES_FAQ: readonly GuideFaq[] = [
   {
     question: 'Are the finishes safe for a nursery?',
     answer:
-      'Finishes vary by builder, so we don\u2019t make one blanket claim for all of them. Tell us the model and finish you\u2019re considering and we\u2019ll point you to that builder\u2019s own documentation \u2014 especially if your child has a sensitivity.',
+      'Finishes vary by builder, so we do not make one blanket claim for all of them. Tell us the model and finish you are considering and we will point you to that builder\u2019s own documentation \u2014 especially if your child has a sensitivity.',
   },
   {
     question: 'Can I choose wood species and stain?',
@@ -39,12 +39,12 @@ export const CONVERSION_FAQ: readonly GuideFaq[] = [
   {
     question: 'Which mattress does each stage use?',
     answer:
-      'Mattress sizes depend on the stage and the model. Follow your model\u2019s instructions for each stage, or ask us and we\u2019ll confirm before you order.',
+      'Mattress sizes depend on the stage and the model. Follow your model\u2019s instructions for each stage, or ask us and we will confirm before you order.',
   },
   {
     question: 'Are the conversion kits included?',
     answer:
-      'It depends on the model. The product page lists the kits for each one, and you can add them to your order. If you\u2019re unsure, ask us and we\u2019ll confirm exactly what comes with your piece.',
+      'It depends on the model. The product page lists the kits for each one, and you can add them to your order. If you are unsure, ask us and we will confirm exactly what comes with your piece.',
   },
   {
     question: 'Do I need to buy a new crib as my child grows?',

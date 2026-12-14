@@ -46,7 +46,7 @@ export default function SafetyPage() {
         <p>
           Cribs sold in the United States are covered by CPSC and ASTM standards. We resell cribs
           made by independent builders, and each builder speaks for its own cribs. If you have a
-          question about a specific piece, ask us and we&rsquo;ll share what its builder says.
+          question about a specific piece, ask us and we will share what its builder says.
         </p>
         {CERTIFICATIONS.length > 0 && (
           <ul className="doc-list">

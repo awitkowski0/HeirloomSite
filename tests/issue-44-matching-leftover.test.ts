@@ -62,9 +62,9 @@ test('leftover guide pages use approved wording and have no match/matching/to ma
   assert.doesNotMatch(timeline, /which finish will match your room/);
   assert.doesNotMatch(timeline, BANNED);
 
-  assert.ok(woods.includes("If you're unsure which finish to choose for your nursery, ask us before you order."));
+  assert.ok(woods.includes("If you are unsure which finish to choose for your nursery, ask us before you order."));
   // Brand #177 comment 7379651299 after-string (straight apostrophe).
-  assert.ok(woods.includes("For a room you've already planned"));
+  assert.ok(woods.includes("For a room you have already planned"));
   assert.doesNotMatch(woods, BANNED);
 });
 
@@ -101,7 +101,7 @@ test('Brand #177 7379651299 after-strings, plus /faq; Kids Comfort growth line i
   const arched = read('public/data/products/Arched Top/product.json');
   assert.ok(
     arched.includes(
-      'Versatile and finished in the wood tone you choose, it’s the crib parents fall in love with the first time they see it, and keep loving long after the baby years.'
+      'Versatile and finished in the wood tone you choose, it is the crib parents fall in love with the first time they see it, and keep loving long after the baby years.'
     ),
   );
   assert.doesNotMatch(arched, /finished to match your style/);

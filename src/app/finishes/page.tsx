@@ -65,7 +65,7 @@ export default function FinishesPage() {
         </ul>
         <p>
           Each builder supplies its own finish details. Please confirm the finish on the{' '}
-          <strong>product page</strong> before you order, and ask us if you&rsquo;d like that
+          <strong>product page</strong> before you order, and ask us if you would like that
           builder&rsquo;s own documentation.
         </p>
       </section>

@@ -8,7 +8,7 @@ function Fallback({ line }: { line: RegistryLine }) {
   const url = typeof window === 'undefined' ? line.href : `${window.location.origin}${line.href}`;
   return (
     <p className="registry-note" role="status">
-      Babylist’s button isn’t available in this browser. Copy this link and add it on Babylist.{' '}
+      Babylist’s button is not available in this browser. Copy this link and add it on Babylist.{' '}
       <button
         type="button"
         className="filter-link"

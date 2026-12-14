@@ -43,7 +43,7 @@ const STRINGS: Record<string, { id: string; file: string; text: string }> = {
   '3a': {
     id: '3a',
     file: 'Mackenzie Chest',
-    text: "Tall and gracefully proportioned, the Mackenzie Chest offers substantial storage in a vertical footprint that's perfect for nurseries where floor space is precious. Dovetailed drawers with smooth full-extension glides keep clothing and accessories neatly organized and within reach.",
+    text: "Tall and gracefully proportioned, the Mackenzie Chest offers substantial storage in a vertical footprint that is perfect for nurseries where floor space is precious. Dovetailed drawers with smooth full-extension glides keep clothing and accessories neatly organized and within reach.",
   },
   '5b': {
     id: '5b',

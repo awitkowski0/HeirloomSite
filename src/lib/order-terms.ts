@@ -242,7 +242,7 @@ export const EXCLUDED_METRO_ZIPS: readonly string[] = ['07101', '07102', '07103'
  * ZIP in the excluded metro. The checkout links "contact us" at /contact.
  */
 export const UNPUBLISHED_DELIVERY_MESSAGE =
-  "We don't publish delivery pricing for this area. Please contact us for delivery options.";
+  "We do not publish delivery pricing for this area. Please contact us for delivery options.";
 
 /** A US ZIP exactly as delivery is priced from it: 12345 or 12345-6789. */
 export function isValidUsZip(zip: string): boolean {
