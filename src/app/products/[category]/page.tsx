@@ -75,6 +75,8 @@ export default async function CategoryPage({
   if (!node) notFound();
 
   const products = getProductsForNode(slug);
+  const allCribsCount =
+    node.count - (node.children ?? []).filter(c => c.slug === 'mini-cribs').reduce((n, c) => n + c.count, 0);
   const categories = getCategories();
   const parent = parentOf(slug);
 
@@ -148,7 +150,8 @@ export default async function CategoryPage({
             <Link href="/products/cribs" className="subcategory-card">
               <span className="body-lg">All Cribs</span>
               <span className="label-caps text-on-surface-variant">
-                {node.count} {node.count === 1 ? 'piece' : 'pieces'}
+                {/* Same count as the live tile: the Cribs node without its Mini Cribs child. */}
+                {allCribsCount} {allCribsCount === 1 ? 'piece' : 'pieces'}
               </span>
             </Link>
           )}
