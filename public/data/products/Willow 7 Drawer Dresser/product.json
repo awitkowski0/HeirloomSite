@@ -15,94 +15,148 @@
   "collection": "Willow",
   "priceFlag": "UNAPPROVED",
   "swatches": {
-    "Natural": "oto-spectrum-natural-96.webp",
-    "Almond": "oto-spectrum-almond-96.webp",
-    "Asbury Brown": "oto-spectrum-asbury-brown-96.webp",
-    "Carbon": "oto-spectrum-carbon-96.webp",
-    "Earthtone": "oto-spectrum-earthtone-96.webp",
-    "Ebony": "oto-spectrum-ebony-96.webp",
-    "Harvest": "oto-spectrum-harvest-96.webp",
-    "Manchester": "oto-spectrum-manchester-96.webp",
-    "Michaels Cherry": "oto-spectrum-michaels-cherry-96.webp",
-    "Sandstone": "oto-spectrum-sandstone-96.webp"
+    "Natural": "Spectrum-Finishing-Brown-Maple-PCL-Natural.webp",
+    "Almond": "Spectrum-Finishing-Brown-Maple-PCL-Almond-D22N11670.webp",
+    "Asbury Brown": "Spectrum-Finishing-Brown-Maple-PCL-Asbury-Brown-D22N11672.webp",
+    "Carbon": "Spectrum-Finishing-Brown-Maple-PCL-Carbon-D22N11676.webp",
+    "Earthtone": "Spectrum-Finishing-Brown-Maple-PCL-Earthtone-D22N11678.webp",
+    "Ebony": "Spectrum-Finishing-Brown-Maple-PCL-Ebony-D22K00585.webp",
+    "Harvest": "Spectrum-Finishing-Brown-Maple-PCL-Harvest-D22N12826.webp",
+    "Manchester": "Spectrum-Finishing-Brown-Maple-PCL-Manchester-D22N11686.webp",
+    "Michaels Cherry": "Spectrum-Finishing-Brown-Maple-PCL-Michaels-Cherry-D22R01217.webp",
+    "Sandstone": "Spectrum-Finishing-Brown-Maple-PCL-Sandstone-D22N08963.webp"
   },
   "imageSlots": [
     {
       "slot": "HERO-01",
       "filename": "willow-7-drawer-dresser-01-hero.webp",
-      "alt": "Willow 7 Drawer Dresser (HERO-01)",
+      "alt": "Willow 7 Drawer Dresser in Brown Maple, Natural finish",
       "caption": null
     },
     {
       "slot": "ANGLE-02",
       "filename": "willow-7-drawer-dresser-02-angle.webp",
-      "alt": "Willow 7 Drawer Dresser (ANGLE-02)",
+      "alt": null,
       "caption": null
     },
     {
       "slot": "ANGLE-03",
       "filename": "willow-7-drawer-dresser-03-angle.webp",
-      "alt": "Willow 7 Drawer Dresser (ANGLE-03)",
+      "alt": null,
       "caption": null
     },
     {
       "slot": "DETAIL-05",
       "filename": "willow-7-drawer-dresser-04-detail.webp",
-      "alt": "Willow 7 Drawer Dresser (DETAIL-05)",
+      "alt": null,
       "caption": null
     },
     {
       "slot": "DETAIL-06",
       "filename": "willow-7-drawer-dresser-05-detail.webp",
-      "alt": "Willow 7 Drawer Dresser (DETAIL-06)",
+      "alt": null,
       "caption": null
     },
     {
       "slot": "LIFESTYLE-09",
       "filename": "willow-7-drawer-dresser-06-lifestyle.webp",
-      "alt": "Willow 7 Drawer Dresser (LIFESTYLE-09)",
-      "caption": null
+      "alt": "Willow 7 Drawer Dresser in a nursery room setting with the Willow Crib",
+      "caption": "Pictured with Willow Crib, sold separately"
     },
     {
       "slot": "LIFESTYLE-10",
       "filename": "willow-7-drawer-dresser-07-lifestyle.webp",
-      "alt": "Willow 7 Drawer Dresser (LIFESTYLE-10)",
-      "caption": null
+      "alt": "Willow 7 Drawer Dresser in a nursery room setting beside the Willow Crib",
+      "caption": "Pictured with Willow Crib, sold separately"
     },
     {
       "slot": "SCALE-12",
       "filename": "willow-7-drawer-dresser-08-scale.webp",
-      "alt": "Willow 7 Drawer Dresser (SCALE-12)",
+      "alt": null,
       "caption": null
     },
     {
       "slot": "STAGE-13",
       "filename": "willow-7-drawer-dresser-09-stage.webp",
-      "alt": "Willow 7 Drawer Dresser (STAGE-13)",
+      "alt": null,
       "caption": null
     },
     {
       "slot": "STAGE-14",
       "filename": "willow-7-drawer-dresser-10-stage.webp",
-      "alt": "Willow 7 Drawer Dresser (STAGE-14)",
+      "alt": null,
       "caption": null
     },
     {
       "slot": "JOINT-01",
       "filename": "willow-7-drawer-dresser-11-joint.webp",
-      "alt": "Willow 7 Drawer Dresser (JOINT-01)",
+      "alt": null,
       "caption": null
     },
     {
       "slot": "HARDWARE-03",
       "filename": "willow-7-drawer-dresser-12-hardware.webp",
-      "alt": "Willow 7 Drawer Dresser (HARDWARE-03)",
+      "alt": null,
       "caption": null
     },
     {
       "slot": "FRAME-04",
       "filename": "willow-7-drawer-dresser-13-frame.webp",
-      "alt": "Willow 7 Drawer Dresser (FRAME-04)",
+      "alt": null,
+      "caption": null
+    },
+    {
+      "slot": "FINISH-ALMOND",
+      "filename": "willow-7-drawer-dresser-03-stain-almond.webp",
+      "alt": "Willow 7 Drawer Dresser in Brown Maple, Almond finish",
+      "caption": null
+    },
+    {
+      "slot": "FINISH-ASBURY-BROWN",
+      "filename": "willow-7-drawer-dresser-04-stain-asbury-brown.webp",
+      "alt": "Willow 7 Drawer Dresser in Brown Maple, Asbury Brown finish",
+      "caption": null
+    },
+    {
+      "slot": "FINISH-CARBON",
+      "filename": "willow-7-drawer-dresser-05-stain-carbon.webp",
+      "alt": "Willow 7 Drawer Dresser in Brown Maple, Carbon finish",
+      "caption": null
+    },
+    {
+      "slot": "FINISH-EARTHTONE",
+      "filename": "willow-7-drawer-dresser-06-stain-earthtone.webp",
+      "alt": "Willow 7 Drawer Dresser in Brown Maple, Earthtone finish",
+      "caption": null
+    },
+    {
+      "slot": "FINISH-EBONY",
+      "filename": "willow-7-drawer-dresser-07-stain-ebony.webp",
+      "alt": "Willow 7 Drawer Dresser in Brown Maple, Ebony finish",
+      "caption": null
+    },
+    {
+      "slot": "FINISH-HARVEST",
+      "filename": "willow-7-drawer-dresser-08-stain-harvest.webp",
+      "alt": "Willow 7 Drawer Dresser in Brown Maple, Harvest finish",
+      "caption": null
+    },
+    {
+      "slot": "FINISH-MANCHESTER",
+      "filename": "willow-7-drawer-dresser-09-stain-manchester.webp",
+      "alt": "Willow 7 Drawer Dresser in Brown Maple, Manchester finish",
+      "caption": null
+    },
+    {
+      "slot": "FINISH-MICHAELS-CHERRY",
+      "filename": "willow-7-drawer-dresser-10-stain-michaels-cherry.webp",
+      "alt": "Willow 7 Drawer Dresser in Brown Maple, Michaels Cherry finish",
+      "caption": null
+    },
+    {
+      "slot": "FINISH-SANDSTONE",
+      "filename": "willow-7-drawer-dresser-11-stain-sandstone.webp",
+      "alt": "Willow 7 Drawer Dresser in Brown Maple, Sandstone finish",
       "caption": null
     }
   ],
@@ -114,7 +168,9 @@
       "kind": "set-piece",
       "price": 1700,
       "priceFlag": "UNAPPROVED",
-      "enabled": true
+      "enabled": true,
+      "image": "willow-crib-1601.webp",
+      "alt": "Willow Crib"
     },
     {
       "id": "oto-1603",
@@ -123,7 +179,9 @@
       "kind": "set-piece",
       "price": 1108,
       "priceFlag": "UNAPPROVED",
-      "enabled": true
+      "enabled": true,
+      "image": "willow-3-drawer-nightstand.webp",
+      "alt": "Willow 3 Drawer Nightstand"
     },
     {
       "id": "oto-1606",
@@ -132,7 +190,9 @@
       "kind": "set-piece",
       "price": 2097,
       "priceFlag": "UNAPPROVED",
-      "enabled": true
+      "enabled": true,
+      "image": "willow-6-drawer-dresser.webp",
+      "alt": "Willow 6 Drawer Dresser"
     },
     {
       "id": "oto-1610",
@@ -141,7 +201,9 @@
       "kind": "set-piece",
       "price": 2145,
       "priceFlag": "UNAPPROVED",
-      "enabled": true
+      "enabled": true,
+      "image": "willow-chest.webp",
+      "alt": "Willow Chest"
     },
     {
       "id": "OTO-1625",
@@ -196,7 +258,8 @@
       "category": "Cribs",
       "price": 1700,
       "priceFlag": "UNAPPROVED",
-      "image": null
+      "image": "willow-crib-1601.webp",
+      "alt": "Willow Crib"
     },
     {
       "name": "Willow 3 Drawer Nightstand",
@@ -204,7 +267,8 @@
       "category": "Nightstands",
       "price": 1108,
       "priceFlag": "UNAPPROVED",
-      "image": null
+      "image": "willow-3-drawer-nightstand.webp",
+      "alt": "Willow 3 Drawer Nightstand"
     },
     {
       "name": "Willow 6 Drawer Dresser",
@@ -212,7 +276,8 @@
       "category": "Dressers",
       "price": 2097,
       "priceFlag": "UNAPPROVED",
-      "image": null
+      "image": "willow-6-drawer-dresser.webp",
+      "alt": "Willow 6 Drawer Dresser"
     },
     {
       "name": "Willow Chest",
@@ -220,7 +285,12 @@
       "category": "Dressers",
       "price": 2145,
       "priceFlag": "UNAPPROVED",
-      "image": null
+      "image": "willow-chest.webp",
+      "alt": "Willow Chest"
     }
-  ]
+  ],
+  "imageCaptions": {
+    "willow-7-drawer-dresser-06-lifestyle.webp": "Pictured with Willow Crib, sold separately",
+    "willow-7-drawer-dresser-07-lifestyle.webp": "Pictured with Willow Crib, sold separately"
+  }
 }

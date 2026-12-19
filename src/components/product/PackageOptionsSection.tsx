@@ -50,6 +50,12 @@ export default function PackageOptionsSection({ options, basePrice, isPreview = 
                 checked={isOn}
                 onChange={() => toggle(item.id)}
               />
+              {item.image ? (
+                <span className="bundle-thumb">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- 48px thumbnail. */}
+                  <img src={item.image} alt={item.alt || item.name} loading="lazy" />
+                </span>
+              ) : null}
               <span className="bundle-name body-md">
                 {item.name}
                 {item.sku ? <span className="package-option-sku"> ({item.sku})</span> : null}

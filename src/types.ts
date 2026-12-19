@@ -30,6 +30,8 @@ export interface PackageOption {
   price: number;
   priceFlag?: string | null;
   enabled?: boolean;
+  image?: string | null;
+  alt?: string | null;
 }
 
 export interface PackageRelatedItem {
@@ -40,6 +42,7 @@ export interface PackageRelatedItem {
   price: number;
   priceFlag?: string | null;
   image?: string | null;
+  alt?: string | null;
 }
 
 /** A product referenced by another product's `bundle` or `related`. */

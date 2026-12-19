@@ -1,12 +1,52 @@
 {
-  "Natural||Natural": [],
-  "Almond||Almond": [],
-  "Asbury Brown||Asbury Brown": [],
-  "Carbon||Carbon": [],
-  "Earthtone||Earthtone": [],
-  "Ebony||Ebony": [],
-  "Harvest||Harvest": [],
-  "Manchester||Manchester": [],
-  "Michaels Cherry||Michaels Cherry": [],
-  "Sandstone||Sandstone": []
+  "Natural||Natural": [
+    "willow-7-drawer-dresser-01-hero.webp",
+    "willow-7-drawer-dresser-06-lifestyle.webp",
+    "willow-7-drawer-dresser-07-lifestyle.webp"
+  ],
+  "Almond||Almond": [
+    "willow-7-drawer-dresser-03-stain-almond.webp",
+    "willow-7-drawer-dresser-06-lifestyle.webp",
+    "willow-7-drawer-dresser-07-lifestyle.webp"
+  ],
+  "Asbury Brown||Asbury Brown": [
+    "willow-7-drawer-dresser-04-stain-asbury-brown.webp",
+    "willow-7-drawer-dresser-06-lifestyle.webp",
+    "willow-7-drawer-dresser-07-lifestyle.webp"
+  ],
+  "Carbon||Carbon": [
+    "willow-7-drawer-dresser-05-stain-carbon.webp",
+    "willow-7-drawer-dresser-06-lifestyle.webp",
+    "willow-7-drawer-dresser-07-lifestyle.webp"
+  ],
+  "Earthtone||Earthtone": [
+    "willow-7-drawer-dresser-06-stain-earthtone.webp",
+    "willow-7-drawer-dresser-06-lifestyle.webp",
+    "willow-7-drawer-dresser-07-lifestyle.webp"
+  ],
+  "Ebony||Ebony": [
+    "willow-7-drawer-dresser-07-stain-ebony.webp",
+    "willow-7-drawer-dresser-06-lifestyle.webp",
+    "willow-7-drawer-dresser-07-lifestyle.webp"
+  ],
+  "Harvest||Harvest": [
+    "willow-7-drawer-dresser-08-stain-harvest.webp",
+    "willow-7-drawer-dresser-06-lifestyle.webp",
+    "willow-7-drawer-dresser-07-lifestyle.webp"
+  ],
+  "Manchester||Manchester": [
+    "willow-7-drawer-dresser-09-stain-manchester.webp",
+    "willow-7-drawer-dresser-06-lifestyle.webp",
+    "willow-7-drawer-dresser-07-lifestyle.webp"
+  ],
+  "Michaels Cherry||Michaels Cherry": [
+    "willow-7-drawer-dresser-10-stain-michaels-cherry.webp",
+    "willow-7-drawer-dresser-06-lifestyle.webp",
+    "willow-7-drawer-dresser-07-lifestyle.webp"
+  ],
+  "Sandstone||Sandstone": [
+    "willow-7-drawer-dresser-11-stain-sandstone.webp",
+    "willow-7-drawer-dresser-06-lifestyle.webp",
+    "willow-7-drawer-dresser-07-lifestyle.webp"
+  ]
 }

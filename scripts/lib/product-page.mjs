@@ -133,6 +133,7 @@ export function unusedPhotos(dir, meta, media) {
     ...Object.values(media || {}).flat(),
     ...Object.values(meta.swatches || {}).filter(f => typeof f === "string" && !f.startsWith("/")),
     ...(meta.imageSlots || []).map(sl => sl && sl.filename).filter(f => typeof f === "string" && !f.startsWith("/")),
+    ...[...(meta.packageOptions || []), ...(meta.packageRelated || [])].map(o => o && o.image).filter(f => typeof f === "string" && !f.startsWith("/")),
     ...(meta.page?.hero ? [meta.page.hero] : []),
     ...(meta.page?.gallery || []),
   ]);

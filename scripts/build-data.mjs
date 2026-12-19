@@ -192,7 +192,9 @@ function buildProductLoadFields(meta, dir, imageBase) {
     extra.imageCaptions = captions;
   }
   if (Array.isArray(meta.packageOptions) && meta.packageOptions.length > 0) {
-    extra.packageOptions = meta.packageOptions.filter(o => o && o.enabled !== false);
+    extra.packageOptions = meta.packageOptions
+      .filter(o => o && o.enabled !== false)
+      .map(o => (o.image ? { ...o, image: resolveProductAsset(imageBase, o.image) } : o));
   }
   if (Array.isArray(meta.packageRelated) && meta.packageRelated.length > 0) {
     extra.packageRelated = meta.packageRelated.map(r => ({
