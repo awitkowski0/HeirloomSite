@@ -223,7 +223,9 @@
       "kind": "add-on",
       "price": 145,
       "priceFlag": "UNAPPROVED",
-      "enabled": true
+      "enabled": true,
+      "image": "willow-toddler-bed-01-stain-natural.webp",
+      "alt": "Shown converted; rail kit sold separately"
     },
     {
       "id": "OTO-1601B",
@@ -232,7 +234,9 @@
       "kind": "add-on",
       "price": 347,
       "priceFlag": "UNAPPROVED",
-      "enabled": true
+      "enabled": true,
+      "image": "willow-full-bed-01-stain-natural.webp",
+      "alt": "Shown converted; rail kit sold separately"
     },
     {
       "id": "OTO-1675",
