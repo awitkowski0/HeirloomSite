@@ -9,6 +9,8 @@ import { checkPageMedia, unusedPhotos } from '../scripts/lib/product-page.mjs';
 const ROOT = process.cwd();
 const PRODUCTS = join(ROOT, 'public', 'data', 'products');
 const TEST_DIR = join(PRODUCTS, '__test-product-load-support');
+const NOPRICE_DIR = join(PRODUCTS, '__test-product-load-support-noprice');
+const NOPRICE_SLUG = 'test-load-support-noprice';
 
 test('isPreviewBuild is true only when VERCEL_ENV === "preview"', () => {
   const prev = process.env.VERCEL_ENV;
@@ -83,6 +85,18 @@ test('production excludes drafts and preview puts drafts only in draft-inventory
     writeFileSync(join(TEST_DIR, 'variants.json'), JSON.stringify(variants, null, 2));
     writeFileSync(join(TEST_DIR, 'media.json'), JSON.stringify(media, null, 2));
 
+    // A second draft with no price (basePrice 0), like a template load.
+    mkdirSync(NOPRICE_DIR, { recursive: true });
+    writeFileSync(join(NOPRICE_DIR, 'product.json'), JSON.stringify({
+      ...meta, productName: 'Test Load No Price', variantType: 'none', defaultVariant: 'Default Title',
+      slug: NOPRICE_SLUG, title: 'Test Load No Price', swatches: undefined, imageCaptions: undefined,
+      imageSlots: undefined, packageOptions: undefined, packageRelated: undefined,
+    }, null, 2));
+    writeFileSync(join(NOPRICE_DIR, 'variants.json'), JSON.stringify([
+      { variant: 'Default Title', label: 'Default Title', stains: ['Default'], basePrice: 0, sku: 'TST-00', dimensions: null, weight: null },
+    ], null, 2));
+    writeFileSync(join(NOPRICE_DIR, 'media.json'), JSON.stringify({}, null, 2));
+
     // checkPageMedia and unusedPhotos accept swatches and imageCaptions
     const problems = checkPageMedia(TEST_DIR, '__test-product-load-support', meta, media);
     assert.deepEqual(problems, []);
@@ -100,6 +114,7 @@ test('production excludes drafts and preview puts drafts only in draft-inventory
     assert.equal(prodInv.some((i: { slug?: string }) => i.slug === 'test-load-dresser'), false);
     assert.equal(prodIdx.some((i: { slug?: string }) => i.slug === 'test-load-dresser'), false);
     assert.deepEqual(prodDrafts, []);
+    assert.equal(prodInv.some((i: { slug?: string }) => i.slug === NOPRICE_SLUG), false);
 
     // 2) Preview build: draft goes ONLY into draft-inventory.json, NOT inventory/products/pricing/search
     execFileSync('node', ['scripts/build-data.mjs'], {
@@ -130,6 +145,13 @@ test('production excludes drafts and preview puts drafts only in draft-inventory
     assert.equal(row.packageOptions.length, 2);
     assert.equal(row.packageRelated.length, 1);
 
+    // The no-price draft is still a draft on preview: build succeeds, draft only in draft-inventory.json
+    const noPriceRow = prevDrafts.find((i: { slug?: string }) => i.slug === NOPRICE_SLUG);
+    assert.ok(noPriceRow, 'no-price draft present in draft-inventory.json on preview');
+    assert.equal(noPriceRow.draft, true);
+    assert.equal(prevInv.some((i: { slug?: string }) => i.slug === NOPRICE_SLUG), false);
+    assert.equal(prevIdx.some((i: { slug?: string }) => i.slug === NOPRICE_SLUG), false);
+
     // Content helper returns [] outside preview
     const prevEnv = process.env.VERCEL_ENV;
     try {
@@ -142,6 +164,7 @@ test('production excludes drafts and preview puts drafts only in draft-inventory
     }
   } finally {
     if (existsSync(TEST_DIR)) rmSync(TEST_DIR, { recursive: true, force: true });
+    if (existsSync(NOPRICE_DIR)) rmSync(NOPRICE_DIR, { recursive: true, force: true });
     // Restore clean generated data
     execFileSync('node', ['scripts/build-data.mjs'], { cwd: ROOT, stdio: 'pipe' });
   }
