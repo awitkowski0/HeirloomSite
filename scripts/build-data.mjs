@@ -250,7 +250,8 @@ for (const dirName of productDirs) {
   }
   if (isDraft && INCLUDE_DRAFTS) draftsIncluded.push(dirName);
   // A draft may still carry template placeholders; a live product may not.
-  else placeholderIssues.push(...placeholderProblems(meta, variants).map(p => `${dirName}/${p}`));
+  // A preview-only draft is still a draft.
+  else if (!previewDraftOnly) placeholderIssues.push(...placeholderProblems(meta, variants).map(p => `${dirName}/${p}`));
 
   const productName = meta.productName;
 
