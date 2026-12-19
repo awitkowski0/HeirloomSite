@@ -178,6 +178,10 @@ export default function ProductGallery({ images, productName, priority = false, 
    * (crib-mattress, guard-rail), so both pages contradicted themselves.
    */
   const pendingSlots = isPreview ? (imageSlots ?? []).filter(sl => sl.pending) : [];
+  const slotAlt = (src: string): string | null => {
+    const hit = (imageSlots ?? []).find(sl => sl.alt && sl.url && (sl.url === src || decodeURIComponent(sl.url) === decodeURIComponent(src)));
+    return hit?.alt ?? null;
+  };
 
   if (images.length === 0) {
     if (isPreview && pendingSlots.length > 0) {
@@ -297,7 +301,7 @@ export default function ProductGallery({ images, productName, priority = false, 
           >
             <Image
               src={src}
-              alt={i === 0 ? productName : `${productName}, photo ${i + 1}`}
+              alt={slotAlt(src) ?? (i === 0 ? productName : `${productName}, photo ${i + 1}`)}
               fill
               /* The first photo is the page's LCP image: fetch it eagerly
                 and at high priority. `priority` is deprecated in Next 16 and

@@ -40,7 +40,7 @@ export default function PackageOptionsSection({ options, basePrice, isPreview = 
           <li key={item.id}>
             <label
               htmlFor={rowId}
-              className="bundle-row"
+              className={item.image ? "bundle-row package-option-row package-option-row--thumb" : "bundle-row package-option-row"}
               data-checked={isOn ? 'true' : 'false'}
             >
               <input
@@ -50,6 +50,12 @@ export default function PackageOptionsSection({ options, basePrice, isPreview = 
                 checked={isOn}
                 onChange={() => toggle(item.id)}
               />
+              {item.image ? (
+                <span className="bundle-thumb">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- 48px thumbnail. */}
+                  <img src={item.image} alt={item.alt || item.name} loading="lazy" />
+                </span>
+              ) : null}
               <span className="bundle-name body-md">
                 {item.name}
                 {item.sku ? <span className="package-option-sku"> ({item.sku})</span> : null}
