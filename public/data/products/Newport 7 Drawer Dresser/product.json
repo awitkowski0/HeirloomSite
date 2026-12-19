@@ -28,5 +28,11 @@
     "Manchester": "Spectrum-Finishing-Brown-Maple-PCL-Manchester-D22N11686.webp",
     "Michaels Cherry": "Spectrum-Finishing-Brown-Maple-PCL-Michaels-Cherry-D22R01217.webp",
     "Sandstone": "Spectrum-Finishing-Brown-Maple-PCL-Sandstone-D22N08963.webp"
-  }
+  },
+  "bundle": [
+    "newport-mirror"
+  ],
+  "bundleUnchecked": [
+    "newport-mirror"
+  ]
 }
