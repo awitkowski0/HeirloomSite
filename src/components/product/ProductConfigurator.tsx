@@ -467,6 +467,10 @@ export default function ProductConfigurator({
             </p>
           </section>
 
+          {/* Phil t3224u: the product description sits at the top of the column,
+              directly under the main "Starting at" price, on every product page. */}
+          {description}
+
           {variantLabel && (
             <WoodSelector
               woods={woods}
@@ -561,8 +565,6 @@ export default function ProductConfigurator({
               <PurchaseAssurances showConversion={showConversion} conversionNote={conversionNote} />
             )}
           </section>
-
-          {description}
         </div>
       </div>
 
