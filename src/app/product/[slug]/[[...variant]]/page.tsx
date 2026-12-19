@@ -1,7 +1,15 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { getProductBySlug, getAllProductSlugs, getInventory } from '@/lib/content';
+import {
+  getProductBySlug,
+  getAllProductSlugs,
+  getInventory,
+  getPreviewDraftInventory,
+  getPreviewDraftBySlug,
+  isPreviewBuild,
+} from '@/lib/content';
+import { formatPriceApprox } from '@/lib/format';
 import { categoryToSlug } from '@/lib/categories';
 import {
   truncate,
@@ -129,12 +137,24 @@ export function generateStaticParams(): Params[] {
       params.push({ slug, variant });
     }
   }
+
+  if (isPreviewBuild()) {
+    const draftInventory = getPreviewDraftInventory();
+    const seen = new Set(slugs);
+    const draftSlugs = [...new Set(draftInventory.map(i => i.slug).filter((x): x is string => Boolean(x)).filter(x => !seen.has(x)))];
+    for (const slug of draftSlugs) {
+      const configurations = draftInventory.filter(i => i.slug === slug);
+      for (const variant of variantPathsFor(configurations)) {
+        params.push({ slug, variant });
+      }
+    }
+  }
   return params;
 }
 
 /** Shared resolution so metadata and the page cannot disagree about validity. */
 function load(slug: string, variant: string[] | undefined) {
-  const product = getProductBySlug(slug);
+  const product = getProductBySlug(slug) ?? (isPreviewBuild() ? getPreviewDraftBySlug(slug) : null);
   if (!product) return null;
   const resolved = resolveVariant(product.configurations, variant);
   if (!resolved) return null;
@@ -201,6 +221,7 @@ export async function generateMetadata({
   return {
     title: { absolute: `${title} | Heirloom Cribs & More` },
     description,
+    ...(primary.draft ? { robots: { index: false, follow: false } } : {}),
     alternates: { canonical },
     openGraph: {
       type: 'website',
@@ -307,6 +328,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
     skipHrefs: hasFirstRecsLinks(slug) ? new Set(GUIDE_LINKS.map(l => l.href)) : undefined,
   });
 
+  const isPreview = isPreviewBuild();
   const relatedProducts = (primary.related ?? []).slice(0, 4).map(r => ({
     slug: r.slug,
     productName: r.productName,
@@ -314,6 +336,10 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
     minPrice: r.price,
     defaultImage: r.image,
   }));
+  const liveRelatedSlugs = new Set(relatedProducts.map(r => r.slug));
+  const packageRelated = (primary.packageRelated ?? []).filter(
+    r => !r.slug || !liveRelatedSlugs.has(r.slug)
+  );
 
   return (
     <div className="container product-page">
@@ -339,7 +365,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
       />
 
       {/* Dev data only: a draft has no row in any production artifact. */}
-      {primary.draft && <DraftMarker slug={slug} />}
+      {primary.draft && <DraftMarker slug={slug} isPreview={isPreview} />}
 
       <nav aria-label="Breadcrumb" className="breadcrumb">
         <ol>
@@ -385,6 +411,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
         }
         initialWood={resolved.wood ?? data.config.wood}
         initialStain={resolved.stain}
+        isPreview={isPreview}
       />
 
       {summary && (
@@ -409,12 +436,45 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
         undo that. VisibleProductGrid is the thin client shell that applies
         the PostHog de-listing filter and nothing else.
       */}
-      {relatedProducts.length > 0 && (
+      {(relatedProducts.length > 0 || packageRelated.length > 0) && (
         <section className="product-bottom product-related" aria-labelledby="complete-the-set">
           <h2 id="complete-the-set" className="label-caps product-bottom-head">
             Complete the set
           </h2>
-          <VisibleProductGrid products={relatedProducts} />
+          {relatedProducts.length > 0 && <VisibleProductGrid products={relatedProducts} />}
+          {packageRelated.length > 0 && (
+            <div className="featured-grid package-related-grid">
+              {packageRelated.map(item => (
+                <article
+                  key={item.sku || item.name}
+                  className="featured-card package-related-card"
+                >
+                  <div className="featured-card-img">
+                    {item.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element -- package preview thumbnail.
+                      <img src={item.image} alt={item.name} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                    ) : isPreview ? (
+                      <span className="package-related-pending">Photo pending</span>
+                    ) : (
+                      <span className="material-symbols-outlined product-card-placeholder" aria-hidden="true">
+                        crib
+                      </span>
+                    )}
+                  </div>
+                  <div className="featured-card-body">
+                    <span className="product-card-category">{item.category || 'Collection piece'}</span>
+                    <h3>{item.name}</h3>
+                    <p className="price">
+                      Starting at {formatPriceApprox(item.price)}
+                      {isPreview && item.priceFlag ? (
+                        <span className="price-flag-badge price-flag-badge--sm">{item.priceFlag}</span>
+                      ) : null}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
         </section>
       )}
 
