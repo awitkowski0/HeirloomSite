@@ -294,22 +294,7 @@
   "imageCaptions": {},
   "woodTypes": [
     {
-      "name": "Wormy maple"
-    },
-    {
-      "name": "Oak"
-    },
-    {
-      "name": "Cherry"
-    },
-    {
       "name": "Brown Maple"
-    },
-    {
-      "name": "Maple"
-    },
-    {
-      "name": "Hickory"
     }
   ]
 }
