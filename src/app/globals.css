@@ -3317,7 +3317,10 @@ a.product-inline-link:focus-visible {
   padding: 0 0 6px;
   border: 0;
   border-radius: 0;
-  background: transparent;
+  /* CoS ask-bscxl2: a thumbnail that is not current has opacity below 1, which
+     isolates it, so its image multiplies against this background instead of the
+     page. Paper (#f7f2e7) here makes the white photo plate blend to the page color. */
+  background: var(--paper);
   cursor: pointer;
   opacity: 0.6;
   transition: opacity 160ms ease;
