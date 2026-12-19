@@ -11,7 +11,10 @@
   "slug": "willow-crib",
   "title": "Willow Crib",
   "metaDescription": "The Willow Crib from Old Town Oak is sold as the crib alone, in Brown Maple with ten finishes.",
-  "bundle": [],
+  "bundle": [
+    "toddler-conversion-rail",
+    "full-bed-rail-kit"
+  ],
   "related": [],
   "includes": [],
   "collection": "Willow",
@@ -300,22 +303,11 @@
   },
   "woodTypes": [
     {
-      "name": "Wormy maple"
-    },
-    {
-      "name": "Oak"
-    },
-    {
-      "name": "Cherry"
-    },
-    {
       "name": "Brown Maple"
-    },
-    {
-      "name": "Maple"
-    },
-    {
-      "name": "Hickory"
     }
-  ]
+  ],
+  "bundlePriceOverrides": {
+    "toddler-conversion-rail": 145,
+    "full-bed-rail-kit": 347
+  }
 }
