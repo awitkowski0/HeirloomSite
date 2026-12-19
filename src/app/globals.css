@@ -6152,3 +6152,55 @@ a.product-inline-link:focus-visible {
   text-transform: uppercase;
   color: var(--on-surface-variant);
 }
+
+/* Package option rows (product-load support). Scoped to .package-option-row, which
+   only renders when a product has packageOptions, so live products are unchanged.
+   Rows without a thumbnail drop the thumbnail column instead of letting the name
+   fall into it. On phones the price moves under the name so neither is squeezed. */
+.package-option-row {
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+}
+.package-option-row--thumb {
+  grid-template-columns: 20px 48px minmax(0, 1fr) auto;
+}
+.package-option-row > .bundle-check {
+  grid-column: 1;
+  margin: 0;
+}
+.package-option-row > .bundle-name {
+  grid-column: 2;
+  overflow-wrap: anywhere;
+}
+.package-option-row > .bundle-price {
+  grid-column: 3;
+}
+.package-option-row--thumb > .bundle-name {
+  grid-column: 3;
+}
+.package-option-row--thumb > .bundle-price {
+  grid-column: 4;
+}
+@media (max-width: 767px) {
+  .package-option-row {
+    grid-template-columns: 22px minmax(0, 1fr);
+    row-gap: 4px;
+  }
+  .package-option-row--thumb {
+    grid-template-columns: 22px 40px minmax(0, 1fr);
+  }
+  .package-option-row > .bundle-name {
+    grid-column: 2;
+  }
+  .package-option-row > .bundle-price {
+    grid-column: 2;
+    grid-row: 2;
+    white-space: normal;
+  }
+  .package-option-row--thumb > .bundle-name {
+    grid-column: 3;
+  }
+  .package-option-row--thumb > .bundle-price {
+    grid-column: 3;
+    grid-row: 2;
+  }
+}

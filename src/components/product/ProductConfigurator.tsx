@@ -6,6 +6,7 @@ import { useCart } from '@/context/useCart';
 import { cartItemId } from '@/context/CartContext';
 import ProductGallery, { type FeedItem } from './ProductGallery';
 import WoodSelector from './WoodSelector';
+import WoodTypeSelector from './WoodTypeSelector';
 import StainSelector from './StainSelector';
 import CartPopup from './CartPopup';
 import InvoiceModelNote from '@/components/checkout/InvoiceModelNote';
@@ -173,6 +174,8 @@ export default function ProductConfigurator({
   }, [configurations, woods, userWood, userStain]);
 
   const currentConfig = configurations.find(c => c.wood === selection.wood) ?? configurations[0];
+  // A draft with no price (0 or null) never shows $0.00.
+  const pricePending = Boolean(currentConfig?.draft) && !(Number(currentConfig?.basePrice) > 0);
   const currentStain = currentConfig?.stains.find(s => s.name === selection.stain);
 
   const galleryImages = useMemo(() => {
@@ -389,6 +392,7 @@ export default function ProductConfigurator({
   const addToCartLabel = addToCartButtonLabel({
     stainSelected: Boolean(selection.stain),
     listedPrice: totalPrice,
+    pricePending,
     selectedAddOnCount: selectedBundleItems.length,
     cartTotal,
   });
@@ -457,6 +461,10 @@ export default function ProductConfigurator({
               belongs here too rather than only a column away. */}
           {hasBundle && <div className="bundle-cta">{addToCartButton}</div>}
 
+          {currentConfig.woodTypes && currentConfig.woodTypes.length > 0 && (
+            <WoodTypeSelector woodTypes={currentConfig.woodTypes} />
+          )}
+
           {currentConfig.packageOptions && currentConfig.packageOptions.length > 0 && (
             <PackageOptionsSection
               options={currentConfig.packageOptions}
@@ -477,14 +485,18 @@ export default function ProductConfigurator({
           <section className="pricing-section">
             <div className="price-row">
               <span className="label-caps price-starting-at">Starting at</span>
-              <span className="headline-lg price-current">{formatPrice(totalPrice)}</span>
-              {isPreview && currentConfig.priceFlag ? (
-                <span className="price-flag-badge">{currentConfig.priceFlag}</span>
+              {pricePending ? (
+                <span className="headline-lg price-current price-pending">Price pending</span>
+              ) : (
+                <span className="headline-lg price-current">{formatPrice(totalPrice)}</span>
+              )}
+              {isPreview && (currentConfig.priceFlag || pricePending) ? (
+                <span className="price-flag-badge">{currentConfig.priceFlag || 'UNAPPROVED'}</span>
               ) : null}
             </div>
             <p role="status" aria-live="polite" className="visually-hidden">
               {selection.stain
-                ? `Selected: ${formatVariant(selection.wood, selection.stain)}. Starting at ${formatPrice(totalPrice)}.`
+                ? `Selected: ${formatVariant(selection.wood, selection.stain)}. ${pricePending ? 'Price pending.' : `Starting at ${formatPrice(totalPrice)}.`}`
                 : ''}
             </p>
           </section>

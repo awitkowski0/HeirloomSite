@@ -22,6 +22,11 @@ export interface ImageSlot {
   pending: boolean;
 }
 
+export interface WoodTypeOption {
+  name: string;
+  swatch?: string | null;
+}
+
 export interface PackageOption {
   id: string;
   name: string;
@@ -30,6 +35,8 @@ export interface PackageOption {
   price: number;
   priceFlag?: string | null;
   enabled?: boolean;
+  image?: string | null;
+  alt?: string | null;
 }
 
 export interface PackageRelatedItem {
@@ -40,6 +47,7 @@ export interface PackageRelatedItem {
   price: number;
   priceFlag?: string | null;
   image?: string | null;
+  alt?: string | null;
 }
 
 /** A product referenced by another product's `bundle` or `related`. */
@@ -141,6 +149,8 @@ export interface InventoryItem {
   imageSlots?: ImageSlot[];
   imageCaptions?: Record<string, string>;
   packageOptions?: PackageOption[];
+  /** Optional wood types offered alongside the finish axis (product-load). Text chips until a swatch exists. */
+  woodTypes?: WoodTypeOption[];
   packageRelated?: PackageRelatedItem[];
   stains: Stain[];
 }
