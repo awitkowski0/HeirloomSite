@@ -22,6 +22,11 @@ export interface ImageSlot {
   pending: boolean;
 }
 
+export interface WoodTypeOption {
+  name: string;
+  swatch?: string | null;
+}
+
 export interface PackageOption {
   id: string;
   name: string;
@@ -144,6 +149,8 @@ export interface InventoryItem {
   imageSlots?: ImageSlot[];
   imageCaptions?: Record<string, string>;
   packageOptions?: PackageOption[];
+  /** Optional wood types offered alongside the finish axis (product-load). Text chips until a swatch exists. */
+  woodTypes?: WoodTypeOption[];
   packageRelated?: PackageRelatedItem[];
   stains: Stain[];
 }

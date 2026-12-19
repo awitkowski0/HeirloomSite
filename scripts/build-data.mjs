@@ -191,6 +191,15 @@ function buildProductLoadFields(meta, dir, imageBase) {
   if (Object.keys(captions).length > 0) {
     extra.imageCaptions = captions;
   }
+  if (Array.isArray(meta.woodTypes) && meta.woodTypes.length > 0) {
+    extra.woodTypes = meta.woodTypes
+      .map(w => (typeof w === "string" ? { name: w } : w))
+      .filter(w => w && typeof w.name === "string" && w.name.trim())
+      .map(w => ({
+        name: w.name.trim(),
+        swatch: typeof w.swatch === "string" && w.swatch.trim() ? resolveProductAsset(imageBase, w.swatch.trim()) : null,
+      }));
+  }
   if (Array.isArray(meta.packageOptions) && meta.packageOptions.length > 0) {
     extra.packageOptions = meta.packageOptions
       .filter(o => o && o.enabled !== false)

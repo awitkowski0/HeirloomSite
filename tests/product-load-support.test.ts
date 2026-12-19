@@ -169,3 +169,37 @@ test('production excludes drafts and preview puts drafts only in draft-inventory
     execFileSync('node', ['scripts/build-data.mjs'], { cwd: ROOT, stdio: 'pipe' });
   }
 });
+
+test('woodTypes from product data reach preview draft rows, with swatch paths resolved', () => {
+  const dir = join(PRODUCTS, '__test-product-load-support-woods');
+  const slug = 'test-load-support-woods';
+  try {
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, 'product.json'), JSON.stringify({
+      productName: 'Test Load Woods', category: 'Dressers', draft: true, variantType: 'finish',
+      description: 'Test draft with wood types.', extendedDescription: null, tags: [], addons: [],
+      defaultVariant: 'Natural', slug, title: 'Test Load Woods', metaDescription: 'Test draft with wood types.',
+      related: [], collection: null,
+      woodTypes: ['Wormy maple', { name: 'Oak', swatch: null }, { name: 'Cherry' }],
+    }, null, 2));
+    writeFileSync(join(dir, 'variants.json'), JSON.stringify([
+      { variant: 'Natural', label: 'Natural', stains: ['Natural'], basePrice: 1000, sku: 'TST-01', dimensions: null, weight: null },
+    ], null, 2));
+    writeFileSync(join(dir, 'media.json'), JSON.stringify({}, null, 2));
+    execFileSync('node', ['scripts/build-data.mjs'], {
+      cwd: ROOT,
+      env: { ...process.env, VERCEL_ENV: 'preview', VERCEL: '1', NODE_ENV: 'production' },
+      stdio: 'pipe',
+    });
+    const drafts = JSON.parse(readFileSync(join(ROOT, 'public/data/draft-inventory.json'), 'utf8'));
+    const row = drafts.find((i: { slug?: string }) => i.slug === slug);
+    assert.ok(row, 'draft present on preview');
+    assert.deepEqual(row.woodTypes.map((w: { name: string }) => w.name), ['Wormy maple', 'Oak', 'Cherry']);
+    assert.equal(row.woodTypes[1].swatch, null);
+    const inv = JSON.parse(readFileSync(join(ROOT, 'public/data/inventory.json'), 'utf8'));
+    assert.equal(inv.some((i: { woodTypes?: unknown }) => i.woodTypes !== undefined), false, 'live products gain no woodTypes');
+  } finally {
+    if (existsSync(dir)) rmSync(dir, { recursive: true, force: true });
+    execFileSync('node', ['scripts/build-data.mjs'], { cwd: ROOT, stdio: 'pipe' });
+  }
+});

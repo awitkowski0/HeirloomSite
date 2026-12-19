@@ -131,6 +131,7 @@ export function photosFor(meta, media, key, isDefault) {
 export function unusedPhotos(dir, meta, media) {
   const used = new Set([
     ...Object.values(media || {}).flat(),
+    ...(meta.woodTypes || []).map(w => w && typeof w === "object" ? w.swatch : null).filter(f => typeof f === "string" && !f.startsWith("/")),
     ...Object.values(meta.swatches || {}).filter(f => typeof f === "string" && !f.startsWith("/")),
     ...(meta.imageSlots || []).map(sl => sl && sl.filename).filter(f => typeof f === "string" && !f.startsWith("/")),
     ...[...(meta.packageOptions || []), ...(meta.packageRelated || [])].map(o => o && o.image).filter(f => typeof f === "string" && !f.startsWith("/")),
