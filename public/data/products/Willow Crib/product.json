@@ -13,7 +13,10 @@
   "metaDescription": "The Willow Crib from Old Town Oak is sold as the crib alone, in Brown Maple with ten finishes.",
   "bundle": [
     "toddler-conversion-rail",
-    "full-bed-rail-kit"
+    "full-bed-rail-kit",
+    "newport-34-guard-rail",
+    "newport-full-guard-rail",
+    "crib-mattress"
   ],
   "related": [],
   "includes": [],
@@ -308,6 +311,15 @@
   ],
   "bundlePriceOverrides": {
     "toddler-conversion-rail": 145,
-    "full-bed-rail-kit": 347
-  }
+    "full-bed-rail-kit": 347,
+    "newport-34-guard-rail": 290,
+    "newport-full-guard-rail": 282
+  },
+  "bundleOptional": [
+    "newport-34-guard-rail",
+    "newport-full-guard-rail"
+  ],
+  "bundleUnchecked": [
+    "newport-full-guard-rail"
+  ]
 }
