@@ -152,67 +152,6 @@ const inventory = [];
 const previewDraftInventory = [];
 const productIndex = [];
 
-function resolveProductAsset(imageBase, file) {
-  if (!file || typeof file !== "string") return null;
-  return file.startsWith("/") ? file : imageBase + file;
-}
-
-function buildProductLoadFields(meta, dir, imageBase) {
-  const extra = {};
-  if (typeof meta.priceFlag === "string" && meta.priceFlag.trim()) {
-    extra.priceFlag = meta.priceFlag.trim();
-  }
-  const captions = {};
-  if (meta.imageCaptions && typeof meta.imageCaptions === "object" && !Array.isArray(meta.imageCaptions)) {
-    for (const [k, v] of Object.entries(meta.imageCaptions)) {
-      if (typeof v === "string" && v.trim()) {
-        const key = resolveProductAsset(imageBase, k);
-        if (key) captions[key] = v.trim();
-      }
-    }
-  }
-  if (Array.isArray(meta.imageSlots) && meta.imageSlots.length > 0) {
-    extra.imageSlots = meta.imageSlots.map(sl => {
-      const fn = sl && typeof sl.filename === "string" && sl.filename.trim() ? sl.filename.trim() : null;
-      const present = fn ? (fn.startsWith("/") || existsSync(join(dir, fn))) : false;
-      const url = present && fn ? resolveProductAsset(imageBase, fn) : null;
-      const cap = sl && typeof sl.caption === "string" && sl.caption.trim() ? sl.caption.trim() : null;
-      if (url && cap && !captions[url]) captions[url] = cap;
-      return {
-        slot: String(sl?.slot || ""),
-        filename: fn,
-        url,
-        alt: sl && typeof sl.alt === "string" && sl.alt.trim() ? sl.alt.trim() : null,
-        caption: cap,
-        pending: !present,
-      };
-    });
-  }
-  if (Object.keys(captions).length > 0) {
-    extra.imageCaptions = captions;
-  }
-  if (Array.isArray(meta.woodTypes) && meta.woodTypes.length > 0) {
-    extra.woodTypes = meta.woodTypes
-      .map(w => (typeof w === "string" ? { name: w } : w))
-      .filter(w => w && typeof w.name === "string" && w.name.trim())
-      .map(w => ({
-        name: w.name.trim(),
-        swatch: typeof w.swatch === "string" && w.swatch.trim() ? resolveProductAsset(imageBase, w.swatch.trim()) : null,
-      }));
-  }
-  if (Array.isArray(meta.packageOptions) && meta.packageOptions.length > 0) {
-    extra.packageOptions = meta.packageOptions
-      .filter(o => o && o.enabled !== false)
-      .map(o => (o.image ? { ...o, image: resolveProductAsset(imageBase, o.image) } : o));
-  }
-  if (Array.isArray(meta.packageRelated) && meta.packageRelated.length > 0) {
-    extra.packageRelated = meta.packageRelated.map(r => ({
-      ...r,
-      image: r?.image ? resolveProductAsset(imageBase, r.image) : null,
-    }));
-  }
-  return extra;
-}
 const allImages = [];
 const declaredRelations = [];
 
@@ -342,15 +281,11 @@ for (const dirName of productDirs) {
       const firstImage = images[0] ? imageBase + images[0] : null;
       const gallery = images.slice(1).map(url => ({ url: imageBase + url }));
 
-      const stainSwatch = meta.swatches && typeof meta.swatches[stainName] === "string"
-        ? resolveProductAsset(imageBase, meta.swatches[stainName])
-        : null;
       return {
         name: stainName,
         inStock: v.unavailable !== true && !unavailable.has(stainName),
         priceAddition: 0,
         image: firstImage,
-        ...(stainSwatch ? { swatch: stainSwatch } : {}),
         gallery: gallery.length > 0 ? gallery : undefined,
       };
     });
@@ -358,10 +293,6 @@ for (const dirName of productDirs) {
     const bp = v.basePrice || 0;
     if (bp < minPrice) minPrice = bp;
 
-    const variantSwatch = meta.swatches && typeof meta.swatches[v.variant] === "string"
-      ? resolveProductAsset(imageBase, meta.swatches[v.variant])
-      : null;
-    const loadFields = buildProductLoadFields(meta, dir, imageBase);
     (previewDraftOnly ? previewDraftInventory : inventory).push({
       productName,
       wood: v.variant,
@@ -390,15 +321,13 @@ for (const dirName of productDirs) {
       bundle: [],
       related: [],
       stains,
-      ...(variantSwatch ? { swatch: variantSwatch } : {}),
-      ...loadFields,
       // Only ever present in dev data or preview-only draft data.
       ...(isDraft ? { draft: true } : {}),
     });
   }
 
-  if (previewDraftOnly) continue;
-
+  // Preview-only drafts still declare their live relations (bundle, includes, related).
+  if (!previewDraftOnly) {
   const landingPhoto = photosFor(meta, media, landingKey, true)[0];
   const defaultImage = landingPhoto ? imageBase + landingPhoto : null;
 
@@ -418,6 +347,8 @@ for (const dirName of productDirs) {
    * built yet -- Addison Crib names crib-mattress, and directories are read in
    * whatever order the filesystem returns.
    */
+  }
+
   declaredRelations.push({
     dirName,
     slug: meta.slug || null,
@@ -428,6 +359,8 @@ for (const dirName of productDirs) {
     bundleOptional: meta.bundleOptional || [],
     bundleUnchecked: meta.bundleUnchecked || [],
   });
+
+  if (previewDraftOnly) continue;
 
   // Build the image index in this same pass. Previously this was a second loop
   // that re-read and re-parsed product.json from disk once per media entry
@@ -631,7 +564,7 @@ for (const declared of declaredRelations) {
   if (bundle.length > 0) bundleCount++;
   // Every inventory row for this product carries the same relations: they are
   // a property of the product, not of the wood or finish chosen.
-  for (const item of inventory) {
+  for (const item of [...inventory, ...previewDraftInventory]) {
     if (item.slug === declared.slug) {
       item.includes = includes;
       item.bundle = bundle;

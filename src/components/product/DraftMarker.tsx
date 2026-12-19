@@ -24,7 +24,7 @@ export default function DraftMarker({
       <span>
         {isPreview ? (
           <>
-            Shown on Vercel preview only; excluded from grids, sitemap, feed and production.
+            Shown on Vercel preview only; excluded from grids, sitemap, feed and production. Prices UNAPPROVED.
           </>
         ) : (
           <>
