@@ -17,94 +17,94 @@
   "collection": "Willow",
   "priceFlag": "UNAPPROVED",
   "swatches": {
-    "Natural": "oto-spectrum-natural-96.webp",
-    "Almond": "oto-spectrum-almond-96.webp",
-    "Asbury Brown": "oto-spectrum-asbury-brown-96.webp",
-    "Carbon": "oto-spectrum-carbon-96.webp",
-    "Earthtone": "oto-spectrum-earthtone-96.webp",
-    "Ebony": "oto-spectrum-ebony-96.webp",
-    "Harvest": "oto-spectrum-harvest-96.webp",
-    "Manchester": "oto-spectrum-manchester-96.webp",
-    "Michaels Cherry": "oto-spectrum-michaels-cherry-96.webp",
-    "Sandstone": "oto-spectrum-sandstone-96.webp"
+    "Natural": "Spectrum-Finishing-Brown-Maple-PCL-Natural.webp",
+    "Almond": "Spectrum-Finishing-Brown-Maple-PCL-Almond-D22N11670.webp",
+    "Asbury Brown": "Spectrum-Finishing-Brown-Maple-PCL-Asbury-Brown-D22N11672.webp",
+    "Carbon": "Spectrum-Finishing-Brown-Maple-PCL-Carbon-D22N11676.webp",
+    "Earthtone": "Spectrum-Finishing-Brown-Maple-PCL-Earthtone-D22N11678.webp",
+    "Ebony": "Spectrum-Finishing-Brown-Maple-PCL-Ebony-D22K00585.webp",
+    "Harvest": "Spectrum-Finishing-Brown-Maple-PCL-Harvest-D22N12826.webp",
+    "Manchester": "Spectrum-Finishing-Brown-Maple-PCL-Manchester-D22N11686.webp",
+    "Michaels Cherry": "Spectrum-Finishing-Brown-Maple-PCL-Michaels-Cherry-D22R01217.webp",
+    "Sandstone": "Spectrum-Finishing-Brown-Maple-PCL-Sandstone-D22N08963.webp"
   },
   "imageSlots": [
     {
       "slot": "HERO-01",
       "filename": "willow-crib-01-hero.webp",
-      "alt": "Willow Crib (HERO-01)",
+      "alt": "Willow Crib, main image, in the Natural finish",
       "caption": null
     },
     {
       "slot": "ANGLE-02",
       "filename": "willow-crib-02-angle.webp",
-      "alt": "Willow Crib (ANGLE-02)",
+      "alt": "Willow Crib, angle view (ANGLE-02)",
       "caption": null
     },
     {
       "slot": "ANGLE-03",
       "filename": "willow-crib-03-angle.webp",
-      "alt": "Willow Crib (ANGLE-03)",
+      "alt": "Willow Crib, angle view (ANGLE-03)",
       "caption": null
     },
     {
       "slot": "DETAIL-05",
       "filename": "willow-crib-04-detail.webp",
-      "alt": "Willow Crib (DETAIL-05)",
+      "alt": "Willow Crib, detail view (DETAIL-05)",
       "caption": null
     },
     {
       "slot": "DETAIL-06",
       "filename": "willow-crib-05-detail.webp",
-      "alt": "Willow Crib (DETAIL-06)",
+      "alt": "Willow Crib, detail view (DETAIL-06)",
       "caption": null
     },
     {
       "slot": "LIFESTYLE-09",
       "filename": "willow-crib-06-lifestyle.webp",
-      "alt": "Willow Crib (LIFESTYLE-09)",
-      "caption": null
+      "alt": "Willow Crib in a nursery room setting",
+      "caption": "Pictured with Willow 6 Drawer Dresser, sold separately"
     },
     {
       "slot": "LIFESTYLE-10",
       "filename": "willow-crib-07-lifestyle.webp",
-      "alt": "Willow Crib (LIFESTYLE-10)",
-      "caption": null
+      "alt": "Willow Crib in a nursery room setting, wider view",
+      "caption": "Pictured with Willow 6 Drawer Dresser, sold separately"
     },
     {
       "slot": "SCALE-12",
       "filename": "willow-crib-08-scale.webp",
-      "alt": "Willow Crib (SCALE-12)",
+      "alt": "Willow Crib, scale view (SCALE-12)",
       "caption": null
     },
     {
       "slot": "STAGE-13",
       "filename": "willow-crib-09-stage.webp",
-      "alt": "Willow Crib (STAGE-13)",
+      "alt": "Willow Crib, stage view (STAGE-13)",
       "caption": null
     },
     {
       "slot": "STAGE-14",
       "filename": "willow-crib-10-stage.webp",
-      "alt": "Willow Crib (STAGE-14)",
+      "alt": "Willow Crib, stage view (STAGE-14)",
       "caption": null
     },
     {
       "slot": "JOINT-01",
       "filename": "willow-crib-11-joint.webp",
-      "alt": "Willow Crib (JOINT-01)",
+      "alt": "Willow Crib, joint view (JOINT-01)",
       "caption": null
     },
     {
       "slot": "HARDWARE-03",
       "filename": "willow-crib-12-hardware.webp",
-      "alt": "Willow Crib (HARDWARE-03)",
+      "alt": "Willow Crib, hardware view (HARDWARE-03)",
       "caption": null
     },
     {
       "slot": "FRAME-04",
       "filename": "willow-crib-13-frame.webp",
-      "alt": "Willow Crib (FRAME-04)",
+      "alt": "Willow Crib, frame view (FRAME-04)",
       "caption": null
     }
   ],
@@ -198,7 +198,7 @@
       "category": "Nightstands",
       "price": 1108,
       "priceFlag": "UNAPPROVED",
-      "image": null
+      "image": "willow-3-drawer-nightstand-01-stain-natural.webp"
     },
     {
       "name": "Willow 6 Drawer Dresser",
@@ -206,7 +206,7 @@
       "category": "Dressers",
       "price": 2097,
       "priceFlag": "UNAPPROVED",
-      "image": null
+      "image": "willow-6-drawer-dresser-01-stain-natural.webp"
     },
     {
       "name": "Willow 7 Drawer Dresser",
@@ -214,7 +214,7 @@
       "category": "Dressers",
       "price": 2226,
       "priceFlag": "UNAPPROVED",
-      "image": null
+      "image": "willow-7-drawer-dresser-01-hero.webp"
     },
     {
       "name": "Willow Chest",
@@ -222,7 +222,11 @@
       "category": "Dressers",
       "price": 2145,
       "priceFlag": "UNAPPROVED",
-      "image": null
+      "image": "willow-chest-01-stain-natural.webp"
     }
-  ]
+  ],
+  "imageCaptions": {
+    "willow-crib-06-lifestyle.webp": "Pictured with Willow 6 Drawer Dresser, sold separately",
+    "willow-crib-07-lifestyle.webp": "Pictured with Willow 6 Drawer Dresser, sold separately"
+  }
 }
