@@ -14,5 +14,215 @@
   "bundle": [],
   "related": [],
   "includes": [],
-  "collection": "Willow"
+  "collection": "Willow",
+  "priceFlag": "UNAPPROVED",
+  "swatches": {
+    "Natural": "oto-spectrum-natural-96.webp",
+    "Almond": "oto-spectrum-almond-96.webp",
+    "Asbury Brown": "oto-spectrum-asbury-brown-96.webp",
+    "Carbon": "oto-spectrum-carbon-96.webp",
+    "Earthtone": "oto-spectrum-earthtone-96.webp",
+    "Ebony": "oto-spectrum-ebony-96.webp",
+    "Harvest": "oto-spectrum-harvest-96.webp",
+    "Manchester": "oto-spectrum-manchester-96.webp",
+    "Michaels Cherry": "oto-spectrum-michaels-cherry-96.webp",
+    "Sandstone": "oto-spectrum-sandstone-96.webp"
+  },
+  "imageSlots": [
+    {
+      "slot": "HERO-01",
+      "filename": "willow-crib-01-hero.webp",
+      "alt": "Willow Crib (HERO-01)",
+      "caption": null
+    },
+    {
+      "slot": "ANGLE-02",
+      "filename": "willow-crib-02-angle.webp",
+      "alt": "Willow Crib (ANGLE-02)",
+      "caption": null
+    },
+    {
+      "slot": "ANGLE-03",
+      "filename": "willow-crib-03-angle.webp",
+      "alt": "Willow Crib (ANGLE-03)",
+      "caption": null
+    },
+    {
+      "slot": "DETAIL-05",
+      "filename": "willow-crib-04-detail.webp",
+      "alt": "Willow Crib (DETAIL-05)",
+      "caption": null
+    },
+    {
+      "slot": "DETAIL-06",
+      "filename": "willow-crib-05-detail.webp",
+      "alt": "Willow Crib (DETAIL-06)",
+      "caption": null
+    },
+    {
+      "slot": "LIFESTYLE-09",
+      "filename": "willow-crib-06-lifestyle.webp",
+      "alt": "Willow Crib (LIFESTYLE-09)",
+      "caption": null
+    },
+    {
+      "slot": "LIFESTYLE-10",
+      "filename": "willow-crib-07-lifestyle.webp",
+      "alt": "Willow Crib (LIFESTYLE-10)",
+      "caption": null
+    },
+    {
+      "slot": "SCALE-12",
+      "filename": "willow-crib-08-scale.webp",
+      "alt": "Willow Crib (SCALE-12)",
+      "caption": null
+    },
+    {
+      "slot": "STAGE-13",
+      "filename": "willow-crib-09-stage.webp",
+      "alt": "Willow Crib (STAGE-13)",
+      "caption": null
+    },
+    {
+      "slot": "STAGE-14",
+      "filename": "willow-crib-10-stage.webp",
+      "alt": "Willow Crib (STAGE-14)",
+      "caption": null
+    },
+    {
+      "slot": "JOINT-01",
+      "filename": "willow-crib-11-joint.webp",
+      "alt": "Willow Crib (JOINT-01)",
+      "caption": null
+    },
+    {
+      "slot": "HARDWARE-03",
+      "filename": "willow-crib-12-hardware.webp",
+      "alt": "Willow Crib (HARDWARE-03)",
+      "caption": null
+    },
+    {
+      "slot": "FRAME-04",
+      "filename": "willow-crib-13-frame.webp",
+      "alt": "Willow Crib (FRAME-04)",
+      "caption": null
+    }
+  ],
+  "packageOptions": [
+    {
+      "id": "oto-1603",
+      "name": "Willow 3 Drawer Nightstand",
+      "sku": "OTO-1603",
+      "kind": "set-piece",
+      "price": 1108,
+      "priceFlag": "UNAPPROVED",
+      "enabled": true
+    },
+    {
+      "id": "oto-1606",
+      "name": "Willow 6 Drawer Dresser",
+      "sku": "OTO-1606",
+      "kind": "set-piece",
+      "price": 2097,
+      "priceFlag": "UNAPPROVED",
+      "enabled": true
+    },
+    {
+      "id": "oto-1607",
+      "name": "Willow 7 Drawer Dresser",
+      "sku": "OTO-1607",
+      "kind": "set-piece",
+      "price": 2226,
+      "priceFlag": "UNAPPROVED",
+      "enabled": true
+    },
+    {
+      "id": "oto-1610",
+      "name": "Willow Chest",
+      "sku": "OTO-1610",
+      "kind": "set-piece",
+      "price": 2145,
+      "priceFlag": "UNAPPROVED",
+      "enabled": true
+    },
+    {
+      "id": "OTO-1625",
+      "name": "Willow Box Top",
+      "sku": "OTO-1625",
+      "kind": "add-on",
+      "price": 306,
+      "priceFlag": "UNAPPROVED",
+      "enabled": true
+    },
+    {
+      "id": "OTO-1601A",
+      "name": "Optional Toddler Conversion Rail",
+      "sku": "OTO-1601A",
+      "kind": "add-on",
+      "price": 145,
+      "priceFlag": "UNAPPROVED",
+      "enabled": true
+    },
+    {
+      "id": "OTO-1601B",
+      "name": "Double Bed Rail",
+      "sku": "OTO-1601B",
+      "kind": "add-on",
+      "price": 347,
+      "priceFlag": "UNAPPROVED",
+      "enabled": true
+    },
+    {
+      "id": "OTO-1675",
+      "name": "3/4 Guard Rail",
+      "sku": "OTO-1675",
+      "kind": "add-on",
+      "price": 290,
+      "priceFlag": "UNAPPROVED",
+      "enabled": true
+    },
+    {
+      "id": "OTO-1690",
+      "name": "Guard Rail",
+      "sku": "OTO-1690",
+      "kind": "add-on",
+      "price": 282,
+      "priceFlag": "UNAPPROVED",
+      "enabled": true
+    }
+  ],
+  "packageRelated": [
+    {
+      "name": "Willow 3 Drawer Nightstand",
+      "sku": "OTO-1603",
+      "category": "Nightstands",
+      "price": 1108,
+      "priceFlag": "UNAPPROVED",
+      "image": null
+    },
+    {
+      "name": "Willow 6 Drawer Dresser",
+      "sku": "OTO-1606",
+      "category": "Dressers",
+      "price": 2097,
+      "priceFlag": "UNAPPROVED",
+      "image": null
+    },
+    {
+      "name": "Willow 7 Drawer Dresser",
+      "sku": "OTO-1607",
+      "category": "Dressers",
+      "price": 2226,
+      "priceFlag": "UNAPPROVED",
+      "image": null
+    },
+    {
+      "name": "Willow Chest",
+      "sku": "OTO-1610",
+      "category": "Dressers",
+      "price": 2145,
+      "priceFlag": "UNAPPROVED",
+      "image": null
+    }
+  ]
 }
