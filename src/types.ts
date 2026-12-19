@@ -9,7 +9,37 @@ export interface Stain {
   inStock: boolean;
   priceAddition: number;
   image?: string;
+  swatch?: string;
   gallery?: StainGalleryItem[];
+}
+
+export interface ImageSlot {
+  slot: string;
+  filename?: string | null;
+  url: string | null;
+  alt?: string | null;
+  caption?: string | null;
+  pending: boolean;
+}
+
+export interface PackageOption {
+  id: string;
+  name: string;
+  sku?: string | null;
+  kind: 'set-piece' | 'add-on';
+  price: number;
+  priceFlag?: string | null;
+  enabled?: boolean;
+}
+
+export interface PackageRelatedItem {
+  name: string;
+  sku?: string | null;
+  slug?: string | null;
+  category?: string | null;
+  price: number;
+  priceFlag?: string | null;
+  image?: string | null;
 }
 
 /** A product referenced by another product's `bundle` or `related`. */
@@ -106,6 +136,12 @@ export interface InventoryItem {
    * docs/product-pages.md.
    */
   draft?: true;
+  swatch?: string;
+  priceFlag?: string;
+  imageSlots?: ImageSlot[];
+  imageCaptions?: Record<string, string>;
+  packageOptions?: PackageOption[];
+  packageRelated?: PackageRelatedItem[];
   stains: Stain[];
 }
 
