@@ -94,7 +94,10 @@ export function productFactLines(
   else if (code === 'FQP') lines.push({ label: 'Lead time', text: FACT_LEAD_TIME_FQP });
 
   const material = itemMaterial(config);
-  if (material) lines.push({ label: 'Wood', text: material });
+  /* Product-load drafts that list several wood types must not state one fixed wood. */
+  const woodChoices = config.woodTypes?.length ?? 0;
+  if (woodChoices > 1) lines.push({ label: 'Wood', text: `${woodChoices} wood choices, see options` });
+  else if (material) lines.push({ label: 'Wood', text: material });
 
   const finishes = finishesForFactBlock(variantType, product.configurations);
   if (finishes) {
