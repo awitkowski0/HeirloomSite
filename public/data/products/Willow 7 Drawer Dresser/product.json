@@ -3,14 +3,14 @@
   "category": "Dressers",
   "draft": true,
   "variantType": "finish",
-  "description": "The Willow 7 Drawer Dresser from Old Town Oak has seven drawers for clothing, bedding and nursery essentials.\n\nIts clean lines give the nursery a calm, settled look.\n\nIf you would like help choosing a finish, confirming timing, or picturing how this piece fits your nursery plans, use Get Personal Assistance. We reply the same or next business day so you can decide with full information, at your own pace.",
+  "description": "The Willow 7 Drawer Dresser from Old Town Oak is sold as the dresser alone. It is available in Wormy maple, Oak, Cherry, Brown Maple, Maple and Hickory, with a choice of ten finishes: Natural, Almond, Asbury Brown, Carbon, Earthtone, Ebony, Harvest, Manchester, Michaels Cherry and Sandstone. The Willow Box Top is available as an add-on, sold separately.\n\nIf you would like help choosing a finish, confirming timing, or picturing how this piece fits your nursery plans, use Get Personal Assistance. We reply the same or next business day so you can decide with full information, at your own pace.",
   "extendedDescription": null,
   "tags": [],
   "addons": [],
   "defaultVariant": "Natural",
   "slug": "willow-7-drawer-dresser",
   "title": "Willow 7 Drawer Dresser",
-  "metaDescription": "The Willow 7 Drawer Dresser from Old Town Oak has seven drawers for clothing, bedding and nursery essentials.",
+  "metaDescription": "The Willow 7 Drawer Dresser from Old Town Oak is sold as the dresser alone, in six wood choices and ten finishes.",
   "related": [],
   "collection": "Willow",
   "priceFlag": "UNAPPROVED",
@@ -60,14 +60,14 @@
     {
       "slot": "LIFESTYLE-09",
       "filename": "willow-7-drawer-dresser-06-lifestyle.webp",
-      "alt": "Willow 7 Drawer Dresser in a nursery room setting with the Willow Crib",
-      "caption": "Pictured with Willow Crib, sold separately"
+      "alt": "Willow 6 Drawer Dresser and Willow Crib in a nursery room setting",
+      "caption": "Pictured with the Willow 6 Drawer Dresser and the Willow Crib, sold separately"
     },
     {
       "slot": "LIFESTYLE-10",
       "filename": "willow-7-drawer-dresser-07-lifestyle.webp",
-      "alt": "Willow 7 Drawer Dresser in a nursery room setting beside the Willow Crib",
-      "caption": "Pictured with Willow Crib, sold separately"
+      "alt": "Willow 6 Drawer Dresser and Willow Crib in a nursery room setting, wider view",
+      "caption": "Pictured with the Willow 6 Drawer Dresser and the Willow Crib, sold separately"
     },
     {
       "slot": "SCALE-12",
@@ -192,7 +192,8 @@
       "priceFlag": "UNAPPROVED",
       "enabled": true,
       "image": "willow-6-drawer-dresser.webp",
-      "alt": "Willow 6 Drawer Dresser"
+      "alt": "Willow 6 Drawer Dresser pictured with the Willow Box Top, sold separately",
+      "caption": "Pictured with the Willow Box Top, sold separately"
     },
     {
       "id": "oto-1610",
@@ -216,7 +217,7 @@
     },
     {
       "id": "OTO-1601A",
-      "name": "Optional Toddler Conversion Rail",
+      "name": "Optional Toddler Conversion Rail for the Willow Crib",
       "sku": "OTO-1601A",
       "kind": "add-on",
       "price": 145,
@@ -225,7 +226,7 @@
     },
     {
       "id": "OTO-1601B",
-      "name": "Double Bed Rail",
+      "name": "Double Bed Rail for the Willow Crib",
       "sku": "OTO-1601B",
       "kind": "add-on",
       "price": 347,
@@ -234,7 +235,7 @@
     },
     {
       "id": "OTO-1675",
-      "name": "3/4 Guard Rail",
+      "name": "3/4 Guard Rail for the Willow Crib",
       "sku": "OTO-1675",
       "kind": "add-on",
       "price": 290,
@@ -243,7 +244,7 @@
     },
     {
       "id": "OTO-1690",
-      "name": "Guard Rail",
+      "name": "Guard Rail for the Willow Crib",
       "sku": "OTO-1690",
       "kind": "add-on",
       "price": 282,
@@ -277,7 +278,8 @@
       "price": 2097,
       "priceFlag": "UNAPPROVED",
       "image": "willow-6-drawer-dresser.webp",
-      "alt": "Willow 6 Drawer Dresser"
+      "alt": "Willow 6 Drawer Dresser pictured with the Willow Box Top, sold separately",
+      "caption": "Pictured with the Willow Box Top, sold separately"
     },
     {
       "name": "Willow Chest",
@@ -290,7 +292,7 @@
     }
   ],
   "imageCaptions": {
-    "willow-7-drawer-dresser-06-lifestyle.webp": "Pictured with Willow Crib, sold separately",
-    "willow-7-drawer-dresser-07-lifestyle.webp": "Pictured with Willow Crib, sold separately"
+    "willow-7-drawer-dresser-06-lifestyle.webp": "Pictured with the Willow 6 Drawer Dresser and the Willow Crib, sold separately",
+    "willow-7-drawer-dresser-07-lifestyle.webp": "Pictured with the Willow 6 Drawer Dresser and the Willow Crib, sold separately"
   }
 }
