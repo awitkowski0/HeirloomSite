@@ -12,5 +12,215 @@
   "title": "Willow 7 Drawer Dresser",
   "metaDescription": "The Willow 7 Drawer Dresser from Old Town Oak has seven drawers for clothing, bedding and nursery essentials.",
   "related": [],
-  "collection": "Willow"
+  "collection": "Willow",
+  "priceFlag": "UNAPPROVED",
+  "swatches": {
+    "Natural": "oto-spectrum-natural-96.webp",
+    "Almond": "oto-spectrum-almond-96.webp",
+    "Asbury Brown": "oto-spectrum-asbury-brown-96.webp",
+    "Carbon": "oto-spectrum-carbon-96.webp",
+    "Earthtone": "oto-spectrum-earthtone-96.webp",
+    "Ebony": "oto-spectrum-ebony-96.webp",
+    "Harvest": "oto-spectrum-harvest-96.webp",
+    "Manchester": "oto-spectrum-manchester-96.webp",
+    "Michaels Cherry": "oto-spectrum-michaels-cherry-96.webp",
+    "Sandstone": "oto-spectrum-sandstone-96.webp"
+  },
+  "imageSlots": [
+    {
+      "slot": "HERO-01",
+      "filename": "willow-7-drawer-dresser-01-hero.webp",
+      "alt": "Willow 7 Drawer Dresser (HERO-01)",
+      "caption": null
+    },
+    {
+      "slot": "ANGLE-02",
+      "filename": "willow-7-drawer-dresser-02-angle.webp",
+      "alt": "Willow 7 Drawer Dresser (ANGLE-02)",
+      "caption": null
+    },
+    {
+      "slot": "ANGLE-03",
+      "filename": "willow-7-drawer-dresser-03-angle.webp",
+      "alt": "Willow 7 Drawer Dresser (ANGLE-03)",
+      "caption": null
+    },
+    {
+      "slot": "DETAIL-05",
+      "filename": "willow-7-drawer-dresser-04-detail.webp",
+      "alt": "Willow 7 Drawer Dresser (DETAIL-05)",
+      "caption": null
+    },
+    {
+      "slot": "DETAIL-06",
+      "filename": "willow-7-drawer-dresser-05-detail.webp",
+      "alt": "Willow 7 Drawer Dresser (DETAIL-06)",
+      "caption": null
+    },
+    {
+      "slot": "LIFESTYLE-09",
+      "filename": "willow-7-drawer-dresser-06-lifestyle.webp",
+      "alt": "Willow 7 Drawer Dresser (LIFESTYLE-09)",
+      "caption": null
+    },
+    {
+      "slot": "LIFESTYLE-10",
+      "filename": "willow-7-drawer-dresser-07-lifestyle.webp",
+      "alt": "Willow 7 Drawer Dresser (LIFESTYLE-10)",
+      "caption": null
+    },
+    {
+      "slot": "SCALE-12",
+      "filename": "willow-7-drawer-dresser-08-scale.webp",
+      "alt": "Willow 7 Drawer Dresser (SCALE-12)",
+      "caption": null
+    },
+    {
+      "slot": "STAGE-13",
+      "filename": "willow-7-drawer-dresser-09-stage.webp",
+      "alt": "Willow 7 Drawer Dresser (STAGE-13)",
+      "caption": null
+    },
+    {
+      "slot": "STAGE-14",
+      "filename": "willow-7-drawer-dresser-10-stage.webp",
+      "alt": "Willow 7 Drawer Dresser (STAGE-14)",
+      "caption": null
+    },
+    {
+      "slot": "JOINT-01",
+      "filename": "willow-7-drawer-dresser-11-joint.webp",
+      "alt": "Willow 7 Drawer Dresser (JOINT-01)",
+      "caption": null
+    },
+    {
+      "slot": "HARDWARE-03",
+      "filename": "willow-7-drawer-dresser-12-hardware.webp",
+      "alt": "Willow 7 Drawer Dresser (HARDWARE-03)",
+      "caption": null
+    },
+    {
+      "slot": "FRAME-04",
+      "filename": "willow-7-drawer-dresser-13-frame.webp",
+      "alt": "Willow 7 Drawer Dresser (FRAME-04)",
+      "caption": null
+    }
+  ],
+  "packageOptions": [
+    {
+      "id": "oto-1601",
+      "name": "Willow Crib",
+      "sku": "OTO-1601",
+      "kind": "set-piece",
+      "price": 1700,
+      "priceFlag": "UNAPPROVED",
+      "enabled": true
+    },
+    {
+      "id": "oto-1603",
+      "name": "Willow 3 Drawer Nightstand",
+      "sku": "OTO-1603",
+      "kind": "set-piece",
+      "price": 1108,
+      "priceFlag": "UNAPPROVED",
+      "enabled": true
+    },
+    {
+      "id": "oto-1606",
+      "name": "Willow 6 Drawer Dresser",
+      "sku": "OTO-1606",
+      "kind": "set-piece",
+      "price": 2097,
+      "priceFlag": "UNAPPROVED",
+      "enabled": true
+    },
+    {
+      "id": "oto-1610",
+      "name": "Willow Chest",
+      "sku": "OTO-1610",
+      "kind": "set-piece",
+      "price": 2145,
+      "priceFlag": "UNAPPROVED",
+      "enabled": true
+    },
+    {
+      "id": "OTO-1625",
+      "name": "Willow Box Top",
+      "sku": "OTO-1625",
+      "kind": "add-on",
+      "price": 306,
+      "priceFlag": "UNAPPROVED",
+      "enabled": true
+    },
+    {
+      "id": "OTO-1601A",
+      "name": "Optional Toddler Conversion Rail",
+      "sku": "OTO-1601A",
+      "kind": "add-on",
+      "price": 145,
+      "priceFlag": "UNAPPROVED",
+      "enabled": true
+    },
+    {
+      "id": "OTO-1601B",
+      "name": "Double Bed Rail",
+      "sku": "OTO-1601B",
+      "kind": "add-on",
+      "price": 347,
+      "priceFlag": "UNAPPROVED",
+      "enabled": true
+    },
+    {
+      "id": "OTO-1675",
+      "name": "3/4 Guard Rail",
+      "sku": "OTO-1675",
+      "kind": "add-on",
+      "price": 290,
+      "priceFlag": "UNAPPROVED",
+      "enabled": true
+    },
+    {
+      "id": "OTO-1690",
+      "name": "Guard Rail",
+      "sku": "OTO-1690",
+      "kind": "add-on",
+      "price": 282,
+      "priceFlag": "UNAPPROVED",
+      "enabled": true
+    }
+  ],
+  "packageRelated": [
+    {
+      "name": "Willow Crib",
+      "sku": "OTO-1601",
+      "category": "Cribs",
+      "price": 1700,
+      "priceFlag": "UNAPPROVED",
+      "image": null
+    },
+    {
+      "name": "Willow 3 Drawer Nightstand",
+      "sku": "OTO-1603",
+      "category": "Nightstands",
+      "price": 1108,
+      "priceFlag": "UNAPPROVED",
+      "image": null
+    },
+    {
+      "name": "Willow 6 Drawer Dresser",
+      "sku": "OTO-1606",
+      "category": "Dressers",
+      "price": 2097,
+      "priceFlag": "UNAPPROVED",
+      "image": null
+    },
+    {
+      "name": "Willow Chest",
+      "sku": "OTO-1610",
+      "category": "Dressers",
+      "price": 2145,
+      "priceFlag": "UNAPPROVED",
+      "image": null
+    }
+  ]
 }
