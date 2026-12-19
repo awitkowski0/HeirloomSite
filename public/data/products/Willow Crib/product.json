@@ -170,7 +170,9 @@
       "kind": "set-piece",
       "price": 1108,
       "priceFlag": "UNAPPROVED",
-      "enabled": true
+      "enabled": true,
+      "image": "willow-3-drawer-nightstand.webp",
+      "alt": "Willow 3 Drawer Nightstand"
     },
     {
       "id": "oto-1606",
@@ -179,7 +181,9 @@
       "kind": "set-piece",
       "price": 2097,
       "priceFlag": "UNAPPROVED",
-      "enabled": true
+      "enabled": true,
+      "image": "willow-6-drawer-dresser.webp",
+      "alt": "Willow 6 Drawer Dresser"
     },
     {
       "id": "oto-1607",
@@ -188,7 +192,9 @@
       "kind": "set-piece",
       "price": 2226,
       "priceFlag": "UNAPPROVED",
-      "enabled": true
+      "enabled": true,
+      "image": "willow-7-drawer-dresser-03-stain-almond.webp",
+      "alt": "Willow 7 Drawer Dresser"
     },
     {
       "id": "oto-1610",
@@ -197,7 +203,9 @@
       "kind": "set-piece",
       "price": 2145,
       "priceFlag": "UNAPPROVED",
-      "enabled": true
+      "enabled": true,
+      "image": "willow-chest.webp",
+      "alt": "Willow Chest"
     },
     {
       "id": "OTO-1625",
@@ -287,5 +295,25 @@
   "imageCaptions": {
     "willow-crib-06-lifestyle.webp": "Pictured with the Willow 6 Drawer Dresser, sold separately",
     "willow-crib-07-lifestyle.webp": "Pictured with the Willow 6 Drawer Dresser, sold separately"
-  }
+  },
+  "woodTypes": [
+    {
+      "name": "Wormy maple"
+    },
+    {
+      "name": "Oak"
+    },
+    {
+      "name": "Cherry"
+    },
+    {
+      "name": "Brown Maple"
+    },
+    {
+      "name": "Maple"
+    },
+    {
+      "name": "Hickory"
+    }
+  ]
 }
