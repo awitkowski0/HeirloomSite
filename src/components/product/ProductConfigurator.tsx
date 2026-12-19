@@ -21,6 +21,7 @@ import {
   twoStageConversionNote,
 } from '@/lib/mini-newport-conversion';
 import BundleBuilder from './BundleBuilder';
+import PackageOptionsSection from './PackageOptionsSection';
 import { formatPrice } from '@/lib/format';
 import { addToCartButtonLabel, initialBundleSelectedSlugs } from '@/lib/bundle-selection';
 import { humanizeWood, variantLabel as formatVariant } from '@/lib/labels';
@@ -72,6 +73,7 @@ interface Props {
       in the initial HTML rather than applied after hydration. */
   initialWood: string;
   initialStain: string | null;
+  isPreview?: boolean;
 }
 
 export default function ProductConfigurator({
@@ -82,6 +84,7 @@ export default function ProductConfigurator({
   description,
   initialWood,
   initialStain,
+  isPreview = false,
 }: Props) {
   const { addToCart } = useCart();
   const [userWood, setUserWood] = useState<string | null>(initialWood);
@@ -419,7 +422,15 @@ export default function ProductConfigurator({
         {title}
 
         <div className="product-showcase">
-          <ProductGallery images={galleryImages} productName={productName} priority feed={feed} />
+          <ProductGallery
+            images={galleryImages}
+            productName={productName}
+            priority
+            feed={feed}
+            imageCaptions={currentConfig.imageCaptions}
+            imageSlots={currentConfig.imageSlots}
+            isPreview={isPreview}
+          />
 
           {/*
             Under the photograph, not in the decision column and not at the
@@ -445,6 +456,14 @@ export default function ProductConfigurator({
           {/* The bundle is where the last decision gets made, so the commit
               belongs here too rather than only a column away. */}
           {hasBundle && <div className="bundle-cta">{addToCartButton}</div>}
+
+          {currentConfig.packageOptions && currentConfig.packageOptions.length > 0 && (
+            <PackageOptionsSection
+              options={currentConfig.packageOptions}
+              basePrice={totalPrice}
+              isPreview={isPreview}
+            />
+          )}
         </div>
 
         {/*
@@ -459,6 +478,9 @@ export default function ProductConfigurator({
             <div className="price-row">
               <span className="label-caps price-starting-at">Starting at</span>
               <span className="headline-lg price-current">{formatPrice(totalPrice)}</span>
+              {isPreview && currentConfig.priceFlag ? (
+                <span className="price-flag-badge">{currentConfig.priceFlag}</span>
+              ) : null}
             </div>
             <p role="status" aria-live="polite" className="visually-hidden">
               {selection.stain
@@ -474,6 +496,15 @@ export default function ProductConfigurator({
               onSelect={handleWoodChange}
               disabled={isWoodSoldOut}
               label={variantLabel}
+              swatches={
+                configurations.some(c => c.swatch)
+                  ? Object.fromEntries(
+                      configurations
+                        .filter((c): c is InventoryItem & { swatch: string } => Boolean(c.swatch))
+                        .map(c => [c.wood, c.swatch])
+                    )
+                  : undefined
+              }
             />
           )}
 

@@ -67,6 +67,27 @@ export function checkPageMedia(dir, label, meta, media) {
     }
   }
 
+  if (meta.swatches !== undefined && meta.swatches !== null) {
+    if (typeof meta.swatches !== "object" || Array.isArray(meta.swatches)) {
+      problems.push(`${label}/product.json: "swatches" must be an object mapping finish names to image filenames`);
+    } else {
+      for (const [k, f] of Object.entries(meta.swatches)) {
+        if (typeof f !== "string" || !f) {
+          problems.push(`${label}/product.json: swatches["${k}"] must be a non-empty filename`);
+        } else if (!f.startsWith("/")) {
+          if (!exists(f)) problems.push(`${label}/product.json: swatches["${k}"] names ${f}, which is not in the directory`);
+          else if (!IMAGE_EXT.test(f)) problems.push(`${label}/product.json: swatches["${k}"] ${f} is not an image`);
+        }
+      }
+    }
+  }
+
+  if (meta.imageCaptions !== undefined && meta.imageCaptions !== null) {
+    if (typeof meta.imageCaptions !== "object" || Array.isArray(meta.imageCaptions)) {
+      problems.push(`${label}/product.json: "imageCaptions" must be an object mapping filenames to captions`);
+    }
+  }
+
   const page = meta.page;
   if (page === undefined || page === null) return problems;
   if (typeof page !== "object" || Array.isArray(page)) {
@@ -110,6 +131,8 @@ export function photosFor(meta, media, key, isDefault) {
 export function unusedPhotos(dir, meta, media) {
   const used = new Set([
     ...Object.values(media || {}).flat(),
+    ...Object.values(meta.swatches || {}).filter(f => typeof f === "string" && !f.startsWith("/")),
+    ...(meta.imageSlots || []).map(sl => sl && sl.filename).filter(f => typeof f === "string" && !f.startsWith("/")),
     ...(meta.page?.hero ? [meta.page.hero] : []),
     ...(meta.page?.gallery || []),
   ]);
