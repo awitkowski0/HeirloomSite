@@ -12,5 +12,13 @@
   "title": "Acorn Highchair",
   "metaDescription": "The Acorn Highchair from Superior Woodcrafts, made in oak.",
   "related": [],
-  "collection": null
+  "collection": null,
+  "priceFlag": "UNAPPROVED",
+  "imageSlots": [
+    {
+      "slot": "HERO-01",
+      "filename": "acorn-highchair-01-hero.webp",
+      "alt": "Acorn Highchair, Main image"
+    }
+  ]
 }
