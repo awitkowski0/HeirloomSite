@@ -16,5 +16,17 @@
     "mini-newport-with-mattress",
     "newport-nightstand"
   ],
-  "collection": "Newport"
+  "collection": "Newport",
+  "swatches": {
+    "Natural": "Spectrum-Finishing-Brown-Maple-PCL-Natural.webp",
+    "Almond": "Spectrum-Finishing-Brown-Maple-PCL-Almond-D22N11670.webp",
+    "Asbury Brown": "Spectrum-Finishing-Brown-Maple-PCL-Asbury-Brown-D22N11672.webp",
+    "Carbon": "Spectrum-Finishing-Brown-Maple-PCL-Carbon-D22N11676.webp",
+    "Earthtone": "Spectrum-Finishing-Brown-Maple-PCL-Earthtone-D22N11678.webp",
+    "Ebony": "Spectrum-Finishing-Brown-Maple-PCL-Ebony-D22K00585.webp",
+    "Harvest": "Spectrum-Finishing-Brown-Maple-PCL-Harvest-D22N12826.webp",
+    "Manchester": "Spectrum-Finishing-Brown-Maple-PCL-Manchester-D22N11686.webp",
+    "Michaels Cherry": "Spectrum-Finishing-Brown-Maple-PCL-Michaels-Cherry-D22R01217.webp",
+    "Sandstone": "Spectrum-Finishing-Brown-Maple-PCL-Sandstone-D22N08963.webp"
+  }
 }
