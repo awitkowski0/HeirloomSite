@@ -326,8 +326,8 @@ for (const dirName of productDirs) {
     });
   }
 
-  if (previewDraftOnly) continue;
-
+  // Preview-only drafts still declare their live relations (bundle, includes, related).
+  if (!previewDraftOnly) {
   const landingPhoto = photosFor(meta, media, landingKey, true)[0];
   const defaultImage = landingPhoto ? imageBase + landingPhoto : null;
 
@@ -347,6 +347,8 @@ for (const dirName of productDirs) {
    * built yet -- Addison Crib names crib-mattress, and directories are read in
    * whatever order the filesystem returns.
    */
+  }
+
   declaredRelations.push({
     dirName,
     slug: meta.slug || null,
@@ -357,6 +359,8 @@ for (const dirName of productDirs) {
     bundleOptional: meta.bundleOptional || [],
     bundleUnchecked: meta.bundleUnchecked || [],
   });
+
+  if (previewDraftOnly) continue;
 
   // Build the image index in this same pass. Previously this was a second loop
   // that re-read and re-parsed product.json from disk once per media entry
@@ -560,7 +564,7 @@ for (const declared of declaredRelations) {
   if (bundle.length > 0) bundleCount++;
   // Every inventory row for this product carries the same relations: they are
   // a property of the product, not of the wood or finish chosen.
-  for (const item of inventory) {
+  for (const item of [...inventory, ...previewDraftInventory]) {
     if (item.slug === declared.slug) {
       item.includes = includes;
       item.bundle = bundle;
