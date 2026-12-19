@@ -150,6 +150,10 @@ if (productDirs.length === 0) {
 
 const inventory = [];
 const previewDraftInventory = [];
+/* CoS ask-ia4oyy: on a preview build, preview-only drafts can be bundle targets
+   of a live product (Newport Mirror on the Newport 7 Drawer Dresser). Kept out
+   of productIndex so products.json, grids and search stay draft-free. */
+const draftTargets = new Map();
 const productIndex = [];
 
 const allImages = [];
@@ -335,6 +339,20 @@ for (const dirName of productDirs) {
     });
   }
 
+  if (previewDraftOnly) {
+    const landingPhoto = photosFor(meta, media, landingKey, true)[0];
+    const prices = variants.map(v => Number(v.basePrice)).filter(n => n > 0);
+    draftTargets.set(meta.slug, {
+      productName,
+      slug: meta.slug || null,
+      category: meta.category || null,
+      collection: meta.collection || null,
+      minPrice: prices.length ? Math.min(...prices) : 0,
+      defaultImage: landingPhoto ? imageBase + landingPhoto : null,
+      draft: true,
+    });
+  }
+
   // Preview-only drafts still declare their live relations (bundle, includes, related).
   if (!previewDraftOnly) {
   const landingPhoto = photosFor(meta, media, landingKey, true)[0];
@@ -432,7 +450,7 @@ const hiddenSlugs = new Set(hiddenProducts.map(p => p.slug).filter(Boolean));
 const draftSlugs = new Set(draftsLeftOut.map(p => p.slug).filter(Boolean));
 
 const rowsBySlug = new Map();
-for (const item of inventory) {
+for (const item of [...inventory, ...previewDraftInventory]) {
   if (!item.slug) continue;
   if (!rowsBySlug.has(item.slug)) rowsBySlug.set(item.slug, []);
   rowsBySlug.get(item.slug).push(item);
@@ -483,12 +501,14 @@ function resolveRelation(dirName, field, slugs, ownSlug, priceOverrides, optiona
       relationNotices.push(`${dirName}: ${field} drops "${slug}", which is hidden`);
       continue;
     }
-    if (draftSlugs.has(slug)) {
+    /* CoS ask-ia4oyy: on a preview build, a preview-only draft may be a bundle
+       add-on row of a live product. Production builds still drop it. */
+    if (draftSlugs.has(slug) && !(PREVIEW_CONTEXT && field === 'bundle')) {
       relationNotices.push(`${dirName}: ${field} drops "${slug}", which is a draft`);
       continue;
     }
 
-    const target = bySlug.get(slug);
+    const target = bySlug.get(slug) || (PREVIEW_CONTEXT && field === 'bundle' ? draftTargets.get(slug) : undefined);
     if (!target) {
       // The failure this guard exists for: a typo'd or renamed slug would
       // otherwise just disappear from the bundle, and a crib would quietly
