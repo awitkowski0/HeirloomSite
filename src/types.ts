@@ -106,6 +106,8 @@ export interface InventoryItem {
    * docs/product-pages.md.
    */
   draft?: true;
+  /** Phil t3226u: builder stain swatches with finish names (pages without a finish selector). */
+  swatches?: { name: string; image: string }[];
   stains: Stain[];
 }
 

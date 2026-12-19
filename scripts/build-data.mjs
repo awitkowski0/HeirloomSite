@@ -323,6 +323,15 @@ for (const dirName of productDirs) {
       stains,
       // Only ever present in dev data or preview-only draft data.
       ...(isDraft ? { draft: true } : {}),
+      /* Phil t3226u: stain swatch images with finish names, shown on pages
+         without a finish selector. Data: product.json "swatches" { finish: file }. */
+      ...(meta.swatches && typeof meta.swatches === 'object'
+        ? {
+            swatches: Object.entries(meta.swatches)
+              .filter(([, f]) => typeof f === 'string' && f)
+              .map(([name, f]) => ({ name, image: imageBase + f })),
+          }
+        : {}),
     });
   }
 

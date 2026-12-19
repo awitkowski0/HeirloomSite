@@ -6061,3 +6061,26 @@ a.product-inline-link:focus-visible {
     max-width: 300px;
   }
 }
+
+/* Phil t3226u: builder stain swatches with finish names on pages without a finish selector. */
+.finish-swatch-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.finish-swatch-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 64px;
+  text-align: center;
+}
+.finish-swatch-name {
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--on-surface-variant);
+}
