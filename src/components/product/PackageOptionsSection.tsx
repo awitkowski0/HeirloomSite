@@ -40,7 +40,7 @@ export default function PackageOptionsSection({ options, basePrice, isPreview = 
           <li key={item.id}>
             <label
               htmlFor={rowId}
-              className="bundle-row"
+              className={item.image ? "bundle-row package-option-row package-option-row--thumb" : "bundle-row package-option-row"}
               data-checked={isOn ? 'true' : 'false'}
             >
               <input
