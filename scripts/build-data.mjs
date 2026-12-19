@@ -191,8 +191,19 @@ function buildProductLoadFields(meta, dir, imageBase) {
   if (Object.keys(captions).length > 0) {
     extra.imageCaptions = captions;
   }
+  if (Array.isArray(meta.woodTypes) && meta.woodTypes.length > 0) {
+    extra.woodTypes = meta.woodTypes
+      .map(w => (typeof w === "string" ? { name: w } : w))
+      .filter(w => w && typeof w.name === "string" && w.name.trim())
+      .map(w => ({
+        name: w.name.trim(),
+        swatch: typeof w.swatch === "string" && w.swatch.trim() ? resolveProductAsset(imageBase, w.swatch.trim()) : null,
+      }));
+  }
   if (Array.isArray(meta.packageOptions) && meta.packageOptions.length > 0) {
-    extra.packageOptions = meta.packageOptions.filter(o => o && o.enabled !== false);
+    extra.packageOptions = meta.packageOptions
+      .filter(o => o && o.enabled !== false)
+      .map(o => (o.image ? { ...o, image: resolveProductAsset(imageBase, o.image) } : o));
   }
   if (Array.isArray(meta.packageRelated) && meta.packageRelated.length > 0) {
     extra.packageRelated = meta.packageRelated.map(r => ({
@@ -250,7 +261,8 @@ for (const dirName of productDirs) {
   }
   if (isDraft && INCLUDE_DRAFTS) draftsIncluded.push(dirName);
   // A draft may still carry template placeholders; a live product may not.
-  else placeholderIssues.push(...placeholderProblems(meta, variants).map(p => `${dirName}/${p}`));
+  // A preview-only draft is still a draft.
+  else if (!previewDraftOnly) placeholderIssues.push(...placeholderProblems(meta, variants).map(p => `${dirName}/${p}`));
 
   const productName = meta.productName;
 

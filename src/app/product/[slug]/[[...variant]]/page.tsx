@@ -452,7 +452,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
                   <div className="featured-card-img">
                     {item.image ? (
                       // eslint-disable-next-line @next/next/no-img-element -- package preview thumbnail.
-                      <img src={item.image} alt={item.name} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                      <img src={item.image} alt={item.alt || item.name} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                     ) : isPreview ? (
                       <span className="package-related-pending">Photo pending</span>
                     ) : (
