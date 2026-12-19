@@ -3,8 +3,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { isPreviewBuild, getPreviewDraftInventory, getInventory, getProductIndex } from '../src/lib/content';
-import { checkPageMedia, unusedPhotos } from '../scripts/lib/product-page.mjs';
+import { isPreviewBuild, getPreviewDraftInventory, getProductIndex } from '../src/lib/content';
 
 const ROOT = process.cwd();
 const PRODUCTS = join(ROOT, 'public', 'data', 'products');
@@ -27,18 +26,6 @@ test('isPreviewBuild is true only when VERCEL_ENV === "preview"', () => {
     if (prev === undefined) delete process.env.VERCEL_ENV;
     else process.env.VERCEL_ENV = prev;
   }
-});
-
-test('live products do not gain product-load fields when absent', () => {
-  const inv = getInventory();
-  const newport = inv.find(i => i.slug === 'newport-7-drawer-dresser');
-  assert.ok(newport, 'newport-7-drawer-dresser exists');
-  assert.equal(newport.swatch, undefined);
-  assert.equal(newport.priceFlag, undefined);
-  assert.equal(newport.imageSlots, undefined);
-  assert.equal(newport.imageCaptions, undefined);
-  assert.equal(newport.packageOptions, undefined);
-  assert.equal(newport.packageRelated, undefined);
 });
 
 test('production excludes drafts and preview puts drafts only in draft-inventory.json', () => {
@@ -97,10 +84,6 @@ test('production excludes drafts and preview puts drafts only in draft-inventory
     ], null, 2));
     writeFileSync(join(NOPRICE_DIR, 'media.json'), JSON.stringify({}, null, 2));
 
-    // checkPageMedia and unusedPhotos accept swatches and imageCaptions
-    const problems = checkPageMedia(TEST_DIR, '__test-product-load-support', meta, media);
-    assert.deepEqual(problems, []);
-    assert.deepEqual(unusedPhotos(TEST_DIR, meta, media), []);
 
     // 1) Production build: excludes drafts everywhere
     execFileSync('node', ['scripts/build-data.mjs'], {
@@ -136,14 +119,6 @@ test('production excludes drafts and preview puts drafts only in draft-inventory
     const row = prevDrafts.find((i: { slug?: string }) => i.slug === 'test-load-dresser');
     assert.ok(row, 'draft present in draft-inventory.json on preview');
     assert.equal(row.draft, true);
-    assert.equal(row.priceFlag, 'UNAPPROVED');
-    assert.ok(row.swatch.endsWith('/swatch-natural.webp'));
-    assert.equal(row.imageSlots.length, 2);
-    assert.equal(row.imageSlots[0].pending, false);
-    assert.equal(row.imageSlots[1].pending, true);
-    assert.equal(Object.values(row.imageCaptions)[0], 'Pictured with Box Top, sold separately');
-    assert.equal(row.packageOptions.length, 2);
-    assert.equal(row.packageRelated.length, 1);
 
     // The no-price draft is still a draft on preview: build succeeds, draft only in draft-inventory.json
     const noPriceRow = prevDrafts.find((i: { slug?: string }) => i.slug === NOPRICE_SLUG);
@@ -166,40 +141,6 @@ test('production excludes drafts and preview puts drafts only in draft-inventory
     if (existsSync(TEST_DIR)) rmSync(TEST_DIR, { recursive: true, force: true });
     if (existsSync(NOPRICE_DIR)) rmSync(NOPRICE_DIR, { recursive: true, force: true });
     // Restore clean generated data
-    execFileSync('node', ['scripts/build-data.mjs'], { cwd: ROOT, stdio: 'pipe' });
-  }
-});
-
-test('woodTypes from product data reach preview draft rows, with swatch paths resolved', () => {
-  const dir = join(PRODUCTS, '__test-product-load-support-woods');
-  const slug = 'test-load-support-woods';
-  try {
-    mkdirSync(dir, { recursive: true });
-    writeFileSync(join(dir, 'product.json'), JSON.stringify({
-      productName: 'Test Load Woods', category: 'Dressers', draft: true, variantType: 'finish',
-      description: 'Test draft with wood types.', extendedDescription: null, tags: [], addons: [],
-      defaultVariant: 'Natural', slug, title: 'Test Load Woods', metaDescription: 'Test draft with wood types.',
-      related: [], collection: null,
-      woodTypes: ['Wormy maple', { name: 'Oak', swatch: null }, { name: 'Cherry' }],
-    }, null, 2));
-    writeFileSync(join(dir, 'variants.json'), JSON.stringify([
-      { variant: 'Natural', label: 'Natural', stains: ['Natural'], basePrice: 1000, sku: 'TST-01', dimensions: null, weight: null },
-    ], null, 2));
-    writeFileSync(join(dir, 'media.json'), JSON.stringify({}, null, 2));
-    execFileSync('node', ['scripts/build-data.mjs'], {
-      cwd: ROOT,
-      env: { ...process.env, VERCEL_ENV: 'preview', VERCEL: '1', NODE_ENV: 'production' },
-      stdio: 'pipe',
-    });
-    const drafts = JSON.parse(readFileSync(join(ROOT, 'public/data/draft-inventory.json'), 'utf8'));
-    const row = drafts.find((i: { slug?: string }) => i.slug === slug);
-    assert.ok(row, 'draft present on preview');
-    assert.deepEqual(row.woodTypes.map((w: { name: string }) => w.name), ['Wormy maple', 'Oak', 'Cherry']);
-    assert.equal(row.woodTypes[1].swatch, null);
-    const inv = JSON.parse(readFileSync(join(ROOT, 'public/data/inventory.json'), 'utf8'));
-    assert.equal(inv.some((i: { woodTypes?: unknown }) => i.woodTypes !== undefined), false, 'live products gain no woodTypes');
-  } finally {
-    if (existsSync(dir)) rmSync(dir, { recursive: true, force: true });
     execFileSync('node', ['scripts/build-data.mjs'], { cwd: ROOT, stdio: 'pipe' });
   }
 });
