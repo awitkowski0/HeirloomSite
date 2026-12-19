@@ -54,7 +54,6 @@ const PRICE_SOURCES = [
   'src/components/search/SearchResultItem.tsx',
   'src/components/search/SearchResults.tsx',
   'src/components/product/ProductConfigurator.tsx',
-  'src/components/product/BundleBuilder.tsx',
   'src/components/home/StyleCards.tsx',
 ];
 
@@ -65,4 +64,13 @@ test('storefront pricing labels use Starting at, not From', () => {
     assert.ok(!/`From \$\{/.test(src), `${rel} still has a From price template`);
     assert.ok(!/>From \{/.test(src), `${rel} still has a From price prefix`);
   }
+});
+
+/* Phil t3217u (CoS ask-3rhxk5): option list rows and the bundle total show the plain
+   price. "Starting at" stays only at the top price of the style page. */
+test('option list rows and bundle total show the plain price, no Starting at', () => {
+  const src = read('src/components/product/BundleBuilder.tsx');
+  assert.ok(!src.includes('Starting at'), 'BundleBuilder still has "Starting at"');
+  const top = read('src/components/product/ProductConfigurator.tsx');
+  assert.ok(top.includes('price-starting-at">Starting at'), 'top price lost "Starting at"');
 });
