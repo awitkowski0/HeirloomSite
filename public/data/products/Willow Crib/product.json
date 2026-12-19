@@ -14,8 +14,8 @@
   "bundle": [
     "toddler-conversion-rail",
     "full-bed-rail-kit",
-    "newport-34-guard-rail",
-    "newport-full-guard-rail",
+    "34-guard-rail",
+    "full-guard-rail",
     "crib-mattress"
   ],
   "related": [],
@@ -310,16 +310,16 @@
     }
   ],
   "bundlePriceOverrides": {
-    "toddler-conversion-rail": 145,
-    "full-bed-rail-kit": 347,
-    "newport-34-guard-rail": 290,
-    "newport-full-guard-rail": 282
+    "toddler-conversion-rail": 171,
+    "full-bed-rail-kit": 426,
+    "34-guard-rail": 316,
+    "full-guard-rail": 308
   },
   "bundleOptional": [
-    "newport-34-guard-rail",
-    "newport-full-guard-rail"
+    "34-guard-rail",
+    "full-guard-rail"
   ],
   "bundleUnchecked": [
-    "newport-full-guard-rail"
+    "full-guard-rail"
   ]
 }
