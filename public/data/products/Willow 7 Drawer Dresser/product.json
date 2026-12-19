@@ -291,8 +291,25 @@
       "alt": "Willow Chest"
     }
   ],
-  "imageCaptions": {
-    "willow-7-drawer-dresser-06-lifestyle.webp": "Pictured with the Willow 6 Drawer Dresser and the Willow Crib, sold separately",
-    "willow-7-drawer-dresser-07-lifestyle.webp": "Pictured with the Willow 6 Drawer Dresser and the Willow Crib, sold separately"
-  }
+  "imageCaptions": {},
+  "woodTypes": [
+    {
+      "name": "Wormy maple"
+    },
+    {
+      "name": "Oak"
+    },
+    {
+      "name": "Cherry"
+    },
+    {
+      "name": "Brown Maple"
+    },
+    {
+      "name": "Maple"
+    },
+    {
+      "name": "Hickory"
+    }
+  ]
 }
