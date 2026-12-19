@@ -5,7 +5,6 @@ import Image from 'next/image';
 import PhotoThumbs from './PhotoThumbs';
 import ProductLightbox from './ProductLightbox';
 import { useSlideTrack } from './useSlideTrack';
-import type { ImageSlot } from '@/types';
 
 /** One finish in the scroll preview: its key, what to call it, and its photograph. */
 export interface FeedItem {
@@ -30,9 +29,6 @@ interface Props {
     /** A deliberate tap on "Choose this finish" - the only thing that selects. */
     onChoose: (index: number) => void;
   };
-  imageCaptions?: Record<string, string>;
-  imageSlots?: ImageSlot[];
-  isPreview?: boolean;
 }
 
 /** Page scroll, in px, that moves the preview on by one finish. */
@@ -45,7 +41,7 @@ function subscribePhone(onChange: () => void) {
   return () => query.removeEventListener('change', onChange);
 }
 
-export default function ProductGallery({ images, productName, priority = false, feed, imageCaptions, imageSlots, isPreview = false }: Props) {
+export default function ProductGallery({ images, productName, priority = false, feed }: Props) {
   /*
    * The slide index belongs to one photo list. Choosing another finish swaps
    * the list and remounts the carousel at its first photo (it is keyed on
@@ -177,33 +173,7 @@ export default function ProductGallery({ images, productName, priority = false, 
    * saying ADD TO CART. Two live products have no photography at all
    * (crib-mattress, guard-rail), so both pages contradicted themselves.
    */
-  const pendingSlots = isPreview ? (imageSlots ?? []).filter(sl => sl.pending) : [];
-  const slotAlt = (src: string): string | null => {
-    const hit = (imageSlots ?? []).find(sl => sl.alt && sl.url && (sl.url === src || decodeURIComponent(sl.url) === decodeURIComponent(src)));
-    return hit?.alt ?? null;
-  };
-
   if (images.length === 0) {
-    if (isPreview && pendingSlots.length > 0) {
-      return (
-        <div className="photo-pending-wrap">
-          <div className="image-container product-image product-image--empty photo-pending-panel">
-            <span className="label-caps photo-pending-slot">{pendingSlots[0].slot || 'HERO-01'}</span>
-            <p className="product-image-empty-text">Photo pending</p>
-          </div>
-          {pendingSlots.length > 1 && (
-            <ul className="photo-pending-slots" aria-label="Pending photo slots">
-              {pendingSlots.map(sl => (
-                <li key={sl.slot} className="photo-pending-chip">
-                  <span className="label-caps">{sl.slot}</span>
-                  <span>Photo pending</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      );
-    }
     return (
       <div className="image-container product-image product-image--empty">
         <p className="product-image-empty-text">Photography coming soon</p>
@@ -301,7 +271,7 @@ export default function ProductGallery({ images, productName, priority = false, 
           >
             <Image
               src={src}
-              alt={slotAlt(src) ?? (i === 0 ? productName : `${productName}, photo ${i + 1}`)}
+              alt={i === 0 ? productName : `${productName}, photo ${i + 1}`}
               fill
               /* The first photo is the page's LCP image: fetch it eagerly
                 and at high priority. `priority` is deprecated in Next 16 and
@@ -409,10 +379,6 @@ export default function ProductGallery({ images, productName, priority = false, 
         photo
       )}
 
-      {imageCaptions?.[images[safeIndex]] ? (
-        <p className="product-image-caption">{imageCaptions[images[safeIndex]]}</p>
-      ) : null}
-
       {count > 1 && (
         <PhotoThumbs
           images={images}
@@ -421,17 +387,6 @@ export default function ProductGallery({ images, productName, priority = false, 
           label={`${productName} photos`}
           className="gallery-thumbs"
         />
-      )}
-
-      {isPreview && pendingSlots.length > 0 && (
-        <ul className="photo-pending-slots" aria-label="Pending photo slots">
-          {pendingSlots.map(sl => (
-            <li key={sl.slot} className="photo-pending-chip">
-              <span className="label-caps">{sl.slot}</span>
-              <span>Photo pending</span>
-            </li>
-          ))}
-        </ul>
       )}
 
       <ProductLightbox

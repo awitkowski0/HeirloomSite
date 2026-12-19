@@ -107,12 +107,12 @@ export default function StainSelector({
                 <span className="stain-size-chip">{display}</span>
               ) : (
                 <span className="stain-swatch" style={{ backgroundColor: color }}>
-                  {(stain.swatch || stain.image) ? (
+                  {stain.image ? (
                     // A 40px swatch: the optimizer round-trip costs more than
                     // it saves, and would multiply Vercel image transformations
                     // by every stain on every product.
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={stain.swatch || stain.image} alt="" loading="lazy" className="stain-swatch-img" />
+                    <img src={stain.image} alt="" loading="lazy" className="stain-swatch-img" />
                   ) : null}
                 </span>
               )}
