@@ -9,45 +9,7 @@ export interface Stain {
   inStock: boolean;
   priceAddition: number;
   image?: string;
-  swatch?: string;
   gallery?: StainGalleryItem[];
-}
-
-export interface ImageSlot {
-  slot: string;
-  filename?: string | null;
-  url: string | null;
-  alt?: string | null;
-  caption?: string | null;
-  pending: boolean;
-}
-
-export interface WoodTypeOption {
-  name: string;
-  swatch?: string | null;
-}
-
-export interface PackageOption {
-  id: string;
-  name: string;
-  sku?: string | null;
-  kind: 'set-piece' | 'add-on';
-  price: number;
-  priceFlag?: string | null;
-  enabled?: boolean;
-  image?: string | null;
-  alt?: string | null;
-}
-
-export interface PackageRelatedItem {
-  name: string;
-  sku?: string | null;
-  slug?: string | null;
-  category?: string | null;
-  price: number;
-  priceFlag?: string | null;
-  image?: string | null;
-  alt?: string | null;
 }
 
 /** A product referenced by another product's `bundle` or `related`. */
@@ -144,14 +106,6 @@ export interface InventoryItem {
    * docs/product-pages.md.
    */
   draft?: true;
-  swatch?: string;
-  priceFlag?: string;
-  imageSlots?: ImageSlot[];
-  imageCaptions?: Record<string, string>;
-  packageOptions?: PackageOption[];
-  /** Optional wood types offered alongside the finish axis (product-load). Text chips until a swatch exists. */
-  woodTypes?: WoodTypeOption[];
-  packageRelated?: PackageRelatedItem[];
   stains: Stain[];
 }
 
