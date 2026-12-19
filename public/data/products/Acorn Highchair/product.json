@@ -19,6 +19,16 @@
       "slot": "HERO-01",
       "filename": "acorn-highchair-01-hero.webp",
       "alt": "Acorn Highchair, Main image"
+    },
+    {
+      "slot": "SLIDE-TRAY-02",
+      "filename": "acorn-highchair-02-slide-tray.webp",
+      "alt": "Acorn Highchair, slide tray view"
+    },
+    {
+      "slot": "OAK-NATURAL-03",
+      "filename": "acorn-highchair-03-oak-natural.webp",
+      "alt": "Acorn Highchair in oak, natural finish"
     }
   ]
 }
