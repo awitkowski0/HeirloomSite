@@ -118,6 +118,12 @@ export const CRIB_SEO: Readonly<Record<string, CribSeo>> = {
     description:
       "Princeton convertible crib in solid brown maple with raised-panel style, made to order in PA by Fisher's Quality Products. Ships in PA, NJ and MD.",
   },
+  'cheyenne-crib-arch-back': {
+    builder: 'OTO',
+    title: "Cheyenne Arch Back Convertible Crib, Solid Hardwood",
+    description:
+      "Cheyenne Crib with arched back, a solid hardwood convertible crib from the Designer Series. Converts to a toddler bed and bed. Shown in Brown Maple.",
+  },
 };
 
 /** slug -> base <title> (before " | Heirloom Cribs & More"). */

@@ -1,16 +1,16 @@
 {
   "productName": "Cheyenne Crib (Arch Back)",
   "category": "Cribs",
-  "draft": true,
+  "draft": false,
   "variantType": "finish",
-  "description": "An arched back gives the Cheyenne Crib from the Old Town Oak Designer Series its name and its look. It is made in solid Brown Maple. It measures 56 inches wide, 43½ inches high and 31⅜ inches deep. As your child grows, the optional toddler conversion rail or bed rail turns it into a bed, and those rails are sold separately. A low footboard is also offered for the Cheyenne. Please contact us for other woods.\n\nIf you would like help choosing a finish, confirming timing, or picturing how this piece fits your nursery plans, use Get Personal Assistance. We reply the same or next business day so you can decide with full information, at your own pace.",
+  "description": "The Cheyenne Crib (Arch Back) is a solid hardwood convertible crib from the Old Town Oak Designer Series, and its arched back gives the crib its name and its look. The gentle arch adds a soft, distinctive line above the mattress. It measures 56 inches wide, 43½ inches high and 31⅜ inches deep. As your child grows, the optional toddler conversion rail turns it into a toddler bed, and the optional bed rail turns it into a bed; those rails are sold separately. A low footboard is also offered for the Cheyenne. Solid hardwood construction lets the crib be rebuilt through each stage and kept for years. The photos show this piece in Brown Maple. It is also available in other hardwoods, so please contact us for other woods.\n\nIf you would like help choosing a finish, confirming timing, or picturing how this piece fits your nursery plans, use Get Personal Assistance. We reply the same or next business day so you can decide with full information, at your own pace.",
   "extendedDescription": null,
   "tags": [],
   "addons": [],
   "defaultVariant": "Natural",
   "slug": "cheyenne-crib-arch-back",
   "title": "Cheyenne Crib (Arch Back)",
-  "metaDescription": "An arched back gives the Cheyenne Crib from the Old Town Oak Designer Series its name and its look.",
+  "metaDescription": "Cheyenne Crib with arched back, a solid hardwood convertible crib from the Designer Series. Converts to a toddler bed and bed. Shown in Brown Maple.",
   "collection": "Cheyenne",
   "priceFlag": "UNAPPROVED",
   "imageBlend": "normal",
@@ -27,6 +27,8 @@
     "Sandstone": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Sandstone-D22N08963.webp"
   },
   "bundle": [
+    "tahoe-cheyenne-optional-toddler-conversion-rail",
+    "tahoe-cheyenne-optional-bed-rail",
     "crib-mattress"
   ]
 }
