@@ -156,7 +156,7 @@ test('Mini Newport is a Mini Crib, is convertible as a 2-stage twin path, and sh
   }
 });
 
-test('OTO-1380B Twin Bed Conversion Kit is in variants at $426 (Pricing App suggested, CoS ask-gdcjbk), not the price-book cost; OTO-401B stays $481', () => {
+test('OTO-1380B Twin Bed Conversion Kit is in variants at $368, not the price-book cost; OTO-401B stays $481', () => {
   const variants = JSON.parse(
     readFileSync(
       new URL('../public/data/products/Mini Newport Twin Bed Conversion/variants.json', import.meta.url),
@@ -166,7 +166,7 @@ test('OTO-1380B Twin Bed Conversion Kit is in variants at $426 (Pricing App sugg
   assert.equal(variants.length, 1);
   assert.equal(variants[0].sku, TWIN_BED_CONVERSION_SKU);
   assert.equal(variants[0].basePrice, TWIN_BED_CONVERSION_PRICE);
-  assert.equal(variants[0].basePrice, 426);
+  assert.equal(variants[0].basePrice, 368);
   assert.equal(variants[0].dimensions, '42 3/4"w x 36"h x 79 3/4"d');
   // Price-book cost is $155 + $49; retail must not use that sum. 401B stays $481.
   assert.notEqual(TWIN_BED_CONVERSION_PRICE, 155 + 49);
@@ -181,7 +181,7 @@ test('OTO-1380B Twin Bed Conversion Kit is in variants at $426 (Pricing App sugg
     assert.equal(row.slug, TWIN_BED_CONVERSION_SLUG);
     assert.equal(row.category, 'Guard Rails & Conversions');
     assert.equal(row.basePrice, TWIN_BED_CONVERSION_PRICE);
-    assert.equal(row.basePrice, 426);
+    assert.equal(row.basePrice, 368);
     assert.equal(isConversionPiece(row as { slug: string; productName: string; category: string | null }), true);
   }
 });

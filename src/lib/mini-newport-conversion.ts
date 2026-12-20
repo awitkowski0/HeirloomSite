@@ -29,7 +29,7 @@ export const TWIN_BED_CONVERSION_SLUG = 'mini-newport-twin-bed-conversion';
 export const TWIN_BED_CONVERSION_NAME = 'Twin Bed Conversion Kit';
 
 /** Sell price in dollars: $368. Not the price-book cost ($155 + $49 = $204). OTO-401B stays $481. */
-export const TWIN_BED_CONVERSION_PRICE = 426;
+export const TWIN_BED_CONVERSION_PRICE = 368;
 
 /** Brand part (a) Label, exact. */
 export const TWIN_BED_CONVERSION_ADDON_LABEL =
