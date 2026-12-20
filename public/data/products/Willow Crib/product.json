@@ -218,7 +218,7 @@
       "name": "Willow Box Top",
       "sku": "OTO-1625",
       "kind": "add-on",
-      "price": 306,
+      "price": 358,
       "priceFlag": "UNAPPROVED",
       "enabled": true
     },
@@ -227,7 +227,7 @@
       "name": "Optional Toddler Conversion Rail for the Willow Crib",
       "sku": "OTO-1601A",
       "kind": "add-on",
-      "price": 145,
+      "price": 171,
       "priceFlag": "UNAPPROVED",
       "enabled": true,
       "alt": "Shown converted; rail kit sold separately"
@@ -237,7 +237,7 @@
       "name": "Double Bed Rail for the Willow Crib",
       "sku": "OTO-1601B",
       "kind": "add-on",
-      "price": 347,
+      "price": 426,
       "priceFlag": "UNAPPROVED",
       "enabled": true,
       "alt": "Shown converted; rail kit sold separately"
@@ -247,7 +247,7 @@
       "name": "3/4 Guard Rail for the Willow Crib",
       "sku": "OTO-1675",
       "kind": "add-on",
-      "price": 290,
+      "price": 316,
       "priceFlag": "UNAPPROVED",
       "enabled": true
     },
@@ -256,7 +256,7 @@
       "name": "Guard Rail for the Willow Crib",
       "sku": "OTO-1690",
       "kind": "add-on",
-      "price": 282,
+      "price": 308,
       "priceFlag": "UNAPPROVED",
       "enabled": true
     }
