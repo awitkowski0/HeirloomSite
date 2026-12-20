@@ -1,9 +1,13 @@
 {
   "BrownMaple||Antique Slate": [
-    "hudson_0.jpg"
+    "hudson_0.jpg",
+    "hudson_toddler_antique-slate.jpg",
+    "hudson_full_bed_antique-slate.png"
   ],
   "BrownMaple||Driftwood": [
-    "hudson_1.jpg"
+    "hudson_1.jpg",
+    "hudson_toddler_driftwood.jpg",
+    "hudson_full_bed_driftwood.png"
   ],
   "BrownMaple||Frost": [
     "hudson_2.jpg"
@@ -12,25 +16,36 @@
     "hudson_3.jpg"
   ],
   "BrownMaple||Harvest": [
-    "hudson_4.jpg"
+    "hudson_4.jpg",
+    "hudson_toddler_harvest.jpg",
+    "hudson_full_bed_harvest.png"
   ],
   "BrownMaple||Mx": [
-    "hudson_5.jpg"
+    "hudson_5.jpg",
+    "hudson_toddler_mx.jpg",
+    "hudson_full_bed_mx.png"
   ],
   "BrownMaple||Natural": [
     "hudson_6.jpg"
   ],
   "BrownMaple||Provincial": [
-    "hudson_7.jpg"
+    "hudson_7.jpg",
+    "hudson_toddler_provincial.jpg",
+    "hudson_full_bed_provincial.png"
   ],
   "BrownMaple||Seely": [
-    "hudson_8.jpg"
+    "hudson_8.jpg",
+    "hudson_toddler_seely.jpg",
+    "hudson_full_bed_seely.png"
   ],
   "BrownMaple||Smoke": [
-    "hudson_9.jpg"
+    "hudson_9.jpg",
+    "hudson_full_bed_smoke.png"
   ],
   "BrownMaple||Washington": [
-    "hudson_10.jpg"
+    "hudson_10.jpg",
+    "hudson_toddler_washington.png",
+    "hudson_full_bed_washington.png"
   ],
   "CherryWood||Driftwood": [
     "hudson_11.jpg"
