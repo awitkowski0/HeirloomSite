@@ -1,17 +1,21 @@
 {
   "productName": "Willow Crib",
   "category": "Cribs",
-  "draft": true,
+  "draft": false,
   "variantType": "finish",
-  "description": "Straight, evenly spaced slats and gently tapered legs give the Willow Crib from Old Town Oak a light, open look in the nursery. It is made in solid Brown Maple and sold as the crib alone. It measures 55 inches wide, 36 inches high and 31 inches deep. When your little one is ready, a toddler conversion rail or the double bed rails turn it into a bed, and those rails are sold separately on this page. Please contact us for other woods.\n\nIf you would like help choosing a finish, confirming timing, or picturing how this piece fits your nursery plans, use Get Personal Assistance. We reply the same or next business day so you can decide with full information, at your own pace.",
+  "description": "The Willow Crib is a solid hardwood convertible crib with straight, evenly spaced slats and gently tapered legs that give it a light, open look. The simple lines feel calm in a nursery and work with soft, natural decor. It measures 55 inches wide, 36 inches high and 31 inches deep, and it is sold as the crib alone. As your child grows, a toddler conversion rail turns it into a toddler bed, and the double bed rails turn it into a bed; those rails are sold separately on this page. Solid hardwood construction gives the crib the strength to be taken apart and rebuilt through each stage. The Willow 3 Drawer Nightstand, 6 and 7 Drawer Dressers and Chest complete the Willow collection. The photos show this piece in Brown Maple. It is also available in other hardwoods, so please contact us for other woods.\n\nIf you would like help choosing a finish, confirming timing, or picturing how this piece fits your nursery plans, use Get Personal Assistance. We reply the same or next business day so you can decide with full information, at your own pace.",
   "extendedDescription": null,
   "tags": [],
   "addons": [],
   "defaultVariant": "Natural",
   "slug": "willow-crib",
   "title": "Willow Crib",
-  "metaDescription": "The Willow Crib from Old Town Oak is sold as the crib alone, in Brown Maple with ten finishes.",
+  "metaDescription": "Willow solid hardwood convertible crib with straight slats and tapered legs. Converts to a toddler bed and a bed. Shown in Brown Maple.",
   "bundle": [
+    "willow-optional-toddler-conversion-rail",
+    "willow-double-bed-rail",
+    "willow-34-guard-rail",
+    "willow-guard-rail",
     "crib-mattress"
   ],
   "collection": "Willow",
@@ -303,5 +307,18 @@
       "name": "Brown Maple"
     }
   ],
-  "imageBlend": "normal"
+  "imageBlend": "normal",
+  "bundleOptional": [
+    "willow-34-guard-rail",
+    "willow-guard-rail"
+  ],
+  "bundleUnchecked": [
+    "willow-guard-rail"
+  ],
+  "related": [
+    "willow-6-drawer-dresser",
+    "willow-7-drawer-dresser",
+    "willow-chest",
+    "willow-3-drawer-nightstand"
+  ]
 }
