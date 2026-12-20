@@ -104,7 +104,7 @@ export const CRIB_SEO: Readonly<Record<string, CribSeo>> = {
     builder: 'FQP',
     title: "Mission Style Convertible Crib, Made in PA",
     description:
-      "Mission style convertible crib in solid brown maple with square posts and vertical slats, made to order in PA by Fisher's Quality Products. PA, NJ, MD.",
+      "Mission style convertible crib in solid hardwood, made in PA, with square posts and vertical slats. Shown in Brown Maple, other woods available.",
   },
   'moyerton': {
     builder: 'FQP',
