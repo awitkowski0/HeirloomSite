@@ -17,5 +17,17 @@
     "west-lake-4-drawer-dresser",
     "west-lake-3-drawer-nightstand"
   ],
-  "collection": "West Lake"
+  "collection": "West Lake",
+  "swatches": {
+    "Natural": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Natural.webp",
+    "Almond": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Almond-D22N11670.webp",
+    "Asbury Brown": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Asbury-Brown-D22N11672.webp",
+    "Carbon": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Carbon-D22N11676.webp",
+    "Earthtone": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Earthtone-D22N11678.webp",
+    "Ebony": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Ebony-D22K00585.webp",
+    "Harvest": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Harvest-D22N12826.webp",
+    "Manchester": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Manchester-D22N11686.webp",
+    "Michaels Cherry": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Michaels-Cherry-D22R01217.webp",
+    "Sandstone": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Sandstone-D22N08963.webp"
+  }
 }
