@@ -62,7 +62,7 @@ export const CRIB_SEO: Readonly<Record<string, CribSeo>> = {
     builder: 'OTO',
     title: "Newport Convertible Crib, Solid Hardwood",
     description:
-      "Newport 4-in-1 convertible crib in solid brown maple with clean, classic lines, made to order in 10 stains. Old Town Oak, made in USA. Ships in PA, NJ, MD.",
+      "Newport solid hardwood convertible crib with clean lines. Converts to a toddler bed and full-size bed. Shown in Brown Maple, other woods available.",
   },
   'west-lake-crib': {
     builder: 'OTO',
