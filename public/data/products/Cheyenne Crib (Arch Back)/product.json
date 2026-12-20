@@ -3,7 +3,7 @@
   "category": "Cribs",
   "draft": true,
   "variantType": "finish",
-  "description": "An arched back gives the Cheyenne Crib from the Old Town Oak Designer Series its name and its look. It is made in solid Brown Maple. It measures 56 inches wide, 43\u00bd inches high and 31\u215c inches deep. As your child grows, the optional toddler conversion rail or bed rail turns it into a bed, and those rails are sold separately. A low footboard is also offered for the Cheyenne. Please contact us for other woods.\n\nIf you would like help choosing a finish, confirming timing, or picturing how this piece fits your nursery plans, use Get Personal Assistance. We reply the same or next business day so you can decide with full information, at your own pace.",
+  "description": "An arched back gives the Cheyenne Crib from the Old Town Oak Designer Series its name and its look. It is made in solid Brown Maple. It measures 56 inches wide, 43½ inches high and 31⅜ inches deep. As your child grows, the optional toddler conversion rail or bed rail turns it into a bed, and those rails are sold separately. A low footboard is also offered for the Cheyenne. Please contact us for other woods.\n\nIf you would like help choosing a finish, confirming timing, or picturing how this piece fits your nursery plans, use Get Personal Assistance. We reply the same or next business day so you can decide with full information, at your own pace.",
   "extendedDescription": null,
   "tags": [],
   "addons": [],
@@ -30,14 +30,7 @@
   "bundle": [
     "tahoe-cheyenne-optional-toddler-conversion-rail",
     "tahoe-cheyenne-optional-bed-rail",
-    "cheyenne-low-foot-board",
     "crib-mattress"
   ],
-  "includes": [],
-  "bundleOptional": [
-    "cheyenne-low-foot-board"
-  ],
-  "bundleUnchecked": [
-    "cheyenne-low-foot-board"
-  ]
+  "includes": []
 }
