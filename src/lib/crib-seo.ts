@@ -86,7 +86,7 @@ export const CRIB_SEO: Readonly<Record<string, CribSeo>> = {
     builder: 'FQP',
     title: "Bloomington Convertible Crib, Made in PA",
     description:
-      "Bloomington convertible crib in solid brown maple, made to order in PA by Fisher's Quality Products. Converts to toddler, day and full bed. Ships in PA, NJ, MD.",
+      "Bloomington convertible crib in solid hardwood, made in PA. Converts to toddler, day and full bed. Shown in Brown Maple, other woods available.",
   },
   'darlington': {
     builder: 'FQP',
