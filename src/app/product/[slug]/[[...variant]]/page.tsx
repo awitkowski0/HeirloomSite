@@ -335,7 +335,17 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   }));
 
   return (
-    <div className="container product-page">
+    <div
+      className={
+        /* CoS ask-rbtzv6: the Acorn Highchair image files already carry the
+           #f7f2e7 page background, so its photos skip the multiply blend that
+           drops white photo plates into the page. Every other product keeps
+           multiply. */
+        slug === 'acorn-highchair'
+          ? 'container product-page product-page--image-blend-normal'
+          : 'container product-page'
+      }
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

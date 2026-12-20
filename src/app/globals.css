@@ -6100,3 +6100,13 @@ a.product-inline-link:focus-visible {
   line-height: 1.2;
   color: var(--on-surface-variant);
 }
+/* CoS ask-rbtzv6: only the Acorn Highchair page (class set in the product page
+   for slug acorn-highchair) shows its photos without mix-blend-mode: multiply,
+   because its image files already have the #f7f2e7 background. Gallery slides,
+   the phone finish preview, gallery and lightbox thumbnails, and lightbox
+   slides. No other product page gets this class. */
+.product-page--image-blend-normal .image-container img,
+.product-page--image-blend-normal .photo-thumb img,
+.product-page--image-blend-normal .lightbox-slide img {
+  mix-blend-mode: normal;
+}
