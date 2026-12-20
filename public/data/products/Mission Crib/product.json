@@ -3,7 +3,7 @@
   "category": "Cribs",
   "draft": true,
   "variantType": "finish",
-  "description": "Clean Mission lines give the Mission Crib from Old Town Oak a simple, steady presence in the nursery. It is made in solid Brown Maple. It measures 56\u00bd inches wide, 45 inches high and 31 inches deep. When your little one is ready, the optional toddler conversion rail or bed rail turns it into a bed, and those rails are sold separately. Please contact us for other woods.\n\nIf you would like help choosing a finish, confirming timing, or picturing how this piece fits your nursery plans, use Get Personal Assistance. We reply the same or next business day so you can decide with full information, at your own pace.",
+  "description": "Clean Mission lines give the Mission Crib from Old Town Oak a simple, steady presence in the nursery. It is made in solid Brown Maple. It measures 56½ inches wide, 45 inches high and 31 inches deep. When your little one is ready, the optional toddler conversion rail or bed rail turns it into a bed, and those rails are sold separately. Please contact us for other woods.\n\nIf you would like help choosing a finish, confirming timing, or picturing how this piece fits your nursery plans, use Get Personal Assistance. We reply the same or next business day so you can decide with full information, at your own pace.",
   "extendedDescription": null,
   "tags": [],
   "addons": [],
@@ -11,7 +11,6 @@
   "slug": "mission-crib",
   "title": "Mission Crib",
   "metaDescription": "Clean Mission lines give the Mission Crib from Old Town Oak a simple, steady presence in the nursery.",
-  "related": [],
   "collection": "Mission",
   "priceFlag": "UNAPPROVED",
   "imageBlend": "normal",
@@ -28,18 +27,6 @@
     "Sandstone": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Sandstone-D22N08963.webp"
   },
   "bundle": [
-    "mission-optional-toddler-conversion-rail",
-    "mission-optional-bed-rail",
-    "mission-34-guard-rail",
-    "mission-full-guard-rail",
     "crib-mattress"
-  ],
-  "includes": [],
-  "bundleOptional": [
-    "mission-34-guard-rail",
-    "mission-full-guard-rail"
-  ],
-  "bundleUnchecked": [
-    "mission-full-guard-rail"
   ]
 }
