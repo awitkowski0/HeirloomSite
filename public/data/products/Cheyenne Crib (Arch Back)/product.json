@@ -11,7 +11,6 @@
   "slug": "cheyenne-crib-arch-back",
   "title": "Cheyenne Crib (Arch Back)",
   "metaDescription": "An arched back gives the Cheyenne Crib from the Old Town Oak Designer Series its name and its look.",
-  "related": [],
   "collection": "Cheyenne",
   "priceFlag": "UNAPPROVED",
   "imageBlend": "normal",
@@ -28,9 +27,6 @@
     "Sandstone": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Sandstone-D22N08963.webp"
   },
   "bundle": [
-    "tahoe-cheyenne-optional-toddler-conversion-rail",
-    "tahoe-cheyenne-optional-bed-rail",
     "crib-mattress"
-  ],
-  "includes": []
+  ]
 }
