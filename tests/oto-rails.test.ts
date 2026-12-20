@@ -191,12 +191,12 @@ for (const c of CRIBS) {
   });
 }
 
-test('Mini Newport with Mattress: optional Twin Bed Conversion Kit OTO-1380B at $368, sold separately', () => {
+test('Mini Newport with Mattress: optional Twin Bed Conversion Kit OTO-1380B at $426 (Pricing App suggested, CoS ask-gdcjbk), sold separately', () => {
   const kit = inventory.find(i => i.sku === TWIN_BED_CONVERSION_SKU);
   assert.ok(kit, 'OTO-1380B must be in inventory (price book line 60; retail $368)');
   assert.equal(kit.productName, TWIN_BED_CONVERSION_NAME);
   assert.equal(kit.basePrice, TWIN_BED_CONVERSION_PRICE);
-  assert.equal(kit.basePrice, 368);
+  assert.equal(kit.basePrice, 426);
   const fullRail = inventory.find(i => i.sku === 'OTO-401B');
   assert.ok(fullRail, 'OTO-401B missing');
   assert.equal(fullRail.basePrice, 481, 'OTO-401B Full Bed Rail Kit must stay at $481');

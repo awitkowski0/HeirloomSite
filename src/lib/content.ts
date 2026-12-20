@@ -116,10 +116,18 @@ export const getProductBySlug = cache((slug: string): ProductDetail | null => {
   return { productName: configurations[0].productName, slug, configurations };
 });
 
+/**
+ * CoS ask-gdcjbk (Phil t3254u): the Mini Newport Twin Bed Conversion Kit has no
+ * standalone page. It stays in the product index so the Mini Newport crib
+ * bundle can still offer it as an option row, but no route is generated for
+ * it, and next.config.ts answers its old URL with a 301 to the crib page.
+ */
+const NO_STANDALONE_PAGE_SLUGS = new Set(['mini-newport-twin-bed-conversion']);
+
 export const getAllProductSlugs = cache((): string[] =>
   getProductIndex()
     .map(p => p.slug)
-    .filter((s): s is string => Boolean(s))
+    .filter((s): s is string => Boolean(s) && !NO_STANDALONE_PAGE_SLUGS.has(s as string))
 );
 
 /**

@@ -166,6 +166,21 @@ const nextConfig: NextConfig = {
             },
           ]
         : []),
+      /*
+       * CoS ask-gdcjbk (Phil t3254u): the standalone Mini Newport Twin Bed
+       * Conversion page is removed. Its old URL answers 301 to the Mini
+       * Newport crib page, where the kit stays an option row.
+       */
+      {
+        source: '/product/mini-newport-twin-bed-conversion',
+        destination: '/product/mini-newport-with-mattress',
+        statusCode: 301,
+      },
+      {
+        source: '/product/mini-newport-twin-bed-conversion/:variant*',
+        destination: '/product/mini-newport-with-mattress',
+        statusCode: 301,
+      },
       // HeyCatch short links: /a-/z and /0-/9 are reserved for campaign URLs.
       {
         source: '/:l([a-z0-9])',
