@@ -72,9 +72,9 @@ export const CRIB_SEO: Readonly<Record<string, CribSeo>> = {
   },
   'mini-newport-with-mattress': {
     builder: 'OTO',
-    title: "Mini Newport Crib with Mattress, Solid Maple",
+    title: "Mini Newport Mini Crib with Mattress, Solid Hardwood",
     description:
-      "Mini Newport compact crib in solid brown maple with a 24x40-inch mattress, made to order in 10 stains. From Old Town Oak, made in USA. Ships in PA, NJ, MD.",
+      "Mini Newport compact mini crib with a 24-by-40-inch mattress, in solid hardwood. Converts to a twin bed with the kit. Shown in Brown Maple.",
   },
   'arched-top': {
     builder: 'FQP',
