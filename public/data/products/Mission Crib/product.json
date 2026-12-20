@@ -1,0 +1,45 @@
+{
+  "productName": "Mission Crib",
+  "category": "Cribs",
+  "draft": true,
+  "variantType": "finish",
+  "description": "Clean Mission lines give the Mission Crib from Old Town Oak a simple, steady presence in the nursery. It is made in solid Brown Maple. It measures 56½ inches wide, 45 inches high and 31 inches deep. When your little one is ready, the optional toddler conversion rail or bed rail turns it into a bed, and those rails are sold separately. Please contact us for other woods.\n\nIf you would like help choosing a finish, confirming timing, or picturing how this piece fits your nursery plans, use Get Personal Assistance. We reply the same or next business day so you can decide with full information, at your own pace.",
+  "extendedDescription": null,
+  "tags": [],
+  "addons": [],
+  "defaultVariant": "Natural",
+  "slug": "mission-crib",
+  "title": "Mission Crib",
+  "metaDescription": "Clean Mission lines give the Mission Crib from Old Town Oak a simple, steady presence in the nursery.",
+  "related": [],
+  "collection": "Mission",
+  "priceFlag": "UNAPPROVED",
+  "imageBlend": "normal",
+  "swatches": {
+    "Natural": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Natural.webp",
+    "Almond": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Almond-D22N11670.webp",
+    "Asbury Brown": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Asbury-Brown-D22N11672.webp",
+    "Carbon": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Carbon-D22N11676.webp",
+    "Earthtone": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Earthtone-D22N11678.webp",
+    "Ebony": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Ebony-D22K00585.webp",
+    "Harvest": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Harvest-D22N12826.webp",
+    "Manchester": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Manchester-D22N11686.webp",
+    "Michaels Cherry": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Michaels-Cherry-D22R01217.webp",
+    "Sandstone": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Sandstone-D22N08963.webp"
+  },
+  "bundle": [
+    "toddler-conversion-rail",
+    "full-bed-rail-kit",
+    "34-guard-rail",
+    "full-guard-rail",
+    "crib-mattress"
+  ],
+  "includes": [],
+  "bundleOptional": [
+    "34-guard-rail",
+    "full-guard-rail"
+  ],
+  "bundleUnchecked": [
+    "full-guard-rail"
+  ]
+}

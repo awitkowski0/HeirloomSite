@@ -1,0 +1,112 @@
+[
+  {
+    "variant": "Natural",
+    "label": "Natural",
+    "stains": [
+      "Natural"
+    ],
+    "basePrice": 2700,
+    "sku": "OTO-4101",
+    "dimensions": "58¾\"w x 43½\"h x 32½\"d",
+    "weight": null
+  },
+  {
+    "variant": "Almond",
+    "label": "Almond",
+    "stains": [
+      "Almond"
+    ],
+    "basePrice": 2700,
+    "sku": "OTO-4101",
+    "dimensions": "58¾\"w x 43½\"h x 32½\"d",
+    "weight": null
+  },
+  {
+    "variant": "Asbury Brown",
+    "label": "Asbury Brown",
+    "stains": [
+      "Asbury Brown"
+    ],
+    "basePrice": 2700,
+    "sku": "OTO-4101",
+    "dimensions": "58¾\"w x 43½\"h x 32½\"d",
+    "weight": null
+  },
+  {
+    "variant": "Carbon",
+    "label": "Carbon",
+    "stains": [
+      "Carbon"
+    ],
+    "basePrice": 2700,
+    "sku": "OTO-4101",
+    "dimensions": "58¾\"w x 43½\"h x 32½\"d",
+    "weight": null
+  },
+  {
+    "variant": "Earthtone",
+    "label": "Earthtone",
+    "stains": [
+      "Earthtone"
+    ],
+    "basePrice": 2700,
+    "sku": "OTO-4101",
+    "dimensions": "58¾\"w x 43½\"h x 32½\"d",
+    "weight": null
+  },
+  {
+    "variant": "Ebony",
+    "label": "Ebony",
+    "stains": [
+      "Ebony"
+    ],
+    "basePrice": 2700,
+    "sku": "OTO-4101",
+    "dimensions": "58¾\"w x 43½\"h x 32½\"d",
+    "weight": null
+  },
+  {
+    "variant": "Harvest",
+    "label": "Harvest",
+    "stains": [
+      "Harvest"
+    ],
+    "basePrice": 2700,
+    "sku": "OTO-4101",
+    "dimensions": "58¾\"w x 43½\"h x 32½\"d",
+    "weight": null
+  },
+  {
+    "variant": "Manchester",
+    "label": "Manchester",
+    "stains": [
+      "Manchester"
+    ],
+    "basePrice": 2700,
+    "sku": "OTO-4101",
+    "dimensions": "58¾\"w x 43½\"h x 32½\"d",
+    "weight": null
+  },
+  {
+    "variant": "Michaels Cherry",
+    "label": "Michaels Cherry",
+    "stains": [
+      "Michaels Cherry"
+    ],
+    "basePrice": 2700,
+    "sku": "OTO-4101",
+    "dimensions": "58¾\"w x 43½\"h x 32½\"d",
+    "weight": null
+  },
+  {
+    "variant": "Sandstone",
+    "label": "Sandstone",
+    "stains": [
+      "Sandstone"
+    ],
+    "basePrice": 2700,
+    "sku": "OTO-4101",
+    "dimensions": "58¾\"w x 43½\"h x 32½\"d",
+    "weight": null
+  }
+]
