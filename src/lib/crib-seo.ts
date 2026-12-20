@@ -48,15 +48,15 @@ export const CRIB_SEO: Readonly<Record<string, CribSeo>> = {
   },
   'mackenzie-crib-panel-back': {
     builder: 'OTO',
-    title: "Mackenzie Panel Back Convertible Crib",
+    title: "Mackenzie Panel Back Convertible Crib, Solid Hardwood",
     description:
-      "Mackenzie panel back 4-in-1 convertible crib in solid brown maple, made to order in 10 stains. From Old Town Oak, made in USA. Ships in PA, NJ and MD.",
+      "Mackenzie Panel Back 4-in-1 convertible crib in solid hardwood with a raised panel headboard. Shown in Brown Maple, other woods available.",
   },
   'mackenzie-crib-slat-back': {
     builder: 'OTO',
-    title: "Mackenzie Slat Back Convertible Crib",
+    title: "Mackenzie Slat Back Convertible Crib, Solid Hardwood",
     description:
-      "Mackenzie slat back 4-in-1 convertible crib in solid brown maple, clean lines, made to order in 10 stains. Old Town Oak, made in USA. Ships in PA, NJ, MD.",
+      "Mackenzie Slat Back 4-in-1 convertible crib in solid hardwood with an open slat design. Shown in Brown Maple, other woods available.",
   },
   'newport-crib': {
     builder: 'OTO',
