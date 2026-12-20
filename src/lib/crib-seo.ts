@@ -92,7 +92,7 @@ export const CRIB_SEO: Readonly<Record<string, CribSeo>> = {
     builder: 'FQP',
     title: "Darlington Convertible Crib, Made in PA",
     description:
-      "Darlington 4-in-1 convertible crib in solid brown maple with graceful detailing, made to order in PA by Fisher's Quality Products. Ships in PA, NJ and MD.",
+      "Darlington 4-in-1 convertible crib in solid hardwood, made in PA, with graceful detailing. Shown in Brown Maple, other woods available.",
   },
   'hudson': {
     builder: 'FQP',
