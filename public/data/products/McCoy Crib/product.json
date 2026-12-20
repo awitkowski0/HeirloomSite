@@ -11,7 +11,6 @@
   "slug": "mccoy-crib",
   "title": "McCoy Crib",
   "metaDescription": "The McCoy Crib from Old Town Oak is the starting point of the McCoy collection, made in solid Brown Maple.",
-  "related": [],
   "collection": "McCoy",
   "priceFlag": "UNAPPROVED",
   "imageBlend": "normal",
@@ -28,18 +27,6 @@
     "Sandstone": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Sandstone-D22N08963.webp"
   },
   "bundle": [
-    "mccoy-optional-toddler-conversion-rail",
-    "mccoy-optional-bed-rail",
-    "mccoy-34-guard-rail",
-    "mccoy-guard-rail",
     "crib-mattress"
-  ],
-  "includes": [],
-  "bundleOptional": [
-    "mccoy-34-guard-rail",
-    "mccoy-guard-rail"
-  ],
-  "bundleUnchecked": [
-    "mccoy-guard-rail"
   ]
 }
