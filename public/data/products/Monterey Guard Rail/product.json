@@ -1,6 +1,6 @@
 {
   "productName": "Monterey Guard Rail",
-  "category": "Accessories",
+  "category": "Guard Rails & Conversions",
   "draft": false,
   "variantType": "none",
   "description": "Parents who prefer a rail along the entire side of the bed can choose the Monterey Guard Rail, a full-length solid hardwood guard rail for the Monterey Crib after conversion. It helps keep your child on the mattress at night. It is not a standalone bed and is sold separately. Its lines follow the Monterey design. The photos show this piece in Brown Maple, and it is available in other hardwoods to coordinate with your furniture. Please contact us for other woods.\n\nIf you would like help choosing a finish, confirming timing, or picturing how this piece fits your nursery plans, use Get Personal Assistance. We reply the same or next business day so you can decide with full information, at your own pace.",
@@ -11,7 +11,14 @@
   "slug": "monterey-guard-rail",
   "title": "Monterey Guard Rail",
   "metaDescription": "Parents who prefer a rail along the entire side of the bed can choose the Monterey Guard Rail, a full-length solid hardwood guard rail for the Monterey...",
-  "related": [],
+  "related": [
+    "monterey-crib",
+    "monterey-3-drawer-nightstand",
+    "monterey-4-drawer-dresser",
+    "monterey-6-drawer-dresser",
+    "monterey-7-drawer-dresser",
+    "monterey-chest"
+  ],
   "collection": "Monterey",
   "priceFlag": "UNAPPROVED"
 }

@@ -1,6 +1,6 @@
 {
   "productName": "Monterey Optional Bed Rail",
-  "category": "Accessories",
+  "category": "Guard Rails & Conversions",
   "draft": false,
   "variantType": "none",
   "description": "The Monterey Optional Bed Rail is the solid hardwood rail that turns the Monterey Crib into a double bed after the toddler bed stage. The catalog shows the Monterey double bed at 55½ inches wide, 43 inches high and 78½ inches deep. Because the headboard and footboard stay in place, the bed keeps the Monterey design and the crib remains useful for years. It is sold separately. The photos show this piece in Brown Maple, and it is available in other hardwoods to coordinate with your furniture. Please contact us for other woods.\n\nIf you would like help choosing a finish, confirming timing, or picturing how this piece fits your nursery plans, use Get Personal Assistance. We reply the same or next business day so you can decide with full information, at your own pace.",
@@ -11,7 +11,14 @@
   "slug": "monterey-optional-bed-rail",
   "title": "Monterey Optional Bed Rail, Bed Conversion Rail",
   "metaDescription": "The Monterey Optional Bed Rail is the solid hardwood rail that turns the Monterey Crib into a double bed after the toddler bed stage.",
-  "related": [],
+  "related": [
+    "monterey-crib",
+    "monterey-3-drawer-nightstand",
+    "monterey-4-drawer-dresser",
+    "monterey-6-drawer-dresser",
+    "monterey-7-drawer-dresser",
+    "monterey-chest"
+  ],
   "collection": "Monterey",
   "priceFlag": "UNAPPROVED"
 }
