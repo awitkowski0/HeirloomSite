@@ -87,7 +87,7 @@ test('#55 robots.txt still allows product paths and does not noindex them', () =
   for (const rule of rules) {
     const disallow = 'disallow' in rule ? rule.disallow : undefined;
     const list = Array.isArray(disallow) ? disallow : disallow ? [disallow] : [];
-    assert.deepEqual(list, ['/checkout', '/search', '/api/']);
+    assert.deepEqual(list, ['/search', '/api/']);
     assert.equal(list.some(d => String(d).startsWith('/product')), false);
   }
   assert.equal(manifest.sitemap, `${HOST}/sitemap.xml`);

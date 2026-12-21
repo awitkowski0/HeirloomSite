@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/social-meta';
 import Link from 'next/link';
 import { jsonLdScript, returnPolicyPageJsonLd } from '@/lib/seo';
 import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   description:
     'Where we deliver, Curbside and White Glove options, shipping is charged at checkout, and builder lead times.',
   alternates: { canonical: '/shipping' },
-  openGraph: { url: '/shipping' },
+  ...socialMeta({ path: '/shipping' }),
 };
 
 export default function ShippingPage() {

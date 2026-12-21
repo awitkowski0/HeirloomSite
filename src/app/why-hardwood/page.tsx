@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/social-meta';
 import Link from 'next/link';
 import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   description:
     'What solid hardwood means for crib strength, longevity through conversion, finish behavior, and how to evaluate materials in the cribs we offer.',
   alternates: { canonical: '/why-hardwood' },
-  openGraph: { url: '/why-hardwood' },
+  ...socialMeta({ path: '/why-hardwood' }),
 };
 
 export default function HardwoodPage() {

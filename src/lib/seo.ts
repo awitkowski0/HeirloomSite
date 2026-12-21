@@ -354,6 +354,10 @@ export function productJsonLd(opts: {
   /** The price this page displays, in dollars. */
   priceDollars: number;
   inStock: boolean;
+  /** Product material, the same value as feed g:material (itemMaterial). Omitted when null. */
+  material?: string | null;
+  /** Finish shown, the same value as feed g:color (itemColor). Omitted when null. */
+  color?: string | null;
 }): JsonLd {
   const sku = opts.sku || null;
   const handling = handlingBusinessDays(sku);
@@ -367,6 +371,8 @@ export function productJsonLd(opts: {
     image: opts.images.map(absoluteUrl),
     ...(sku ? { sku } : {}),
     brand: { '@type': 'Brand', name: brand },
+    ...(opts.material ? { material: opts.material } : {}),
+    ...(opts.color ? { color: opts.color } : {}),
     url,
     offers: {
       '@type': 'Offer',

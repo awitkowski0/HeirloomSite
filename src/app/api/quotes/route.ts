@@ -18,6 +18,8 @@ import {
   TURNSTILE_ACTIONS,
 } from '@/lib/turnstile';
 import { createQuote } from '@/lib/quote';
+import { enforceLineQuantityCaps, reviewHoldFor } from '@/lib/order-guardrails';
+import { checkVelocity, recordOrder, normalizeEmail, normalizeAddress } from '@/lib/order-velocity';
 import { sendQuoteAlert, sendQuoteConfirmation } from '@/lib/email';
 
 export const runtime = 'nodejs';
@@ -50,8 +52,19 @@ export async function POST(req: Request) {
       TURNSTILE_ACTIONS.checkout
     );
 
+    // Per-line quantity caps (Phil t3304u): crib 2, case piece 2, add-ons and rail kits 4.
+    enforceLineQuantityCaps(body.cart);
+
     const shipping = validateShipping(body);
     requireTermsAcceptance(body);
+
+    // Velocity limit (Phil t3304u): at most 2 orders in 24 hours per email or
+    // shipping address. Checked before anything is created.
+    const velocityKeys = [
+      'email:' + normalizeEmail(shipping.email),
+      'address:' + normalizeAddress([shipping.address, shipping.city, shipping.state, shipping.zip]),
+    ];
+    checkVelocity(velocityKeys);
 
     const requestedPayment = isPaymentOption(body.paymentOption) ? body.paymentOption : 'deposit';
     const shippingMethod = requireShippingMethod(body);
@@ -79,7 +92,20 @@ export async function POST(req: Request) {
     // the invoice a customer gets back is keyed to what we actually billed.
     const paymentOption = resolvePaymentOption(requestedPayment, priced.totalCents);
 
+    // Review hold (Phil t3304u): total above $6,000 or more than 6 lines. The order is
+    // still recorded as a draft invoice, which charges nothing; the hold is marked in the
+    // shop alert email and logged for admin review before the deposit invoice is sent. Writing the flag onto
+    // the Stripe invoice would change the Stripe call, so it is not done here.
+    const reviewHold = reviewHoldFor(priced);
+
     const quote = await createQuote(priced, shipping, paymentOption);
+    recordOrder(velocityKeys);
+    if (reviewHold.hold) {
+      console.warn(
+        'REVIEW HOLD before deposit: order ' + quote.orderRef + ' needs admin review (' +
+          reviewHold.reasons.join(', ') + ').'
+      );
+    }
 
     /*
      * Awaited, not fired and forgotten.
@@ -90,7 +116,7 @@ export async function POST(req: Request) {
      * the request - only delay it.
      */
     const livemode = process.env.STRIPE_SECRET_KEY?.startsWith('sk_live') ?? false;
-    const alert = sendQuoteAlert(priced, shipping, quote, livemode);
+    const alert = sendQuoteAlert(priced, shipping, quote, livemode, reviewHold.hold ? reviewHold.reasons : []);
     /*
      * Tracked separately from the shop alert because the client is told about
      * it. The success screen used to promise an email unconditionally, which

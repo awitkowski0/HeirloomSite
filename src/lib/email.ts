@@ -314,7 +314,8 @@ export async function sendQuoteAlert(
   priced: PricedCart,
   shipping: ShippingDetails,
   quote: QuoteResult,
-  livemode: boolean
+  livemode: boolean,
+  reviewFlags: readonly string[] = []
 ): Promise<boolean> {
   const to = notificationRecipients();
   if (to.length === 0) {
@@ -340,7 +341,15 @@ export async function sendQuoteAlert(
       ? '<p><strong>Customer chose Affirm.</strong> The invoice is pay-in-full; Affirm appears on it as long as it is enabled in payment method settings.</p>'
       : '';
 
+  /* Review hold (CoS ask-x5kxzq): a held order is marked in the shop alert the
+     owner already receives, so a person sees it before the deposit is sent. */
+  const reviewBlock = reviewFlags.length > 0
+    ? `<p style="color:#9b1c1c"><strong>${reviewFlags.map(esc).join('<br>')}</strong><br>Please review this order before the deposit invoice is sent.</p>`
+    : '';
+  const reviewSubject = reviewFlags.length > 0 ? 'REVIEW: ' : '';
+
   const html = `
+    ${reviewBlock}
     <p><strong>New quote ${esc(quote.orderRef)}</strong>${livemode ? '' : ' [TEST MODE]'}</p>
     <p>A draft invoice is waiting. Review the stain and the price, then send it:<br>
     <a href="${dashboard}">${dashboard}</a></p>
@@ -353,7 +362,7 @@ export async function sendQuoteAlert(
     ${esc(shipping.address)}<br>${esc(shipping.city)}, ${esc(shipping.state)} ${esc(shipping.zip)}</p>
     ${paTax}
   `;
-  return send(to, `[${livemode ? 'Order' : 'TEST'}] New quote ${quote.orderRef} — ${money(quote.split.dueNowCents)} due`, html);
+  return send(to, `${reviewSubject}[${livemode ? 'Order' : 'TEST'}] New quote ${quote.orderRef} — ${money(quote.split.dueNowCents)} due`, html);
 }
 
 // ---------------------------------------------------------------------------

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/social-meta';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { faqPageJsonLd, jsonLdScript } from '@/lib/seo';
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   description:
     'Answers on solid hardwood cribs, finishes, 4-in-1 conversion, ordering, shipping, and safety standards from Heirloom Cribs & More (Nazareth / Lehigh Valley, PA).',
   alternates: { canonical: '/faq' },
-  openGraph: { url: '/faq' },
+  ...socialMeta({ path: '/faq' }),
 };
 
 /*
