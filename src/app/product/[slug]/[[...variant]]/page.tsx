@@ -158,7 +158,6 @@ function load(slug: string, variant: string[] | undefined) {
     shownStain && shownStain.image ? stainLabel(shownStain.name) || null : itemColor(config);
   const jsonLdMaterial = itemMaterial(config);
 
-
   return { product, resolved, config, stain, jsonLdColor, jsonLdMaterial };
 }
 
@@ -167,6 +166,18 @@ function load(slug: string, variant: string[] | undefined) {
  * titles. Page only; feed.xml titles do not read either map (SYNC-1).
  */
 const PAGE_BASE_TITLES: Readonly<Record<string, string>> = { ...FIRST_RECS_BASE_TITLES, ...CRIB_SEO_TITLES };
+
+/** The price ProductConfigurator shows on first paint, as the JSON-LD Offer uses it. */
+function productSharePrice(
+  config: { basePrice: number; stains: { name: string; inStock?: boolean; priceAddition?: number }[] },
+  resolvedStain: string | null
+): number {
+  const priced =
+    (resolvedStain && config.stains.find(s => s.name === resolvedStain && s.inStock !== false)) ||
+    config.stains.find(s => s.inStock !== false) ||
+    config.stains[0];
+  return (Number(config.basePrice) || 0) + (Number(priced?.priceAddition) || 0);
+}
 
 export async function generateMetadata({
   params,
@@ -216,7 +227,6 @@ export async function generateMetadata({
     description,
     alternates: { canonical },
     openGraph: {
-      type: 'website',
       title,
       description,
       url: canonical,
@@ -330,6 +340,13 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
 
   return (
     <div className="container product-page">
+      {/* AI shopping (HPA #65): Open Graph product type. Next rejects "product"
+          in metadata.openGraph.type and writes metadata.other as name=, so the
+          tag is rendered here; React hoists it into <head>. */}
+      <meta property="og:type" content="product" />
+      {/* Price tags use the same first-paint price the page and JSON-LD Offer show. */}
+      <meta property="product:price:amount" content={productSharePrice(data.config, resolved.stain).toFixed(2)} />
+      <meta property="product:price:currency" content="USD" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
