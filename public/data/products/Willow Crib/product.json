@@ -1,0 +1,324 @@
+{
+  "productName": "Willow Crib",
+  "category": "Cribs",
+  "draft": false,
+  "variantType": "finish",
+  "description": "The Willow Crib is a solid hardwood convertible crib with straight, evenly spaced slats and gently tapered legs that give it a light, open look. The simple lines feel calm in a nursery and work with soft, natural decor. It measures 55 inches wide, 36 inches high and 31 inches deep, and it is sold as the crib alone. As your child grows, a toddler conversion rail turns it into a toddler bed, and the double bed rails turn it into a bed; those rails are sold separately on this page. Solid hardwood construction gives the crib the strength to be taken apart and rebuilt through each stage. The Willow 3 Drawer Nightstand, 6 and 7 Drawer Dressers and Chest complete the Willow collection. The photos show this piece in Brown Maple. It is also available in other hardwoods, so please contact us for other woods.\n\nIf you would like help choosing a finish, confirming timing, or picturing how this piece fits your nursery plans, use Get Personal Assistance. We reply the same or next business day so you can decide with full information, at your own pace.",
+  "extendedDescription": null,
+  "tags": [],
+  "addons": [],
+  "defaultVariant": "Natural",
+  "slug": "willow-crib",
+  "title": "Willow Crib",
+  "metaDescription": "Willow solid hardwood convertible crib with straight slats and tapered legs. Converts to a toddler bed and a bed. Shown in Brown Maple.",
+  "bundle": [
+    "willow-optional-toddler-conversion-rail",
+    "willow-double-bed-rail",
+    "willow-34-guard-rail",
+    "willow-guard-rail",
+    "crib-mattress"
+  ],
+  "collection": "Willow",
+  "priceFlag": "UNAPPROVED",
+  "swatches": {
+    "Natural": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Natural.webp",
+    "Almond": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Almond-D22N11670.webp",
+    "Asbury Brown": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Asbury-Brown-D22N11672.webp",
+    "Carbon": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Carbon-D22N11676.webp",
+    "Earthtone": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Earthtone-D22N11678.webp",
+    "Ebony": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Ebony-D22K00585.webp",
+    "Harvest": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Harvest-D22N12826.webp",
+    "Manchester": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Manchester-D22N11686.webp",
+    "Michaels Cherry": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Michaels-Cherry-D22R01217.webp",
+    "Sandstone": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Sandstone-D22N08963.webp"
+  },
+  "imageSlots": [
+    {
+      "slot": "HERO-01",
+      "filename": "willow-crib-01-hero.webp",
+      "alt": "Willow Crib in Brown Maple, Natural finish",
+      "caption": null
+    },
+    {
+      "slot": "ANGLE-02",
+      "filename": "willow-crib-02-angle.webp",
+      "alt": null,
+      "caption": null
+    },
+    {
+      "slot": "ANGLE-03",
+      "filename": "willow-crib-03-angle.webp",
+      "alt": null,
+      "caption": null
+    },
+    {
+      "slot": "DETAIL-05",
+      "filename": "willow-crib-04-detail.webp",
+      "alt": null,
+      "caption": null
+    },
+    {
+      "slot": "DETAIL-06",
+      "filename": "willow-crib-05-detail.webp",
+      "alt": null,
+      "caption": null
+    },
+    {
+      "slot": "LIFESTYLE-09",
+      "filename": "willow-crib-06-lifestyle.webp",
+      "alt": "Willow Crib in a nursery room setting with the Willow 6 Drawer Dresser",
+      "caption": "Pictured with the Willow 6 Drawer Dresser, sold separately"
+    },
+    {
+      "slot": "LIFESTYLE-10",
+      "filename": "willow-crib-07-lifestyle.webp",
+      "alt": "Willow Crib in a nursery room setting with the Willow 6 Drawer Dresser, wider view",
+      "caption": "Pictured with the Willow 6 Drawer Dresser, sold separately"
+    },
+    {
+      "slot": "SCALE-12",
+      "filename": "willow-crib-08-scale.webp",
+      "alt": null,
+      "caption": null
+    },
+    {
+      "slot": "STAGE-13",
+      "filename": "willow-crib-09-stage.webp",
+      "alt": null,
+      "caption": null
+    },
+    {
+      "slot": "STAGE-14",
+      "filename": "willow-crib-10-stage.webp",
+      "alt": null,
+      "caption": null
+    },
+    {
+      "slot": "JOINT-01",
+      "filename": "willow-crib-11-joint.webp",
+      "alt": null,
+      "caption": null
+    },
+    {
+      "slot": "HARDWARE-03",
+      "filename": "willow-crib-12-hardware.webp",
+      "alt": null,
+      "caption": null
+    },
+    {
+      "slot": "FRAME-04",
+      "filename": "willow-crib-13-frame.webp",
+      "alt": null,
+      "caption": null
+    },
+    {
+      "slot": "FINISH-ALMOND",
+      "filename": "willow-crib-03-stain-almond.webp",
+      "alt": "Willow Crib in Brown Maple, Almond finish",
+      "caption": null
+    },
+    {
+      "slot": "FINISH-ASBURY-BROWN",
+      "filename": "willow-crib-04-stain-asbury-brown.webp",
+      "alt": "Willow Crib in Brown Maple, Asbury Brown finish",
+      "caption": null
+    },
+    {
+      "slot": "FINISH-CARBON",
+      "filename": "willow-crib-05-stain-carbon.webp",
+      "alt": "Willow Crib in Brown Maple, Carbon finish",
+      "caption": null
+    },
+    {
+      "slot": "FINISH-EARTHTONE",
+      "filename": "willow-crib-06-stain-earthtone.webp",
+      "alt": "Willow Crib in Brown Maple, Earthtone finish",
+      "caption": null
+    },
+    {
+      "slot": "FINISH-EBONY",
+      "filename": "willow-crib-07-stain-ebony.webp",
+      "alt": "Willow Crib in Brown Maple, Ebony finish",
+      "caption": null
+    },
+    {
+      "slot": "FINISH-HARVEST",
+      "filename": "willow-crib-08-stain-harvest.webp",
+      "alt": "Willow Crib in Brown Maple, Harvest finish",
+      "caption": null
+    },
+    {
+      "slot": "FINISH-MANCHESTER",
+      "filename": "willow-crib-09-stain-manchester.webp",
+      "alt": "Willow Crib in Brown Maple, Manchester finish",
+      "caption": null
+    },
+    {
+      "slot": "FINISH-MICHAELS-CHERRY",
+      "filename": "willow-crib-10-stain-michaels-cherry.webp",
+      "alt": "Willow Crib in Brown Maple, Michaels Cherry finish",
+      "caption": null
+    },
+    {
+      "slot": "FINISH-SANDSTONE",
+      "filename": "willow-crib-11-stain-sandstone.webp",
+      "alt": "Willow Crib in Brown Maple, Sandstone finish",
+      "caption": null
+    }
+  ],
+  "packageOptions": [
+    {
+      "id": "oto-1603",
+      "name": "Willow 3 Drawer Nightstand",
+      "sku": "OTO-1603",
+      "kind": "set-piece",
+      "price": 1108,
+      "priceFlag": "UNAPPROVED",
+      "enabled": true,
+      "image": "willow-3-drawer-nightstand.webp",
+      "alt": "Willow 3 Drawer Nightstand"
+    },
+    {
+      "id": "oto-1606",
+      "name": "Willow 6 Drawer Dresser",
+      "sku": "OTO-1606",
+      "kind": "set-piece",
+      "price": 2097,
+      "priceFlag": "UNAPPROVED",
+      "enabled": true,
+      "image": "willow-6-drawer-dresser.webp",
+      "alt": "Willow 6 Drawer Dresser, pictured with the Willow Box Top, sold separately"
+    },
+    {
+      "id": "oto-1607",
+      "name": "Willow 7 Drawer Dresser",
+      "sku": "OTO-1607",
+      "kind": "set-piece",
+      "price": 2226,
+      "priceFlag": "UNAPPROVED",
+      "enabled": true,
+      "image": "willow-7-drawer-dresser-03-stain-almond.webp",
+      "alt": "Willow 7 Drawer Dresser"
+    },
+    {
+      "id": "oto-1610",
+      "name": "Willow Chest",
+      "sku": "OTO-1610",
+      "kind": "set-piece",
+      "price": 2145,
+      "priceFlag": "UNAPPROVED",
+      "enabled": true,
+      "image": "willow-chest.webp",
+      "alt": "Willow Chest"
+    },
+    {
+      "id": "OTO-1625",
+      "name": "Willow Box Top",
+      "sku": "OTO-1625",
+      "kind": "add-on",
+      "price": 358,
+      "priceFlag": "UNAPPROVED",
+      "enabled": true
+    },
+    {
+      "id": "OTO-1601A",
+      "name": "Optional Toddler Conversion Rail for the Willow Crib",
+      "sku": "OTO-1601A",
+      "kind": "add-on",
+      "price": 171,
+      "priceFlag": "UNAPPROVED",
+      "enabled": true,
+      "alt": "Shown converted; rail kit sold separately"
+    },
+    {
+      "id": "OTO-1601B",
+      "name": "Double Bed Rail for the Willow Crib",
+      "sku": "OTO-1601B",
+      "kind": "add-on",
+      "price": 426,
+      "priceFlag": "UNAPPROVED",
+      "enabled": true,
+      "alt": "Shown converted; rail kit sold separately"
+    },
+    {
+      "id": "OTO-1675",
+      "name": "3/4 Guard Rail for the Willow Crib",
+      "sku": "OTO-1675",
+      "kind": "add-on",
+      "price": 316,
+      "priceFlag": "UNAPPROVED",
+      "enabled": true
+    },
+    {
+      "id": "OTO-1690",
+      "name": "Guard Rail for the Willow Crib",
+      "sku": "OTO-1690",
+      "kind": "add-on",
+      "price": 308,
+      "priceFlag": "UNAPPROVED",
+      "enabled": true
+    }
+  ],
+  "packageRelated": [
+    {
+      "name": "Willow 3 Drawer Nightstand",
+      "sku": "OTO-1603",
+      "category": "Nightstands",
+      "price": 1108,
+      "priceFlag": "UNAPPROVED",
+      "image": "willow-3-drawer-nightstand-01-stain-natural.webp",
+      "alt": "Willow 3 Drawer Nightstand"
+    },
+    {
+      "name": "Willow 6 Drawer Dresser",
+      "sku": "OTO-1606",
+      "category": "Dressers",
+      "price": 2097,
+      "priceFlag": "UNAPPROVED",
+      "image": "willow-6-drawer-dresser-01-stain-natural.webp",
+      "alt": "Willow 6 Drawer Dresser, pictured with the Willow Box Top, sold separately",
+      "caption": "Pictured with the Willow Box Top, sold separately"
+    },
+    {
+      "name": "Willow 7 Drawer Dresser",
+      "sku": "OTO-1607",
+      "category": "Dressers",
+      "price": 2226,
+      "priceFlag": "UNAPPROVED",
+      "image": "willow-7-drawer-dresser-01-hero.webp",
+      "alt": "Willow 7 Drawer Dresser"
+    },
+    {
+      "name": "Willow Chest",
+      "sku": "OTO-1610",
+      "category": "Dressers",
+      "price": 2145,
+      "priceFlag": "UNAPPROVED",
+      "image": "willow-chest-01-stain-natural.webp",
+      "alt": "Willow Chest"
+    }
+  ],
+  "imageCaptions": {
+    "willow-crib-06-lifestyle.webp": "Pictured with the Willow 6 Drawer Dresser, sold separately",
+    "willow-crib-07-lifestyle.webp": "Pictured with the Willow 6 Drawer Dresser, sold separately"
+  },
+  "woodTypes": [
+    {
+      "name": "Brown Maple"
+    }
+  ],
+  "imageBlend": "normal",
+  "bundleOptional": [
+    "willow-34-guard-rail",
+    "willow-guard-rail"
+  ],
+  "bundleUnchecked": [
+    "willow-guard-rail"
+  ],
+  "related": [
+    "willow-6-drawer-dresser",
+    "willow-7-drawer-dresser",
+    "willow-chest",
+    "willow-3-drawer-nightstand"
+  ]
+}
