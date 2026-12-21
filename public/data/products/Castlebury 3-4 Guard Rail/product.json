@@ -1,6 +1,6 @@
 {
   "productName": "Castlebury 3/4 Guard Rail",
-  "category": "Accessories",
+  "category": "Guard Rails & Conversions",
   "draft": false,
   "variantType": "none",
   "description": "Once the Castlebury Crib has been converted to a bed, the Castlebury 3/4 Guard Rail adds a solid hardwood rail along three quarters of the side. Your child can still climb in and out through the open section, and the rail helps keep them on the mattress. It is not a standalone bed and is sold separately. It pairs with the Castlebury collection and its waterfall edge detailing. The photos show this piece in Brown Maple, and it is available in other hardwoods to coordinate with your furniture. Please contact us for other woods.\n\nIf you would like help choosing a finish, confirming timing, or picturing how this piece fits your nursery plans, use Get Personal Assistance. We reply the same or next business day so you can decide with full information, at your own pace.",
@@ -11,7 +11,14 @@
   "slug": "castlebury-34-guard-rail",
   "title": "Castlebury 3/4 Guard Rail",
   "metaDescription": "Once the Castlebury Crib has been converted to a bed, the Castlebury 3/4 Guard Rail adds a solid hardwood rail along three quarters of the side.",
-  "related": [],
+  "related": [
+    "castlebury-crib",
+    "castlebury-3-drawer-nightstand",
+    "castlebury-4-drawer-dresser",
+    "castlebury-6-drawer-dresser",
+    "castlebury-7-drawer-dresser",
+    "castlebury-chest"
+  ],
   "collection": "Castlebury",
   "priceFlag": "UNAPPROVED"
 }
