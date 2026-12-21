@@ -119,9 +119,9 @@ test('/products/all-cribs is gone as a route and 308s to /products/cribs', async
   assert.equal(rule!.permanent, true);
 });
 
-test('sitemap: 89 URLs, lastmod on every URL, no all-cribs, no vercel.app, no build stamp', async () => {
+test('sitemap: 90 URLs, lastmod on every URL, no all-cribs, no vercel.app, no build stamp', async () => {
   const entries = await sitemap();
-  assert.equal(entries.length, 89);
+  assert.equal(entries.length, 90);
   const now = Date.now();
   for (const e of entries) {
     assert.ok(e.lastModified, 'no lastmod: ' + e.url);

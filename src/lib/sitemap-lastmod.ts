@@ -31,6 +31,7 @@ export const SITEMAP_LASTMOD: Readonly<Record<string, string>> = {
   '/guides/how-to-clean-a-wooden-crib': '2026-11-23T07:55:41-05:00',
   '/guides/are-convertible-cribs-worth-it': '2026-12-07T07:32:00-05:00',
   '/guides/crib-conversion-kit-compatibility-checks': '2026-12-10T07:00:00-05:00',
+  '/guides/made-in-usa-cribs': '2026-12-21T12:00:00-05:00',
   '/contact': '2026-12-13T00:25:42-05:00',
   '/about-heirloom': '2026-12-13T00:25:42-05:00',
   '/builders': '2026-12-13T04:48:13-05:00',
