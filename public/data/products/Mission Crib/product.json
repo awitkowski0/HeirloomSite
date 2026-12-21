@@ -1,0 +1,49 @@
+{
+  "productName": "Mission Crib",
+  "category": "Cribs",
+  "draft": false,
+  "variantType": "finish",
+  "description": "The Mission Crib from Old Town Oak is a solid hardwood convertible crib with clean Mission lines that give it a simple, steady presence in the nursery. The straightforward design suits parents who prefer an unfussy, classic look. It measures 56½ inches wide, 45 inches high and 31 inches deep. When your little one is ready, the optional toddler conversion rail turns it into a toddler bed, and the optional bed rail turns it into a bed; those rails are sold separately. Because a convertible crib is taken apart and rebuilt as a child grows, solid hardwood construction matters, and it is what makes this crib a piece to keep. Guard rails are offered for use once the crib becomes a bed. The photos show this piece in Brown Maple. It is also available in other hardwoods, so please contact us for other woods.\n\nIf you would like help choosing a finish, confirming timing, or picturing how this piece fits your nursery plans, use Get Personal Assistance. We reply the same or next business day so you can decide with full information, at your own pace.",
+  "extendedDescription": null,
+  "tags": [],
+  "addons": [],
+  "defaultVariant": "Natural",
+  "slug": "mission-crib",
+  "title": "Mission Crib",
+  "metaDescription": "Mission solid hardwood convertible crib with clean Mission lines by Old Town Oak. Converts to a toddler bed and a bed. Shown in Brown Maple.",
+  "collection": "Mission",
+  "priceFlag": "UNAPPROVED",
+  "imageBlend": "normal",
+  "swatches": {
+    "Natural": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Natural.webp",
+    "Almond": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Almond-D22N11670.webp",
+    "Asbury Brown": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Asbury-Brown-D22N11672.webp",
+    "Carbon": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Carbon-D22N11676.webp",
+    "Earthtone": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Earthtone-D22N11678.webp",
+    "Ebony": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Ebony-D22K00585.webp",
+    "Harvest": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Harvest-D22N12826.webp",
+    "Manchester": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Manchester-D22N11686.webp",
+    "Michaels Cherry": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Michaels-Cherry-D22R01217.webp",
+    "Sandstone": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Sandstone-D22N08963.webp"
+  },
+  "bundle": [
+    "mission-optional-toddler-conversion-rail",
+    "mission-optional-bed-rail",
+    "mission-34-guard-rail",
+    "mission-full-guard-rail",
+    "crib-mattress"
+  ],
+  "bundleOptional": [
+    "mission-34-guard-rail",
+    "mission-full-guard-rail"
+  ],
+  "bundleUnchecked": [
+    "mission-full-guard-rail"
+  ],
+  "related": [
+    "mission-34-guard-rail",
+    "mission-full-guard-rail",
+    "mission-optional-bed-rail",
+    "mission-optional-toddler-conversion-rail"
+  ]
+}
