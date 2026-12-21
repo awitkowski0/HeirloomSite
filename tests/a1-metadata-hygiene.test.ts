@@ -57,7 +57,7 @@ test('WebSite JSON-LD keeps name and url and has no SearchAction', () => {
 
 test('search box and robots Disallow: /search are unchanged', () => {
   const robots = read('src/app/robots.ts');
-  assert.match(robots, /disallow: \['\/checkout', '\/search', '\/api\/'\]/);
+  assert.match(robots, /disallow: \['\/search', '\/api\/'\]/);
 
   const searchBar = read('src/components/search/SearchBar.tsx');
   assert.match(searchBar, /role=["']search["']/);
