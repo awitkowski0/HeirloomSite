@@ -12,6 +12,7 @@ import {
   jsonLdScript,
 } from '@/lib/seo';
 import { galleryImagesFor } from '@/lib/images';
+import { itemColor, itemMaterial } from '@/lib/merchant-feed';
 import { humanizeWood, stainLabel, variantLabel } from '@/lib/labels';
 import { resolveVariant, variantPathsFor, variantHref, productCanonicalPath } from '@/lib/variants';
 import { TYPED_TITLE_NAMES, productTitleName } from '@/lib/product-title';
@@ -146,7 +147,19 @@ function load(slug: string, variant: string[] | undefined) {
     config.stains.find(s => s.inStock) ||
     config.stains[0];
 
-  return { product, resolved, config, stain };
+  /*
+   * AI shopping (HPA #666 Instinct S1, #65 Muse): Product JSON-LD material and
+   * color come from the same functions the feed uses for g:material and
+   * g:color. On a Fisher stain page (/product/<slug>/brown_maple/<stain>) the
+   * feed has one row per crib, so color is the stain that page shows.
+   */
+  const shownStain = resolved.stain ? config.stains.find(s => s.name === resolved.stain) : undefined;
+  const jsonLdColor =
+    shownStain && shownStain.image ? stainLabel(shownStain.name) || null : itemColor(config);
+  const jsonLdMaterial = itemMaterial(config);
+
+
+  return { product, resolved, config, stain, jsonLdColor, jsonLdMaterial };
 }
 
 /**
@@ -223,7 +236,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   const data = load(slug, variant);
   if (!data) notFound();
 
-  const { product, resolved } = data;
+  const { product, resolved, jsonLdColor, jsonLdMaterial } = data;
   const primary = product.configurations[0];
   const images = galleryImagesFor(product.configurations);
   const category = primary.category;
@@ -329,6 +342,8 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
               sku: offer.sku,
               priceDollars: offer.priceDollars,
               inStock: offer.inStock,
+              material: jsonLdMaterial,
+              color: jsonLdColor,
             })
           ),
         }}
