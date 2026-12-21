@@ -1,6 +1,6 @@
 {
   "productName": "Full Bedrails & Slats Conversion Kit",
-  "category": "Accessories",
+  "category": "Guard Rails & Conversions",
   "draft": false,
   "variantType": "none",
   "description": "Fisher's Full Bedrails & Slats Conversion Kit is a solid hardwood conversion kit that turns a Fisher's crib into a full-size bed. It includes bed rails, slats and hardware, and it is available on all Fisher's crib styles. It is sold separately from the crib. This is the last stage for a convertible crib, and it lets the headboard and footboard stay in use as your child grows into a bigger bed. The slats support the mattress in place of a separate foundation. The photos show this piece in Brown Maple, and it is available in other hardwoods to coordinate with your furniture. Please contact us for other woods.\n\nIf you would like help choosing a finish, confirming timing, or picturing how this piece fits your nursery plans, use Get Personal Assistance. We reply the same or next business day so you can decide with full information, at your own pace.",
@@ -11,7 +11,15 @@
   "slug": "fqp-full-bedrails-slats-conversion-kit",
   "title": "Fisher's Full Bedrails & Slats Conversion Kit",
   "metaDescription": "Fisher's Full Bedrails & Slats Conversion Kit is a solid hardwood conversion kit that turns a Fisher's crib into a full-size bed.",
-  "related": [],
+  "related": [
+    "arched-top",
+    "bloomington",
+    "darlington",
+    "hudson",
+    "mission",
+    "moyerton",
+    "princeton"
+  ],
   "collection": "FQP Common",
   "priceFlag": "UNAPPROVED"
 }
