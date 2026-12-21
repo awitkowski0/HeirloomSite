@@ -66,9 +66,9 @@ export const CRIB_SEO: Readonly<Record<string, CribSeo>> = {
   },
   'west-lake-crib': {
     builder: 'OTO',
-    title: "West Lake Convertible Crib, Solid Wood",
+    title: "West Lake Convertible Crib, Solid Hardwood",
     description:
-      "West Lake 4-in-1 convertible crib with raised panels and shaped legs, solid hardwood, made to order. From Old Town Oak, made in USA. Ships in PA, NJ, MD.",
+      "West Lake 4-in-1 convertible crib in solid hardwood with raised panels and shaped legs. Shown in Brown Maple, other woods available.",
   },
   'mini-newport-with-mattress': {
     builder: 'OTO',
