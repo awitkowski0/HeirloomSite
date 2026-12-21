@@ -80,7 +80,7 @@ export const CRIB_SEO: Readonly<Record<string, CribSeo>> = {
     builder: 'FQP',
     title: "Arched Top Convertible Crib, Made in PA",
     description:
-      "Arched Top 4-in-1 convertible crib in solid brown maple with a gentle arched headboard, made to order in 11 stains by Fisher's Quality Products in PA.",
+      "Arched Top 4-in-1 convertible crib in solid hardwood, made in PA, with a gently arched headboard. Shown in Brown Maple, other woods available.",
   },
   'bloomington': {
     builder: 'FQP',
