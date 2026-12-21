@@ -153,6 +153,9 @@ export default function Footer() {
                 <Link href="/guides/crib-conversion-kit-compatibility-checks">Crib Conversion Kit Compatibility Checks</Link>
               </li>
               <li>
+                <Link href="/guides/made-in-usa-cribs">Made in USA Cribs Built for the Years Ahead</Link>
+              </li>
+              <li>
                 {/* A plain <a>: see src/app/blog/page.tsx for why not <Link>. */}
                 <a href="/blog">Blog</a>
               </li>

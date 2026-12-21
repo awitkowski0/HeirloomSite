@@ -47,6 +47,13 @@ export const STANDALONE_GUIDES: readonly GuideListItem[] = [
     dateModified: '2026-12-10T07:00:00-05:00',
     lede: 'Crib conversion kit compatibility depends on the exact crib model, hardware, and rail design. Learn what to confirm before you order hardwood furniture.',
   },
+  {
+    slug: 'made-in-usa-cribs',
+    title: 'Made in USA Cribs Built for the Years Ahead',
+    // First published with this page, from Soro article 95a9a474 (21 Dec 2026).
+    dateModified: '2026-12-21T12:00:00-05:00',
+    lede: 'Made in USA cribs can offer solid hardwood, lasting design, and clear conversion planning. Learn what to ask before you order a nursery crib with care.',
+  },
 ];
 
 export function toListItem(g: Pick<Guide, 'slug' | 'title' | 'dateModified' | 'answerFirst'> & { ogImage?: Guide['ogImage'] }): GuideListItem {
