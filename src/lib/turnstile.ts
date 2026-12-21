@@ -20,8 +20,8 @@ import { SITE_URL } from './seo';
  * siteverify is called from here and only from here. It takes the secret key,
  * so a browser can never be trusted to make this call.
  *
- * Inert until TURNSTILE_SECRET_KEY is set, so a deployment without Cloudflare
- * keeps working. Once set it fails CLOSED: a missing, invalid, replayed or
+ * In production, a missing TURNSTILE_SECRET_KEY rejects the submission (Phil t3304u).
+ * Outside production it stays inert until TURNSTILE_SECRET_KEY is set. Once set it fails CLOSED: a missing, invalid, replayed or
  * mismatched token is rejected rather than waved through.
  */
 
@@ -135,6 +135,18 @@ export async function verifyTurnstile(
 ): Promise<void> {
   const secret = process.env.TURNSTILE_SECRET_KEY;
   if (!secret) {
+    // Fail closed in production (Phil t3304u, Instinct S3): without the secret no
+    // token can be verified, so an order is rejected rather than waved through.
+    // Local development and tests without the secret keep the old inert path.
+    if (process.env.NODE_ENV === 'production' || process.env.VERCEL_ENV === 'production') {
+      console.error(
+        'Turnstile secret TURNSTILE_SECRET_KEY is not set in production; rejecting the '
+          + 'checkout submission because its token cannot be verified.'
+      );
+      throw new TurnstileError(
+        'We could not verify your browser. Please contact us and we will help you place your order.'
+      );
+    }
     if (process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && !warnedHalfConfigured) {
       warnedHalfConfigured = true;
       console.error(
