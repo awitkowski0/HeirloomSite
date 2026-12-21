@@ -39,5 +39,11 @@
   ],
   "bundleUnchecked": [
     "mission-full-guard-rail"
+  ],
+  "related": [
+    "mission-34-guard-rail",
+    "mission-full-guard-rail",
+    "mission-optional-bed-rail",
+    "mission-optional-toddler-conversion-rail"
   ]
 }
