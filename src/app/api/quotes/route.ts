@@ -93,8 +93,8 @@ export async function POST(req: Request) {
     const paymentOption = resolvePaymentOption(requestedPayment, priced.totalCents);
 
     // Review hold (Phil t3304u): total above $6,000 or more than 6 lines. The order is
-    // still recorded as a draft invoice, which charges nothing; the hold is logged
-    // for admin review before the deposit invoice is sent. Writing the flag onto
+    // still recorded as a draft invoice, which charges nothing; the hold is marked in the
+    // shop alert email and logged for admin review before the deposit invoice is sent. Writing the flag onto
     // the Stripe invoice would change the Stripe call, so it is not done here.
     const reviewHold = reviewHoldFor(priced);
 
@@ -116,7 +116,7 @@ export async function POST(req: Request) {
      * the request - only delay it.
      */
     const livemode = process.env.STRIPE_SECRET_KEY?.startsWith('sk_live') ?? false;
-    const alert = sendQuoteAlert(priced, shipping, quote, livemode);
+    const alert = sendQuoteAlert(priced, shipping, quote, livemode, reviewHold.hold ? reviewHold.reasons : []);
     /*
      * Tracked separately from the shop alert because the client is told about
      * it. The success screen used to promise an email unconditionally, which

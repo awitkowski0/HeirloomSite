@@ -58,10 +58,10 @@ export interface ReviewHold {
   reasons: string[];
 }
 
-/** Review hold: total above $6,000 or more than 6 lines. */
+/** Review hold: total above $6,000 or more than 6 lines. Reasons are the labels shown in the shop alert. */
 export function reviewHoldFor(priced: Pick<PricedCart, 'totalCents' | 'lines'>): ReviewHold {
   const reasons: string[] = [];
-  if (priced.totalCents > REVIEW_HOLD.totalCentsAbove) reasons.push('total above $6,000');
-  if (priced.lines.length > REVIEW_HOLD.linesAbove) reasons.push('more than 6 lines');
+  if (priced.totalCents > REVIEW_HOLD.totalCentsAbove) reasons.push('REVIEW: total over $6,000');
+  if (priced.lines.length > REVIEW_HOLD.linesAbove) reasons.push('REVIEW: more than 6 lines');
   return { hold: reasons.length > 0, reasons };
 }
