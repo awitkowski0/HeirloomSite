@@ -108,6 +108,7 @@ const ARGS = new Set(process.argv.slice(2));
 const DRY_RUN = ARGS.has("--dry-run");
 const PRODUCTION_CONTEXT =
   process.env.NODE_ENV === "production" || Boolean(process.env.VERCEL) || Boolean(process.env.CI);
+const PREVIEW_CONTEXT = process.env.VERCEL_ENV === "preview";
 const INCLUDE_DRAFTS = ARGS.has("--include-drafts") && (DRY_RUN || !PRODUCTION_CONTEXT);
 if (ARGS.has("--include-drafts") && !INCLUDE_DRAFTS) {
   console.warn("  --include-drafts ignored: production/CI environment. Drafts are left out.");
@@ -148,7 +149,13 @@ if (productDirs.length === 0) {
 }
 
 const inventory = [];
+const previewDraftInventory = [];
+/* CoS ask-ia4oyy: on a preview build, preview-only drafts can be bundle targets
+   of a live product (Newport Mirror on the Newport 7 Drawer Dresser). Kept out
+   of productIndex so products.json, grids and search stay draft-free. */
+const draftTargets = new Map();
 const productIndex = [];
+
 const allImages = [];
 const declaredRelations = [];
 
@@ -190,13 +197,15 @@ for (const dirName of productDirs) {
     fail(`${dirName}/product.json: "draft" must be true or absent, got ${JSON.stringify(meta.draft)}`);
   }
   const isDraft = meta.draft === true;
+  const previewDraftOnly = isDraft && !INCLUDE_DRAFTS && PREVIEW_CONTEXT;
   if (isDraft && !INCLUDE_DRAFTS) {
     draftsLeftOut.push({ dirName, slug: meta.slug || null });
-    continue;
+    if (!previewDraftOnly) continue;
   }
-  if (isDraft) draftsIncluded.push(dirName);
+  if (isDraft && INCLUDE_DRAFTS) draftsIncluded.push(dirName);
   // A draft may still carry template placeholders; a live product may not.
-  else placeholderIssues.push(...placeholderProblems(meta, variants).map(p => `${dirName}/${p}`));
+  // A preview-only draft is still a draft.
+  else if (!previewDraftOnly) placeholderIssues.push(...placeholderProblems(meta, variants).map(p => `${dirName}/${p}`));
 
   const productName = meta.productName;
 
@@ -288,7 +297,7 @@ for (const dirName of productDirs) {
     const bp = v.basePrice || 0;
     if (bp < minPrice) minPrice = bp;
 
-    inventory.push({
+    (previewDraftOnly ? previewDraftInventory : inventory).push({
       productName,
       wood: v.variant,
       category: meta.category || null,
@@ -316,11 +325,37 @@ for (const dirName of productDirs) {
       bundle: [],
       related: [],
       stains,
-      // Only ever present in dev data; the product page shows a marker for it.
+      // Only ever present in dev data or preview-only draft data.
       ...(isDraft ? { draft: true } : {}),
+      ...(meta.imageBlend === 'normal' ? { imageBlend: 'normal' } : {}),
+      /* Phil t3226u: stain swatch images with finish names, shown on pages
+         without a finish selector. Data: product.json "swatches" { finish: file }. */
+      ...(meta.swatches && typeof meta.swatches === 'object'
+        ? {
+            swatches: Object.entries(meta.swatches)
+              .filter(([, f]) => typeof f === 'string' && f)
+              .map(([name, f]) => ({ name, image: f.startsWith('/') ? f : imageBase + f })),
+          }
+        : {}),
     });
   }
 
+  if (previewDraftOnly) {
+    const landingPhoto = photosFor(meta, media, landingKey, true)[0];
+    const prices = variants.map(v => Number(v.basePrice)).filter(n => n > 0);
+    draftTargets.set(meta.slug, {
+      productName,
+      slug: meta.slug || null,
+      category: meta.category || null,
+      collection: meta.collection || null,
+      minPrice: prices.length ? Math.min(...prices) : 0,
+      defaultImage: landingPhoto ? imageBase + landingPhoto : null,
+      draft: true,
+    });
+  }
+
+  // Preview-only drafts still declare their live relations (bundle, includes, related).
+  if (!previewDraftOnly) {
   const landingPhoto = photosFor(meta, media, landingKey, true)[0];
   const defaultImage = landingPhoto ? imageBase + landingPhoto : null;
 
@@ -340,6 +375,8 @@ for (const dirName of productDirs) {
    * built yet -- Addison Crib names crib-mattress, and directories are read in
    * whatever order the filesystem returns.
    */
+  }
+
   declaredRelations.push({
     dirName,
     slug: meta.slug || null,
@@ -350,6 +387,8 @@ for (const dirName of productDirs) {
     bundleOptional: meta.bundleOptional || [],
     bundleUnchecked: meta.bundleUnchecked || [],
   });
+
+  if (previewDraftOnly) continue;
 
   // Build the image index in this same pass. Previously this was a second loop
   // that re-read and re-parsed product.json from disk once per media entry
@@ -412,7 +451,7 @@ const hiddenSlugs = new Set(hiddenProducts.map(p => p.slug).filter(Boolean));
 const draftSlugs = new Set(draftsLeftOut.map(p => p.slug).filter(Boolean));
 
 const rowsBySlug = new Map();
-for (const item of inventory) {
+for (const item of [...inventory, ...previewDraftInventory]) {
   if (!item.slug) continue;
   if (!rowsBySlug.has(item.slug)) rowsBySlug.set(item.slug, []);
   rowsBySlug.get(item.slug).push(item);
@@ -463,12 +502,14 @@ function resolveRelation(dirName, field, slugs, ownSlug, priceOverrides, optiona
       relationNotices.push(`${dirName}: ${field} drops "${slug}", which is hidden`);
       continue;
     }
-    if (draftSlugs.has(slug)) {
+    /* CoS ask-ia4oyy: on a preview build, a preview-only draft may be a bundle
+       add-on row of a live product. Production builds still drop it. */
+    if (draftSlugs.has(slug) && !(PREVIEW_CONTEXT && field === 'bundle')) {
       relationNotices.push(`${dirName}: ${field} drops "${slug}", which is a draft`);
       continue;
     }
 
-    const target = bySlug.get(slug);
+    const target = bySlug.get(slug) || (PREVIEW_CONTEXT && field === 'bundle' ? draftTargets.get(slug) : undefined);
     if (!target) {
       // The failure this guard exists for: a typo'd or renamed slug would
       // otherwise just disappear from the bundle, and a crib would quietly
@@ -553,7 +594,7 @@ for (const declared of declaredRelations) {
   if (bundle.length > 0) bundleCount++;
   // Every inventory row for this product carries the same relations: they are
   // a property of the product, not of the wood or finish chosen.
-  for (const item of inventory) {
+  for (const item of [...inventory, ...previewDraftInventory]) {
     if (item.slug === declared.slug) {
       item.includes = includes;
       item.bundle = bundle;
@@ -637,6 +678,10 @@ if (duplicates.length > 0) {
 // ---------------------------------------------------------------------------
 
 write(join(PUBLIC, "data", "inventory.json"), JSON.stringify(inventory, null, 2) + "\n");
+write(
+  join(PUBLIC, "data", "draft-inventory.json"),
+  JSON.stringify(PREVIEW_CONTEXT ? previewDraftInventory : [], null, 2) + "\n"
+);
 write(join(PUBLIC, "data", "products.json"), JSON.stringify(productIndex, null, 2) + "\n");
 write(join(PUBLIC, "data", "images.json"), JSON.stringify(allImages, null, 2) + "\n");
 
