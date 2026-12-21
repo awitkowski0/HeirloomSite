@@ -1,7 +1,14 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { getProductBySlug, getAllProductSlugs, getInventory } from '@/lib/content';
+import {
+  getProductBySlug,
+  getAllProductSlugs,
+  getInventory,
+  getPreviewDraftInventory,
+  getPreviewDraftBySlug,
+  isPreviewBuild,
+} from '@/lib/content';
 import { categoryToSlug } from '@/lib/categories';
 import {
   truncate,
@@ -129,12 +136,23 @@ export function generateStaticParams(): Params[] {
       params.push({ slug, variant });
     }
   }
+  if (isPreviewBuild()) {
+    const draftInventory = getPreviewDraftInventory();
+    const seen = new Set(slugs);
+    const draftSlugs = [...new Set(draftInventory.map(i => i.slug).filter((x): x is string => Boolean(x)).filter(x => !seen.has(x)))];
+    for (const slug of draftSlugs) {
+      const configurations = draftInventory.filter(i => i.slug === slug);
+      for (const variant of variantPathsFor(configurations)) {
+        params.push({ slug, variant });
+      }
+    }
+  }
   return params;
 }
 
 /** Shared resolution so metadata and the page cannot disagree about validity. */
 function load(slug: string, variant: string[] | undefined) {
-  const product = getProductBySlug(slug);
+  const product = getProductBySlug(slug) ?? (isPreviewBuild() ? getPreviewDraftBySlug(slug) : null);
   if (!product) return null;
   const resolved = resolveVariant(product.configurations, variant);
   if (!resolved) return null;
@@ -201,6 +219,7 @@ export async function generateMetadata({
   return {
     title: { absolute: `${title} | Heirloom Cribs & More` },
     description,
+    ...(primary.draft ? { robots: { index: false, follow: false } } : {}),
     alternates: { canonical },
     openGraph: {
       type: 'website',
@@ -316,7 +335,13 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   }));
 
   return (
-    <div className="container product-page">
+    <div
+      className={
+        primary.imageBlend === 'normal'
+          ? 'container product-page product-page--image-blend-normal'
+          : 'container product-page'
+      }
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -339,7 +364,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
       />
 
       {/* Dev data only: a draft has no row in any production artifact. */}
-      {primary.draft && <DraftMarker slug={slug} />}
+      {primary.draft && <DraftMarker slug={slug} isPreview={isPreviewBuild()} />}
 
       <nav aria-label="Breadcrumb" className="breadcrumb">
         <ol>
