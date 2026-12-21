@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/social-meta';
 import Link from 'next/link';
 import GuideMoneyLinks from '@/components/guides/GuideMoneyLinks';
 import { GUIDE_MONEY_LEADS } from '@/lib/guide-schema';
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   description:
     'How to clean and care for solid hardwood nursery furniture, what to expect from the finishes, delivery and lead times, and what to do if something arrives damaged.',
   alternates: { canonical: '/care' },
-  openGraph: { url: '/care' },
+  ...socialMeta({ path: '/care' }),
 };
 
 export default function CarePage() {

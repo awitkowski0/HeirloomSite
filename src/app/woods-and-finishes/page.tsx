@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/social-meta';
 import Link from 'next/link';
 import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 
@@ -19,8 +20,7 @@ export const metadata: Metadata = {
   description:
     "Our cribs are listed in brown maple with a choice of stains. Our builders' catalogs show many more woods and finishes. Here they are, builder by builder.",
   alternates: { canonical: '/woods-and-finishes' },
-  openGraph: { title: 'Woods and Finishes | Heirloom Cribs & More', url: '/woods-and-finishes' },
-  twitter: { title: 'Woods and Finishes | Heirloom Cribs & More' },
+  ...socialMeta({ path: '/woods-and-finishes', title: 'Woods and Finishes | Heirloom Cribs & More' }),
 };
 
 export default function WoodsAndFinishesPage() {

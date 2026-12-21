@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/social-meta';
 import Link from 'next/link';
 import GuideMoneyLinks from '@/components/guides/GuideMoneyLinks';
 import { faqPageJsonLd, jsonLdScript } from '@/lib/seo';
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   description:
     'How we describe the finishes on the cribs we carry, why emissions matter in a nursery, and how to make sense of finish claims without reading too much into them.',
   alternates: { canonical: '/finishes' },
-  openGraph: { url: '/finishes' },
+  ...socialMeta({ path: '/finishes' }),
 };
 
 export default function FinishesPage() {
