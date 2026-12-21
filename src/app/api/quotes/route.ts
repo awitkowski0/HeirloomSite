@@ -18,6 +18,7 @@ import {
   TURNSTILE_ACTIONS,
 } from '@/lib/turnstile';
 import { createQuote } from '@/lib/quote';
+import { enforceLineQuantityCaps } from '@/lib/order-guardrails';
 import { sendQuoteAlert, sendQuoteConfirmation } from '@/lib/email';
 
 export const runtime = 'nodejs';
@@ -49,6 +50,9 @@ export async function POST(req: Request) {
       req.headers.get('cf-connecting-ip') || req.headers.get('x-forwarded-for'),
       TURNSTILE_ACTIONS.checkout
     );
+
+    // Per-line quantity caps (Phil t3304u): crib 2, case piece 2, add-ons and rail kits 4.
+    enforceLineQuantityCaps(body.cart);
 
     const shipping = validateShipping(body);
     requireTermsAcceptance(body);
