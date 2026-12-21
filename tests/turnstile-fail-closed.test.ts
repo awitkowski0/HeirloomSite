@@ -15,10 +15,17 @@ async function withEnv(vars: Record<string, string | undefined>, fn: () => Promi
   try { await fn(); } finally { for (const k of Object.keys(saved)) { if (saved[k] === undefined) delete env[k]; else env[k] = saved[k]; } }
 }
 
-test('production without TURNSTILE_SECRET_KEY rejects the order', async () => {
-  await withEnv({ TURNSTILE_SECRET_KEY: undefined, NODE_ENV: 'production', VERCEL_ENV: undefined }, async () => {
-    await assert.rejects(() => verifyTurnstile('any-token', null, TURNSTILE_ACTIONS.checkout), TurnstileError);
-  });
+test('production without TURNSTILE_SECRET_KEY skips the check, logs a warning and accepts the order', async () => {
+  const realWarn = console.warn;
+  const warnings: string[] = [];
+  console.warn = (...a: unknown[]) => { warnings.push(a.map(String).join(' ')); };
+  try {
+    await withEnv({ TURNSTILE_SECRET_KEY: undefined, NODE_ENV: 'production', VERCEL_ENV: 'production' }, async () => {
+      await verifyTurnstile(undefined, null, TURNSTILE_ACTIONS.checkout);
+      await verifyTurnstile('any-token', null, TURNSTILE_ACTIONS.checkout);
+    });
+  } finally { console.warn = realWarn; }
+  assert.ok(warnings.some(w => w.includes('TURNSTILE_SECRET_KEY is not set') && w.includes('skipping the server check')));
 });
 
 test('with a secret, a missing token is rejected before any siteverify call', async () => {
