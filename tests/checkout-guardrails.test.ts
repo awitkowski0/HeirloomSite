@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { enforceLineQuantityCaps, lineCapFor, GuardrailError } from '../src/lib/order-guardrails';
 import { GUARDRAIL_CONTACT_MESSAGE } from '../src/lib/order-guardrails-config';
 
+import { checkVelocity, recordOrder, normalizeEmail, normalizeAddress, resetVelocityForTests } from '../src/lib/order-velocity';
 const crib = { productName: 'Addison Crib', wood: 'Natural', stainName: 'Natural' };
 const dresser = { productName: 'Addison 6 Drawer Dresser', wood: 'Default Title', stainName: 'Default' };
 const rail = { productName: 'Addison Full Bed Rail Kit', wood: 'Default Title', stainName: 'Default' };
@@ -38,3 +39,19 @@ test('contact-us message has no contractions and no blunt "cannot"', () => {
   assert.match(GUARDRAIL_CONTACT_MESSAGE, /contact us/);
 });
 
+test('velocity: a third order in 24 hours from the same email or address is blocked', () => {
+  resetVelocityForTests();
+  const t0 = Date.UTC(2026, 11, 21, 12);
+  const email = 'email:' + normalizeEmail(' Parent@Example.com ');
+  const addr = 'address:' + normalizeAddress(['12 Main St.', 'Lancaster', 'PA', '17601']);
+  assert.equal(addr, 'address:12 main st lancaster pa 17601');
+  checkVelocity([email, addr], t0); recordOrder([email, addr], t0);
+  checkVelocity([email, addr], t0 + 1000); recordOrder([email, addr], t0 + 1000);
+  assert.throws(() => checkVelocity([email, 'address:other'], t0 + 2000), (e: unknown) => {
+    assert.equal((e as Error).message, GUARDRAIL_CONTACT_MESSAGE); return true;
+  });
+  assert.throws(() => checkVelocity(['email:other', addr], t0 + 2000), GuardrailError);
+  checkVelocity(['email:other', 'address:other'], t0 + 2000);
+  // After 24 hours the earlier orders no longer count.
+  checkVelocity([email, addr], t0 + 24 * 60 * 60 * 1000 + 1);
+});

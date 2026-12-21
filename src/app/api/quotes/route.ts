@@ -19,6 +19,7 @@ import {
 } from '@/lib/turnstile';
 import { createQuote } from '@/lib/quote';
 import { enforceLineQuantityCaps } from '@/lib/order-guardrails';
+import { checkVelocity, recordOrder, normalizeEmail, normalizeAddress } from '@/lib/order-velocity';
 import { sendQuoteAlert, sendQuoteConfirmation } from '@/lib/email';
 
 export const runtime = 'nodejs';
@@ -57,6 +58,14 @@ export async function POST(req: Request) {
     const shipping = validateShipping(body);
     requireTermsAcceptance(body);
 
+    // Velocity limit (Phil t3304u): at most 2 orders in 24 hours per email or
+    // shipping address. Checked before anything is created.
+    const velocityKeys = [
+      'email:' + normalizeEmail(shipping.email),
+      'address:' + normalizeAddress([shipping.address, shipping.city, shipping.state, shipping.zip]),
+    ];
+    checkVelocity(velocityKeys);
+
     const requestedPayment = isPaymentOption(body.paymentOption) ? body.paymentOption : 'deposit';
     const shippingMethod = requireShippingMethod(body);
 
@@ -84,6 +93,7 @@ export async function POST(req: Request) {
     const paymentOption = resolvePaymentOption(requestedPayment, priced.totalCents);
 
     const quote = await createQuote(priced, shipping, paymentOption);
+    recordOrder(velocityKeys);
 
     /*
      * Awaited, not fired and forgotten.
