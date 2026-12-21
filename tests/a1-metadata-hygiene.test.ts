@@ -17,7 +17,7 @@ const read = (rel: string) => readFileSync(resolve(root, rel), 'utf8');
 test('/products and /collections set og:url to their own path', () => {
   const products = read('src/app/products/page.tsx');
   assert.match(products, /alternates:\s*\{\s*canonical:\s*'\/products'\s*\}/);
-  assert.match(products, /openGraph:\s*\{\s*url:\s*'\/products'\s*\}/);
+  assert.match(products, /socialMeta\(\{\s*path:\s*'\/products'\s*\}\)/);
 
   const collections = read('src/app/collections/page.tsx');
   assert.match(collections, /alternates:\s*\{\s*canonical:\s*'\/collections'\s*\}/);
