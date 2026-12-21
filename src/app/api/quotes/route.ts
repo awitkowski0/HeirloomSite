@@ -18,7 +18,7 @@ import {
   TURNSTILE_ACTIONS,
 } from '@/lib/turnstile';
 import { createQuote } from '@/lib/quote';
-import { enforceLineQuantityCaps } from '@/lib/order-guardrails';
+import { enforceLineQuantityCaps, reviewHoldFor } from '@/lib/order-guardrails';
 import { checkVelocity, recordOrder, normalizeEmail, normalizeAddress } from '@/lib/order-velocity';
 import { sendQuoteAlert, sendQuoteConfirmation } from '@/lib/email';
 
@@ -92,8 +92,20 @@ export async function POST(req: Request) {
     // the invoice a customer gets back is keyed to what we actually billed.
     const paymentOption = resolvePaymentOption(requestedPayment, priced.totalCents);
 
+    // Review hold (Phil t3304u): total above $6,000 or more than 6 lines. The order is
+    // still recorded as a draft invoice, which charges nothing; the hold is logged
+    // for admin review before the deposit invoice is sent. Writing the flag onto
+    // the Stripe invoice would change the Stripe call, so it is not done here.
+    const reviewHold = reviewHoldFor(priced);
+
     const quote = await createQuote(priced, shipping, paymentOption);
     recordOrder(velocityKeys);
+    if (reviewHold.hold) {
+      console.warn(
+        'REVIEW HOLD before deposit: order ' + quote.orderRef + ' needs admin review (' +
+          reviewHold.reasons.join(', ') + ').'
+      );
+    }
 
     /*
      * Awaited, not fired and forgotten.

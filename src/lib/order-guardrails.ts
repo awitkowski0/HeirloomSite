@@ -7,6 +7,7 @@ import {
   CASE_PIECE_CATEGORIES,
   CRIB_CATEGORIES,
   GUARDRAIL_CONTACT_MESSAGE,
+  REVIEW_HOLD,
   LINE_QUANTITY_CAPS,
 } from './order-guardrails-config';
 
@@ -50,4 +51,17 @@ export function enforceLineQuantityCaps(cart: unknown): void {
   for (const line of totals.values()) {
     if (line.qty > lineCapFor(line.productName, line.wood)) throw new GuardrailError();
   }
+}
+
+export interface ReviewHold {
+  hold: boolean;
+  reasons: string[];
+}
+
+/** Review hold: total above $6,000 or more than 6 lines. */
+export function reviewHoldFor(priced: Pick<PricedCart, 'totalCents' | 'lines'>): ReviewHold {
+  const reasons: string[] = [];
+  if (priced.totalCents > REVIEW_HOLD.totalCentsAbove) reasons.push('total above $6,000');
+  if (priced.lines.length > REVIEW_HOLD.linesAbove) reasons.push('more than 6 lines');
+  return { hold: reasons.length > 0, reasons };
 }

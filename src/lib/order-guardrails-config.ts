@@ -26,6 +26,14 @@ export const CASE_PIECE_CATEGORIES: readonly string[] = [
 /** Inventory categories that are add-ons, rail kits and accessories. */
 export const ADDON_CATEGORIES: readonly string[] = ['Guard Rails & Conversions', 'Accessories'];
 
+/** Review hold before the deposit is captured. */
+export const REVIEW_HOLD = {
+  /** Order total in cents above which the order is held for admin review. */
+  totalCentsAbove: 600000,
+  /** Cart lines above which the order is held for admin review. */
+  linesAbove: 6,
+} as const;
+
 /** Velocity limit: orders allowed per email or shipping address in the window. */
 export const VELOCITY_LIMIT = {
   maxOrders: 2,

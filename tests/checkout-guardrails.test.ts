@@ -4,10 +4,11 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { enforceLineQuantityCaps, lineCapFor, GuardrailError } from '../src/lib/order-guardrails';
+import { enforceLineQuantityCaps, lineCapFor, reviewHoldFor, GuardrailError } from '../src/lib/order-guardrails';
 import { GUARDRAIL_CONTACT_MESSAGE } from '../src/lib/order-guardrails-config';
-
+import robots from '../src/app/robots';
 import { checkVelocity, recordOrder, normalizeEmail, normalizeAddress, resetVelocityForTests } from '../src/lib/order-velocity';
+
 const crib = { productName: 'Addison Crib', wood: 'Natural', stainName: 'Natural' };
 const dresser = { productName: 'Addison 6 Drawer Dresser', wood: 'Default Title', stainName: 'Default' };
 const rail = { productName: 'Addison Full Bed Rail Kit', wood: 'Default Title', stainName: 'Default' };
@@ -37,6 +38,25 @@ test('caps: the same product on separate lines is added together', () => {
 test('contact-us message has no contractions and no blunt "cannot"', () => {
   assert.doesNotMatch(GUARDRAIL_CONTACT_MESSAGE, /\b\w+'(s|t|re|ll|ve|d)\b|cannot|can not/i);
   assert.match(GUARDRAIL_CONTACT_MESSAGE, /contact us/);
+});
+
+test('review hold: total above $6,000 or more than 6 lines', () => {
+  const lines = (n: number) => Array.from({ length: n }, () => ({})) as never[];
+  assert.equal(reviewHoldFor({ totalCents: 600000, lines: lines(6) }).hold, false);
+  assert.equal(reviewHoldFor({ totalCents: 600001, lines: lines(1) }).hold, true);
+  assert.equal(reviewHoldFor({ totalCents: 100000, lines: lines(7) }).hold, true);
+});
+
+test('robots: checkout open to every agent, search and api stay disallowed', () => {
+  const r = robots();
+  const rules = Array.isArray(r.rules) ? r.rules : [r.rules];
+  for (const rule of rules) {
+    const dis = ([] as string[]).concat(rule.disallow ?? []);
+    assert.ok(!dis.some(d => d.startsWith('/checkout')), String(rule.userAgent) + ' disallows checkout');
+    assert.ok(dis.includes('/search') && dis.includes('/api/'));
+  }
+  const star = rules.find(rule => rule.userAgent === '*');
+  assert.ok(star, 'wildcard group');
 });
 
 test('velocity: a third order in 24 hours from the same email or address is blocked', () => {
