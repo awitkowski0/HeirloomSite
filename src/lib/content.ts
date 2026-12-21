@@ -89,16 +89,45 @@ export interface ProductDetail {
   configurations: InventoryItem[];
 }
 
+export function isPreviewBuild(): boolean {
+  return process.env.VERCEL_ENV === 'preview';
+}
+
+export const getPreviewDraftInventory = cache((): InventoryItem[] => {
+  if (!isPreviewBuild()) return [];
+  const path = join(process.cwd(), 'public', 'data', 'draft-inventory.json');
+  try {
+    return JSON.parse(readFileSync(path, 'utf-8')) as InventoryItem[];
+  } catch {
+    return [];
+  }
+});
+
+export const getPreviewDraftBySlug = cache((slug: string): ProductDetail | null => {
+  if (!isPreviewBuild()) return null;
+  const configurations = getPreviewDraftInventory().filter(i => i.slug === slug);
+  if (configurations.length === 0) return null;
+  return { productName: configurations[0].productName, slug, configurations };
+});
+
 export const getProductBySlug = cache((slug: string): ProductDetail | null => {
   const configurations = getInventory().filter(i => i.slug === slug);
   if (configurations.length === 0) return null;
   return { productName: configurations[0].productName, slug, configurations };
 });
 
+/**
+ * CoS ask-gdcjbk (Phil t3254u): the Mini Newport Twin Bed Conversion Kit has no
+ * standalone page. It stays in the product index so the Mini Newport crib
+ * bundle can still offer it as an option row, but no route is generated for
+ * it, and next.config.ts answers its old URL with a 301 to the crib page.
+ */
+const NO_STANDALONE_PAGE_SLUGS = new Set(['mini-newport-twin-bed-conversion']);
+
 export const getAllProductSlugs = cache((): string[] =>
   getProductIndex()
     .map(p => p.slug)
-    .filter((s): s is string => Boolean(s))
+    .filter((s): s is string => Boolean(s) && !NO_STANDALONE_PAGE_SLUGS.has(s as string))
 );
 
 /**
