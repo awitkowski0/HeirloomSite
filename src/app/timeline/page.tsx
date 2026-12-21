@@ -45,7 +45,7 @@ export default function TimelinePage() {
           <li>
             <strong>01 Choose and Customize.</strong> Pick the silhouette first; hardwood and
             finish follow. Conversion kits for the toddler bed and full-size bed are listed on each
-            product page. Most styles offer wood and stain options on the product page. If you&rsquo;re unsure
+            product page. Most styles offer wood and stain options on the product page. If you are unsure
             which finish to choose for your nursery, ask us before you place an order — share inspiration
             photos through <Link href="/contact" className="doc-link">Get Personal Assistance</Link>.
           </li>
@@ -60,7 +60,7 @@ export default function TimelinePage() {
           <li>
             <strong>03 Made to Order.</strong> Every piece is made to order. Lead times are
             estimates that we confirm when you order: Old Town Oak about 6–8 weeks, Kids Comfort
-            about 8 weeks, and Fisher&rsquo;s 10–14 weeks. We&rsquo;ll collect the remaining balance{' '}
+            about 8 weeks, and Fisher&rsquo;s 10–14 weeks. We will collect the remaining balance{' '}
             <strong>before we schedule final delivery</strong>.
           </li>
           <li>
@@ -103,14 +103,14 @@ export default function TimelinePage() {
       <section>
         <h2 className="headline-md">What to prepare before ordering</h2>
         <ol className="doc-list">
-          <li>Preferred crib style (or a few you&rsquo;re comparing).</li>
+          <li>Preferred crib style (or a few you are comparing).</li>
           <li>Wood / stain ideas if you have them.</li>
           <li>Delivery ZIP code: We ship in PA, NJ and MD.{' '}
             <Link href="/contact" className="doc-link">Contact us</Link> for shipping in other
             states. Some Newark, NJ ZIP codes are quoted individually.</li>
           <li>Ideal delivery window; a month is fine.</li>
-          <li>What&rsquo;s included for your SKU (rails / conversion parts — check the product page;
-            we&rsquo;ll confirm the kit list on the Confirm Order call).</li>
+          <li>What is included for your SKU (rails / conversion parts — check the product page;
+            we will confirm the kit list on the Confirm Order call).</li>
         </ol>
         <p>
           For finish and long-term ownership guidance, see our <Link href="/care" className="doc-link">Care
@@ -123,11 +123,11 @@ export default function TimelinePage() {
         <h3>Is the crib really made after I order?</h3>
         <p>Yes. The builder makes it to order after you confirm your order, pay your deposit and your {CANCEL_WINDOW_NAME} ends. It is not pulled from stock.</p>
         <h3>Can I hit a specific month?</h3>
-        <p>Tell us the target month before you order. We&rsquo;ll tell you if it&rsquo;s realistic for the
+        <p>Tell us the target month before you order. We will tell you if it is realistic for the
           style and finish you want.</p>
         <h3>Are conversion kits included?</h3>
         <p>Conversion kits are listed on each product page, and some are sold separately so you can
-          buy them when you reach that stage. Check your product page, and we&rsquo;ll confirm the kit
+          buy them when you reach that stage. Check your product page, and we will confirm the kit
           list on your Confirm Order call.</p>
       </section>
     </div>

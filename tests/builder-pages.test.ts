@@ -97,7 +97,7 @@ test('(f) Q3 woman-owned line: ON on About only, driven from the Q constants, af
   assert.ok(r.includes("q3WomanOwned: `Heirloom Cribs & More is a woman-owned business.`"), 'Q3 constant missing');
   assert.ok(r.includes('{Q.q3WomanOwned ? <p>{Q.q3WomanOwned}</p> : null}'), 'Q3 not rendered from Q constant');
   const who = r.indexOf('>Who we are</h2>');
-  const p2 = r.indexOf("We don't build furniture.");
+  const p2 = r.indexOf("We do not build furniture.");
   const q3 = r.indexOf('{Q.q3WomanOwned ?');
   const next = r.indexOf('id="how-an-order-works"');
   assert.ok(who > 0 && who < p2 && p2 < q3 && q3 < next, 'Q3 line not after the Who we are second paragraph');
@@ -126,7 +126,7 @@ const OUR_STORY: string[] = [
   "When we found out we were going to become grandparents, we began searching for a crib for our first grandchild. We wanted something special: beautiful, well-made, and built to last for generations.",
   "Twenty-eight years ago, when we were expecting our own daughter, we found a solid wood crib that became a cherished part of our family's story. As we searched for that same quality for our grandson, we realized how difficult it was to find heirloom-quality nursery furniture in the Lehigh Valley.",
   "That realization inspired us to create a place where families can find beautifully made, solid wood cribs designed to become part of their family's story.",
-  "Because we believe a crib is more than just furniture. It's where memories begin, and we hope the pieces we offer will be treasured for generations to come.",
+  "Because we believe a crib is more than just furniture. It is where memories begin, and we hope the pieces we offer will be treasured for generations to come.",
   "Thank you for letting us be a small part of your family's story."
 ];
 
