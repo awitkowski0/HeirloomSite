@@ -23,6 +23,7 @@ import { humanizeWood, stainLabel, variantLabel } from '@/lib/labels';
 import { resolveVariant, variantPathsFor, variantHref, productCanonicalPath } from '@/lib/variants';
 import { TYPED_TITLE_NAMES, productTitleName } from '@/lib/product-title';
 import { CRIB_SEO, CRIB_SEO_TITLES } from '@/lib/crib-seo';
+import { finishPhrase, shownFinish } from '@/lib/product-finish';
 import {
   DESCRIPTION_LINKS,
   PAGE_BASE_TITLES as FIRST_RECS_BASE_TITLES,
@@ -242,8 +243,15 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   const data = load(slug, variant);
   if (!data) notFound();
 
-  const { product, resolved } = data;
+  const { product, resolved, config: resolvedConfig, stain: resolvedStain } = data;
   const primary = product.configurations[0];
+  /* HCC-134 M3: the finish this page opens on, the same finish data the feed reads for g:color. */
+  const pageFinish = shownFinish(
+    primary.variantType ?? resolvedConfig.variantType,
+    resolved.wood ?? resolvedConfig.wood,
+    resolvedStain?.name,
+  );
+  const pageFinishPhrase = finishPhrase(pageFinish);
   const images = galleryImagesFor(product.configurations);
   const category = primary.category;
   const displayName = PAGE_H1_NAMES[slug] ?? productTitleName(slug, product.productName);
@@ -349,7 +357,10 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
             productJsonLd({
               name: offer.name,
               path: offer.path,
-              description: truncate(primary.description || primary.metaDescription, 300),
+              description: pageFinishPhrase
+                ? `${truncate(primary.description || primary.metaDescription, 300 - pageFinishPhrase.length - 2)} ${pageFinishPhrase}.`
+                : truncate(primary.description || primary.metaDescription, 300),
+              ...(pageFinish ? { color: pageFinish.finish } : {}),
               images: offer.images,
               sku: offer.sku,
               priceDollars: offer.priceDollars,

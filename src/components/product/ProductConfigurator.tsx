@@ -26,6 +26,7 @@ import { formatPrice } from '@/lib/format';
 import { addToCartButtonLabel, initialBundleSelectedSlugs } from '@/lib/bundle-selection';
 import { humanizeWood, variantLabel as formatVariant } from '@/lib/labels';
 import { stainLabel } from '@/lib/stainColors';
+import { heroAltText, shownFinish } from '@/lib/product-finish';
 import { variantHref } from '@/lib/variants';
 import { useDelistedProducts } from '@/lib/useDelistedProducts';
 import type { InventoryItem, Stain, VariantType } from '@/types';
@@ -420,7 +421,7 @@ export default function ProductConfigurator({
         {title}
 
         <div className="product-showcase">
-          <ProductGallery images={galleryImages} productName={productName} priority feed={feed} />
+          <ProductGallery images={galleryImages} productName={productName} priority feed={feed} heroAlt={heroAltText(productName, shownFinish(variantType, selection.wood, selection.stain))} />
 
           {/*
             Under the photograph, not in the decision column and not at the
