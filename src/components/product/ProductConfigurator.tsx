@@ -6,6 +6,7 @@ import { useCart } from '@/context/useCart';
 import { cartItemId } from '@/context/CartContext';
 import ProductGallery, { type FeedItem } from './ProductGallery';
 import WoodSelector from './WoodSelector';
+import FinishSwatchRow from './FinishSwatchRow';
 import StainSelector from './StainSelector';
 import CartPopup from './CartPopup';
 import InvoiceModelNote from '@/components/checkout/InvoiceModelNote';
@@ -25,6 +26,7 @@ import { formatPrice } from '@/lib/format';
 import { addToCartButtonLabel, initialBundleSelectedSlugs } from '@/lib/bundle-selection';
 import { humanizeWood, variantLabel as formatVariant } from '@/lib/labels';
 import { stainLabel } from '@/lib/stainColors';
+import { heroAltText, shownFinish } from '@/lib/product-finish';
 import { variantHref } from '@/lib/variants';
 import { useDelistedProducts } from '@/lib/useDelistedProducts';
 import type { InventoryItem, Stain, VariantType } from '@/types';
@@ -419,7 +421,7 @@ export default function ProductConfigurator({
         {title}
 
         <div className="product-showcase">
-          <ProductGallery images={galleryImages} productName={productName} priority feed={feed} />
+          <ProductGallery images={galleryImages} productName={productName} priority feed={feed} heroAlt={heroAltText(productName, shownFinish(variantType, selection.wood, selection.stain))} />
 
           {/*
             Under the photograph, not in the decision column and not at the
@@ -467,6 +469,10 @@ export default function ProductConfigurator({
             </p>
           </section>
 
+          {/* Phil t3224u: the product description sits at the top of the column,
+              directly under the main "Starting at" price, on every product page. */}
+          {description}
+
           {variantLabel && (
             <WoodSelector
               woods={woods}
@@ -479,6 +485,12 @@ export default function ProductConfigurator({
 
           {/* One instance. Its layout - horizontal swatch rail vs. vertical
               list with text - is decided in CSS, not by mounting twice. */}
+          {/* Phil t3226u: pages without the finish selector show the builder's
+              stain swatches with finish names here, where the selector sits on cribs. */}
+          {variantType !== 'finish' && configurations[0]?.swatches?.length ? (
+            <FinishSwatchRow swatches={configurations[0].swatches} />
+          ) : null}
+
           {showStainStep && (
             <StainSelector
               stains={currentConfig.stains}
@@ -561,8 +573,6 @@ export default function ProductConfigurator({
               <PurchaseAssurances showConversion={showConversion} conversionNote={conversionNote} />
             )}
           </section>
-
-          {description}
         </div>
       </div>
 

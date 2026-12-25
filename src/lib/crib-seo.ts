@@ -98,7 +98,7 @@ export const CRIB_SEO: Readonly<Record<string, CribSeo>> = {
     builder: 'FQP',
     title: "Hudson 4-in-1 Convertible Crib, Made in PA",
     description:
-      "Hudson 4-in-1 convertible crib in solid brown maple with clean, modern lines, made to order in PA by Fisher's Quality Products. Ships in PA, NJ and MD.",
+      "Hudson 4-in-1 convertible crib in solid hardwood, made in PA, with clean modern lines. Shown in Brown Maple, other woods available.",
   },
   'mission': {
     builder: 'FQP',

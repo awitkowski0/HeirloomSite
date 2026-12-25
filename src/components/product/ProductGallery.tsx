@@ -18,6 +18,8 @@ interface Props {
   productName: string;
   /** True for the LCP image on a product page. */
   priority?: boolean;
+  /** HCC-134 M3: hero alt text naming the finish shown. Falls back to productName. */
+  heroAlt?: string;
   /**
    * The product's finishes, for the phone scroll preview. Omitted, or with
    * fewer than two items, the photograph is a plain image as before.
@@ -41,7 +43,7 @@ function subscribePhone(onChange: () => void) {
   return () => query.removeEventListener('change', onChange);
 }
 
-export default function ProductGallery({ images, productName, priority = false, feed }: Props) {
+export default function ProductGallery({ images, productName, priority = false, feed, heroAlt }: Props) {
   /*
    * The slide index belongs to one photo list. Choosing another finish swaps
    * the list and remounts the carousel at its first photo (it is keyed on
@@ -271,7 +273,7 @@ export default function ProductGallery({ images, productName, priority = false, 
           >
             <Image
               src={src}
-              alt={i === 0 ? productName : `${productName}, photo ${i + 1}`}
+              alt={i === 0 ? (heroAlt ?? productName) : `${productName}, photo ${i + 1}`}
               fill
               /* The first photo is the page's LCP image: fetch it eagerly
                 and at high priority. `priority` is deprecated in Next 16 and
@@ -394,6 +396,7 @@ export default function ProductGallery({ images, productName, priority = false, 
         onClose={closeLightbox}
         images={images}
         productName={productName}
+        heroAlt={heroAlt}
         index={safeIndex}
         // Keep the page carousel on the same photo, so closing lands where
         // the visitor left off.

@@ -10,6 +10,8 @@ interface Props {
   onClose: () => void;
   images: string[];
   productName: string;
+  /** HCC-134 M3: hero alt text naming the finish shown. Falls back to productName. */
+  heroAlt?: string;
   /** The photo on screen; shared with the page carousel so both stay in step. */
   index: number;
   onIndexChange: (index: number) => void;
@@ -41,7 +43,7 @@ function aimZoom(e: MouseEvent<HTMLElement>) {
  * toggles a 2.5x zoom that follows the cursor, which is the point of opening a
  * furniture photograph full-screen: the grain and the joinery.
  */
-export default function ProductLightbox({ open, onClose, images, productName, index, onIndexChange }: Props) {
+export default function ProductLightbox({ open, onClose, images, productName, heroAlt, index, onIndexChange }: Props) {
   const count = images.length;
   const titleId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -184,7 +186,7 @@ export default function ProductLightbox({ open, onClose, images, productName, in
                 >
                   <Image
                     src={src}
-                    alt={i === 0 ? productName : `${productName}, photo ${i + 1}`}
+                    alt={i === 0 ? (heroAlt ?? productName) : `${productName}, photo ${i + 1}`}
                     fill
                     // Zoomed, the photo is drawn 2.5x the viewport wide, so
                     // ask for a source to match; the sharper file swaps in
