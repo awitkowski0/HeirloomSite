@@ -156,6 +156,9 @@ export default function Footer() {
                 <Link href="/guides/made-in-usa-cribs">Made in USA Cribs Built for the Years Ahead</Link>
               </li>
               <li>
+                <Link href="/guides/when-to-lower-a-crib-mattress">When to Lower a Crib Mattress, and How to Do It</Link>
+              </li>
+              <li>
                 {/* A plain <a>: see src/app/blog/page.tsx for why not <Link>. */}
                 <a href="/blog">Blog</a>
               </li>
