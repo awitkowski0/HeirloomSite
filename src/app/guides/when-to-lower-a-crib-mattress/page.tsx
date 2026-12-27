@@ -160,7 +160,7 @@ export default function WhenToLowerACribMattressPage() {
       <h2 className="headline-md">Where to go next</h2>
       <p>See the <Link href="/product/newport-crib" className="doc-link">Newport Crib page</Link> for its woods and stains, and our <Link href="/guides/crib-conversion-kit-compatibility-checks" className="doc-link">Crib Conversion Kit Compatibility Checks</Link> guide before you plan the next bed. Whenever a question comes up about the height, the stages, or the conversion kits, our family at Heirloom Cribs &amp; More is happy to help.</p>
       <h2 className="headline-md">Sources</h2>
-      <ul className="doc-list">
+      <ul className="doc-list" style={{ overflowWrap: "anywhere" }}>
         <li>Newport Crib product page, https://heirloomcribsandmore.com/product/newport-crib (solid hardwood, 4-in-1 convertible, three adjustable mattress positions).</li>
         <li>Newport Crib Assembly Instructions, sources/Newport-Manual.pdf: Step 3 (four 1/4" x 1" connector bolts, lock washers, Allen wrench provided, three metal inserts), Steps 5 and 6 (conversions), warnings 3, 7, 8 and 14.</li>
         <li>Wrench and instructions pouch on the underside of the Newport mattress spring: Phil Witkowski, t3507u, Dec 26, 2026.</li>
