@@ -162,9 +162,6 @@ export default function WhenToLowerACribMattressPage() {
       <h2 className="headline-md">Sources</h2>
       <ul className="doc-list" style={{ overflowWrap: "anywhere" }}>
         <li>Newport Crib product page, https://heirloomcribsandmore.com/product/newport-crib (solid hardwood, 4-in-1 convertible, three adjustable mattress positions).</li>
-        <li>Newport Crib Assembly Instructions, sources/Newport-Manual.pdf: Step 3 (four 1/4" x 1" connector bolts, lock washers, Allen wrench provided, three metal inserts), Steps 5 and 6 (conversions), warnings 3, 7, 8 and 14.</li>
-        <li>Wrench and instructions pouch on the underside of the Newport mattress spring: Phil Witkowski, t3507u, Dec 26, 2026.</li>
-        <li>Old Town Oak tool and hardware kit attached to every crib spring: heirloomcribsandmore.com Old Town Oak page, How it's built (as quoted on the live guide "How to Clean a Wooden Crib", read Dec 27, 2026).</li>
         <li>"Mattress support": ASTM F1169 sections 5.7.2.1 and 5.7.2.2 (16 CFR 1219); AAP, "How to Choose a Safe Crib for Your Baby".</li>
         <li>AAP, HealthyChildren.org, "Make Baby's Room Safe: Parent Checklist" and "Suitable Sleeping Sites", fetched Dec 26, 2026.</li>
       </ul>
