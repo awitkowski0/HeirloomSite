@@ -430,8 +430,9 @@ test('list merge: standalone repo guides plus registry plus stored, repo wins a 
   assert.equal(bySlug['are-convertible-cribs-worth-it'].title, 'Are Convertible Cribs Worth It for Your Family?');
   assert.equal(bySlug['crib-conversion-kit-compatibility-checks'].title, 'Crib Conversion Kit Compatibility Checks');
   assert.equal(bySlug['made-in-usa-cribs'].title, 'Made in USA Cribs Built for the Years Ahead');
-  assert.equal(merged.length, 6);
-  assert.deepEqual(merged.map(g => g.slug), ['made-in-usa-cribs', 'crib-conversion-kit-compatibility-checks', 'are-convertible-cribs-worth-it', 'stored-only-guide', 'how-to-clean-a-wooden-crib', fixture.slug]);
+  assert.equal(bySlug['when-to-lower-a-crib-mattress'].title, "When to Lower a Crib Mattress, and How to Do It");
+  assert.equal(merged.length, 7);
+  assert.deepEqual(merged.map(g => g.slug), ['when-to-lower-a-crib-mattress', 'made-in-usa-cribs', 'crib-conversion-kit-compatibility-checks', 'are-convertible-cribs-worth-it', 'stored-only-guide', 'how-to-clean-a-wooden-crib', fixture.slug]);
 
   const urls = (await sitemap()).map(e => e.url);
   assert.equal(urls.filter(u => u.endsWith('/guides')).length, 1);

@@ -54,6 +54,12 @@ export const STANDALONE_GUIDES: readonly GuideListItem[] = [
     dateModified: '2026-12-21T12:00:00-05:00',
     lede: 'Made in USA cribs can offer solid hardwood, lasting design, and clear conversion planning. Learn what to ask before you order a nursery crib with care.',
   },
+  {
+    slug: 'when-to-lower-a-crib-mattress',
+    title: "When to Lower a Crib Mattress, and How to Do It",
+    dateModified: '2026-12-27T08:39:00-05:00',
+    lede: "When to lower a crib mattress: highest for a newborn, middle before sitting up, lowest before standing. AAP guidance plus a quick one-wrench how-to video.",
+  },
 ];
 
 export function toListItem(g: Pick<Guide, 'slug' | 'title' | 'dateModified' | 'answerFirst'> & { ogImage?: Guide['ogImage'] }): GuideListItem {
