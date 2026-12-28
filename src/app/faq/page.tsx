@@ -9,7 +9,7 @@ import { CANCELLATION_POLICY_TEXT, FAQ_CANCEL_ANSWER_BODY } from '@/lib/return-p
 export const metadata: Metadata = {
   title: 'FAQ',
   description:
-    'Answers on solid hardwood cribs, finishes, 4-in-1 conversion, ordering, shipping, and safety standards from Heirloom Cribs & More (Nazareth / Lehigh Valley, PA).',
+    'Answers on solid hardwood cribs, finishes, 4-in-1 conversion, ordering, shipping, and safety standards from Heirloom Cribs & More (Lehigh Valley, PA).',
   alternates: { canonical: '/faq' },
   openGraph: { url: '/faq' },
 };

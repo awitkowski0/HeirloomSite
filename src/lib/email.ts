@@ -674,7 +674,7 @@ export function sendInquiryAck(inquiry: InquiryDetails): Promise<boolean> {
 
     <p>
       &mdash; Heirloom Cribs &amp; More<br>
-      Nazareth / Lehigh Valley, Pennsylvania<br>
+      Lehigh Valley, Pennsylvania<br>
       Women-owned &middot; Made to order by independent builders
     </p>
   `;
