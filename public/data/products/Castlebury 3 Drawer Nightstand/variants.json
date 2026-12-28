@@ -1,0 +1,13 @@
+[
+  {
+    "variant": "Default Title",
+    "label": "Default  Title",
+    "stains": [
+      "Default"
+    ],
+    "basePrice": 1100,
+    "sku": "OTO-603",
+    "dimensions": "25\"w x 28\"h x 19\"d",
+    "weight": null
+  }
+]
