@@ -9,13 +9,29 @@ import styles from './DraftMarker.module.css';
  * row to render this for - and src/lib/content.ts refuses to build if one
  * somehow did.
  */
-export default function DraftMarker({ slug }: { slug: string }) {
+export default function DraftMarker({
+  slug,
+  isPreview = false,
+}: {
+  slug: string;
+  isPreview?: boolean;
+}) {
   return (
     <p className={styles.marker} role="note">
-      <strong className="label-caps">Draft &mdash; not live</strong>
+      <strong className="label-caps">
+        {isPreview ? 'Draft — preview only' : 'Draft — not live'}
+      </strong>
       <span>
-        Built for localhost only. <code>npm run product -- publish {slug}</code> takes it live.{' '}
-        <Link href="/dev/products">All products</Link>
+        {isPreview ? (
+          <>
+            Shown on Vercel preview only; excluded from grids, sitemap, feed and production. Prices UNAPPROVED.
+          </>
+        ) : (
+          <>
+            Built for localhost only. <code>npm run product -- publish {slug}</code> takes it live.{' '}
+            <Link href="/dev/products">All products</Link>
+          </>
+        )}
       </span>
     </p>
   );
