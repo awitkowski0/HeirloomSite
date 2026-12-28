@@ -110,7 +110,7 @@ export const CRIB_SEO: Readonly<Record<string, CribSeo>> = {
     builder: 'FQP',
     title: "Moyerton Convertible Crib, Made in PA",
     description:
-      "Moyerton convertible crib in solid brown maple with rustic panel details, made to order in PA by Fisher's Quality Products. Ships in PA, NJ and MD.",
+      "Moyerton convertible crib in solid hardwood, made in PA, with rustic panel details. Shown in Brown Maple, other woods available.",
   },
   'princeton': {
     builder: 'FQP',
