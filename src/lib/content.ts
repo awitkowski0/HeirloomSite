@@ -89,6 +89,27 @@ export interface ProductDetail {
   configurations: InventoryItem[];
 }
 
+export function isPreviewBuild(): boolean {
+  return process.env.VERCEL_ENV === 'preview';
+}
+
+export const getPreviewDraftInventory = cache((): InventoryItem[] => {
+  if (!isPreviewBuild()) return [];
+  const path = join(process.cwd(), 'public', 'data', 'draft-inventory.json');
+  try {
+    return JSON.parse(readFileSync(path, 'utf-8')) as InventoryItem[];
+  } catch {
+    return [];
+  }
+});
+
+export const getPreviewDraftBySlug = cache((slug: string): ProductDetail | null => {
+  if (!isPreviewBuild()) return null;
+  const configurations = getPreviewDraftInventory().filter(i => i.slug === slug);
+  if (configurations.length === 0) return null;
+  return { productName: configurations[0].productName, slug, configurations };
+});
+
 export const getProductBySlug = cache((slug: string): ProductDetail | null => {
   const configurations = getInventory().filter(i => i.slug === slug);
   if (configurations.length === 0) return null;
