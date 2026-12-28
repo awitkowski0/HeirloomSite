@@ -26,7 +26,7 @@ function pageText(rel: string): string {
 const EXPECTED: Array<[string, string]> = [
   // Phil t2506u (Dec 4): one delivery-area sentence on /shipping; the Newark ZIP note is kept.
   ['shipping', 'We ship in PA, NJ and MD. Contact us for shipping in other states. Delivery to some Newark, NJ ZIP codes is quoted individually.'],
-  ['faq', 'We ship in PA, NJ and MD. Contact us for shipping in other states. Delivery to some Newark, NJ ZIP codes is quoted individually. Once you enter your state and ZIP at checkout, you\u2019ll see your delivery options and the charge. If your ZIP needs a quote, checkout will ask you to contact us. See Delivery.'],
+  ['faq', 'We ship in PA, NJ and MD. Contact us for shipping in other states. Delivery to some Newark, NJ ZIP codes is quoted individually. Once you enter your state and ZIP at checkout, you will see your delivery options and the charge. If your ZIP needs a quote, checkout will ask you to contact us. See Delivery.'],
   ['timeline', 'We ship in PA, NJ and MD. Contact us for shipping in other states. Delivery to some Newark, NJ ZIP codes is quoted individually.'],
   ['timeline', 'Delivery ZIP code: We ship in PA, NJ and MD. Contact us for shipping in other states. Some Newark, NJ ZIP codes are quoted individually.'],
 ];

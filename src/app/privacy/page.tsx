@@ -206,7 +206,7 @@ export default function PrivacyPage() {
             get in touch
           </Link>{' '}
           and tell us which — we will need the email address you used so we can find the right
-          records, and may need to verify it&rsquo;s you before acting on the request. We will not
+          records, and may need to verify it is you before acting on the request. We will not
           treat you differently for asking. If you are not satisfied with our response, you may
           have the right to appeal our decision or to complain to your local data protection
           authority.

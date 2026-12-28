@@ -66,7 +66,7 @@ export default function HowToCleanAWoodenCribPage() {
         Heirloom Cribs & More does not build furniture. Each crib is made to order by its builder, and the builder's crib instructions include the cleaning step right alongside the assembly steps. So keep that booklet with the crib.
         </p>
         <p>
-        If you've lost it, <Link href="/contact" className="doc-link">contact us</Link> with the model and finish. We'll point you to that builder's own documentation. If you're not sure which builder made your crib, we can help with that too.
+        If you have lost it, <Link href="/contact" className="doc-link">contact us</Link> with the model and finish. We will point you to that builder's own documentation. If you are not sure which builder made your crib, we can help with that too.
         </p>
       </section>
       <hr className="doc-rule" />
@@ -76,7 +76,7 @@ export default function HowToCleanAWoodenCribPage() {
         Our <Link href="/care" className="doc-link">Care & Finishes</Link> page, under Everyday cleaning, keeps the routine simple. It says to dust with a dry or barely damp soft cloth, following the grain. It says to wipe spills as they happen, because standing liquid is the one thing that will genuinely damage a finish. The same section lists what to leave in the cupboard: all-purpose sprays, ammonia, bleach and silicone-based polishes. It also says no abrasive pads.
         </p>
         <p>
-        When a rail needs more than a dusting, that's when your builder's cleaning step comes in.
+        When a rail needs more than a dusting, that is when your builder's cleaning step comes in.
         </p>
       </section>
       <hr className="doc-rule" />
@@ -86,7 +86,7 @@ export default function HowToCleanAWoodenCribPage() {
         Old Town Oak opens the care item in the crib manuals we keep by saying that furniture wax and polish should be avoided. It then gives the cleaning step: “The surface with which the baby can come in contact should be wiped clean using a damp cloth and a small amount of mild soap. DO NOT use strong detergents as they may be an irritant to the baby’s skin.”
         </p>
         <p>
-        To see the woods and stains offered on our site, open the <Link href="/builders/old-town-oak" className="doc-link">Old Town Oak page</Link> and go to Woods and finishes. There, its cribs are listed in brown maple with ten stains, from Natural to Sandstone. Under How it's built, the same page quotes Old Town Oak's catalog on its tool and hardware kit, which comes standard attached to every crib spring. Keep that kit with the booklet.
+        To see the woods and stains offered on our site, open the <Link href="/builders/old-town-oak" className="doc-link">Old Town Oak page</Link> and go to Woods and finishes. There, its cribs are listed in brown maple with ten stains, from Natural to Sandstone. Under How it is built, the same page quotes Old Town Oak's catalog on its tool and hardware kit, which comes standard attached to every crib spring. Keep that kit with the booklet.
         </p>
       </section>
       <hr className="doc-rule" />
@@ -109,15 +109,15 @@ export default function HowToCleanAWoodenCribPage() {
         Kids Comfort's crib instructions have a section headed Maintenance and Cleaning. Its cleaning line gives you two options: “Your crib may be cleaned using a damp cloth with mild soap or a soft dry cloth. Avoid using furniture polish or cleaning agents that may be hazardous to children.”
         </p>
         <p>
-        Kids Comfort pieces aren't listed on our site yet, but they are available on request. The <Link href="/builders/kids-comfort" className="doc-link">Kids Comfort page</Link>, under Woods and finishes, shows the stains and paints in its January 2023 catalog.
+        Kids Comfort pieces are not listed on our site yet, but they are available on request. The <Link href="/builders/kids-comfort" className="doc-link">Kids Comfort page</Link>, under Woods and finishes, shows the stains and paints in its January 2023 catalog.
         </p>
         <p>
-        The same page has a section called The organic finish. There, Kids Comfort describes its organic option as a linseed oil derived from natural flaxseed, hand rubbed onto raw wood. The crib instructions we have from Kids Comfort don't give a separate cleaning method for that finish, and we won't guess at one. If your crib has it, <Link href="/contact" className="doc-link">contact us</Link> before you use anything beyond what your manual says.
+        The same page has a section called The organic finish. There, Kids Comfort describes its organic option as a linseed oil derived from natural flaxseed, hand rubbed onto raw wood. The crib instructions we have from Kids Comfort do not give a separate cleaning method for that finish, and we will not guess at one. If your crib has it, <Link href="/contact" className="doc-link">contact us</Link> before you use anything beyond what your manual says.
         </p>
       </section>
       <hr className="doc-rule" />
       <section>
-        <h2 className="headline-md">While you're cleaning, check the bolts</h2>
+        <h2 className="headline-md">While you are cleaning, check the bolts</h2>
         <p>
         Cleaning day is a good time for a quick look at the hardware. Care & Finishes, under Hardware, says to re-tighten the bolts a few weeks after assembly, then every few months. It also says to hand-tighten only.
         </p>
@@ -129,7 +129,7 @@ export default function HowToCleanAWoodenCribPage() {
       <section>
         <h2 className="headline-md">Where to go next</h2>
         <p>
-        For safety statements, see the Safety and compliance section on the <Link href="/builders/old-town-oak" className="doc-link">Old Town Oak page</Link> and on the <Link href="/builders/kids-comfort" className="doc-link">Kids Comfort page</Link>, each in that builder's own words. For finish questions, our <Link href="/finishes" className="doc-link">Finishes & Nursery Air Quality</Link> page, under Are the finishes safe for a nursery?, explains that finishes vary by builder. Tell us the model and finish you have, and we'll point you to that builder's own documentation.
+        For safety statements, see the Safety and compliance section on the <Link href="/builders/old-town-oak" className="doc-link">Old Town Oak page</Link> and on the <Link href="/builders/kids-comfort" className="doc-link">Kids Comfort page</Link>, each in that builder's own words. For finish questions, our <Link href="/finishes" className="doc-link">Finishes & Nursery Air Quality</Link> page, under Are the finishes safe for a nursery?, explains that finishes vary by builder. Tell us the model and finish you have, and we will point you to that builder's own documentation.
         </p>
       </section>
     </div>

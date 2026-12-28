@@ -549,7 +549,7 @@ export default function ProductConfigurator({
             </button>
             {babylistUnavailable && (
               <p className="registry-note" role="status">
-                Babylist’s button isn’t available in this browser. Copy this page’s address and add it on Babylist.
+                Babylist’s button is not available in this browser. Copy this page’s address and add it on Babylist.
               </p>
             )}
 

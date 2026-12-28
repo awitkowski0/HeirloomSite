@@ -6,7 +6,7 @@ import { orderGoesToBuilderText } from '@/lib/return-policy-text';
 // Q#-dependent copy, one place each (FQP: Q4, Q7).
 const Q = {
   q4: `Fisher's is one of three builders Heirloom resells. We introduce it here in its own words.`,
-  q7: `For a Fisher's wood, stain or hardware choice that isn't on our product pages, contact us with what you have in mind.`,
+  q7: `For a Fisher's wood, stain or hardware choice that is not on our product pages, contact us with what you have in mind.`,
 };
 
 export const metadata: Metadata = {
@@ -139,7 +139,7 @@ export function Story() {
       <section>
         <h2 className="headline-md">Lead time and delivery</h2>
         <p>
-          {`Fisher's lead time is 10 to 14 weeks, the longest of our three builders, and we confirm it when you order. If you're working toward a due date, tell us your target month through Get Personal Assistance before you order, and we will help you plan around it.`}
+          {`Fisher's lead time is 10 to 14 weeks, the longest of our three builders, and we confirm it when you order. If you are working toward a due date, tell us your target month through Get Personal Assistance before you order, and we will help you plan around it.`}
         </p>
         <p>
           {`We ship in PA, NJ and MD. Contact us for shipping in other states. Shipping is charged separately. Curbside delivery brings your order to the curb; White Glove delivery brings it inside and assembles it, and assembly comes only with White Glove. See `}

@@ -111,8 +111,8 @@ const SECTIONS: Section[] = [
         question: 'Are the finishes safe for a nursery?',
         answer: (
           <p>
-            Finishes vary by builder, so we don&rsquo;t make one blanket claim for all of them. Tell
-            us the model and finish you&rsquo;re looking at, and we&rsquo;ll find that builder&rsquo;s own
+            Finishes vary by builder, so we do not make one blanket claim for all of them. Tell
+            us the model and finish you are looking at, and we will find that builder&rsquo;s own
             documentation for you. You can also read our {SafetyLink}, or see{' '}
             <Link href="/finishes" className="doc-link">
               Finishes &amp; Nursery Air Quality
@@ -211,7 +211,7 @@ const SECTIONS: Section[] = [
               <li>
                 <strong>Made to Order.</strong> Every piece is made to order. Lead times are
                 estimates that we confirm when you order: Old Town Oak about 6–8 weeks, Kids Comfort
-                about 8 weeks, and Fisher&rsquo;s 10–14 weeks. We&rsquo;ll collect the remaining balance
+                about 8 weeks, and Fisher&rsquo;s 10–14 weeks. We will collect the remaining balance
                 before we schedule final delivery.
               </li>
               <li>
@@ -274,7 +274,7 @@ const SECTIONS: Section[] = [
             We ship in PA, NJ and MD.{' '}
             <Link href="/contact" className="doc-link">Contact us</Link> for shipping in other
             states. Delivery to some
-            Newark, NJ ZIP codes is quoted individually. Once you enter your state and ZIP at checkout, you&rsquo;ll see
+            Newark, NJ ZIP codes is quoted individually. Once you enter your state and ZIP at checkout, you will see
             your delivery options and the charge. If your ZIP needs a quote, checkout will ask you to
             contact us. See{' '}
             <Link href="/shipping" className="doc-link">
@@ -323,7 +323,7 @@ const SECTIONS: Section[] = [
             <p>
               Cribs sold in the United States are covered by CPSC and ASTM standards. We resell cribs
               made by independent builders, and each builder speaks for its own cribs. If you have a
-              question about a specific piece, ask us and we&rsquo;ll share what its builder says.
+              question about a specific piece, ask us and we will share what its builder says.
             </p>
             <p>
               Authoritative detail always lives on the {SafetyLink}. We do not replace safe-sleep
@@ -340,8 +340,8 @@ const SECTIONS: Section[] = [
         question: 'What about conversion kits?',
         answer: (
           <p>
-            Each builder speaks for its own conversion kits. You&rsquo;ll find more on the{' '}
-            {SafetyLink} and the product page, and we&rsquo;re glad to help with a specific kit. Use
+            Each builder speaks for its own conversion kits. You will find more on the{' '}
+            {SafetyLink} and the product page, and we are glad to help with a specific kit. Use
             only the kits made for your crib model, and follow the instructions for each setup.
           </p>
         ),
@@ -399,19 +399,19 @@ const SECTIONS: Section[] = [
         answer: (
           <>
             <p>
-              You’re paying for a solid hardwood crib made to order for your nursery, and for the
+              You are paying for a solid hardwood crib made to order for your nursery, and for the
               years it stays with your family as it grows with your child.
             </p>
             <p>
               Safety details live on our {SafetyLink} and each product page. One crib converts to a
-              toddler bed and a full-size bed when the kits for your model are in place. That’s what
-              we mean by Built to Grow Up. When you’re ready to order, you choose Curbside delivery or
+              toddler bed and a full-size bed when the kits for your model are in place. That is what
+              we mean by Built to Grow Up. When you are ready to order, you choose Curbside delivery or
               White Glove with in-home assembly. White Glove includes up to 3 flights of stairs. We
               confirm what fits your address before production starts.
             </p>
             <p>
-              If you’re weighing two styles for your nursery and budget, ask us on Confirm Order
-              before any deposit—we’ll walk you through what’s in each one. See also{' '}
+              If you are weighing two styles for your nursery and budget, ask us on Confirm Order
+              before any deposit—we will walk you through what is in each one. See also{' '}
               <Link href="/why-hardwood" className="doc-link">
                 Why Solid Hardwood Matters
               </Link>

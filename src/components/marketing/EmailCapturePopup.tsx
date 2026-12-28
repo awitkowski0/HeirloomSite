@@ -219,10 +219,10 @@ export default function EmailCapturePopup() {
     >
       {status === 'done' ? (
         <>
-          <h3 className="headline-md email-popup-title">You&rsquo;re on the list</h3>
+          <h3 className="headline-md email-popup-title">You are on the list</h3>
           <p className="email-popup-text">
             {couponActive
-              ? "Thank you. We've emailed you a welcome discount code, plus first look at new pieces going forward."
+              ? "Thank you. We have emailed you a welcome discount code, plus first look at new pieces going forward."
               : 'Thank you. Exclusive offers and first look at new pieces will come straight to your inbox.'}
           </p>
           <button type="button" className="button-primary email-popup-submit" onClick={close}>
@@ -236,7 +236,7 @@ export default function EmailCapturePopup() {
           </h3>
           <p className="email-popup-text">
             {couponActive
-              ? "Sign up and we'll email you a welcome discount code today, good through October 31, plus first look at new pieces. No more than a few emails a year, and you can leave whenever you like."
+              ? "Sign up and we will email you a welcome discount code today, good through October 31, plus first look at new pieces. No more than a few emails a year, and you can leave whenever you like."
               : 'Join our list for subscriber-only discounts and first look at new pieces. No more than a few emails a year, and you can leave whenever you like.'}
           </p>
           <form onSubmit={onSubmit} className="email-popup-form">
@@ -279,7 +279,7 @@ export default function EmailCapturePopup() {
             )}
             {blocked && (
               <p className="email-popup-error" role="alert">
-                We couldn&rsquo;t load the browser check. Please disable your ad blocker for this
+                We could not load the browser check. Please disable your ad blocker for this
                 site to sign up.
               </p>
             )}

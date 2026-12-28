@@ -122,7 +122,7 @@ export default function HomePage() {
         >
           <JourneyPoints
             points={[
-              'We’ll collect the remaining balance before we schedule final delivery.',
+              'We will collect the remaining balance before we schedule final delivery.',
             ]}
           />
         </JourneyStep>

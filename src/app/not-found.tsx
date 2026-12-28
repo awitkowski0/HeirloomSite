@@ -17,7 +17,7 @@ export default function NotFound() {
     <div className="container narrow-page">
       <h1 className="headline-lg">Page not found</h1>
       <p className="body-lg text-on-surface-variant">
-        We couldn&rsquo;t find that page. It may have moved, or the link may be out of date.
+        We could not find that page. It may have moved, or the link may be out of date.
       </p>
       <div className="not-found-actions">
         <Link href="/products" className="button-primary">Browse all products</Link>

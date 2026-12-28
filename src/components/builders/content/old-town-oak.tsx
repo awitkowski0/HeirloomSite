@@ -6,7 +6,7 @@ import { BUILD_STARTS_TEXT } from '@/lib/return-policy-text';
 // Q#-dependent copy, one place each (OTO: Q4, Q7).
 const Q = {
   q4: `Old Town Oak is one of three builders Heirloom resells. We introduce it here in its own words.`,
-  q7: `For an Old Town Oak wood or finish that isn't on our product pages, contact us with what you have in mind.`,
+  q7: `For an Old Town Oak wood or finish that is not on our product pages, contact us with what you have in mind.`,
 };
 
 const OTO_FINISHES = `FC Almond · Shadow FC24427 · Tavern · Golden Brown · Michael's Cherry Low Sheen · FC 30529 · Sealy · Cappuccino · Summit Path · Rich Tobacco · Kona · Oatmilk · Granola · FC 19093 Dark Knight · Butter · S-14 Medium Cherry · OCS-113 Michael's Cherry · Hoosier Special · Harvest · FC19852 Antique Slate · FC Carbon · Amber · Earthtone FC40592 · RR-003 Bernett Slate Paint / Glaze · Muted Gray · Limed Oak · 922 Sealy · 7992 Sealy · 7992 Asbury Brown · 5190 Old World Mission`;
@@ -72,7 +72,7 @@ export function Story() {
       </section>
 
       <section>
-        <h2 className="headline-md">How it's built</h2>
+        <h2 className="headline-md">How it is built</h2>
         <p>{`In Old Town Oak's words:`}</p>
         <blockquote>
           <p>

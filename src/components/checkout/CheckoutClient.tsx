@@ -389,8 +389,8 @@ export default function CheckoutClient({ recommendations, couponPrefill }: Props
           they have been charged unless told otherwise.
         */}
         <p className="body-md">
-          <strong>Nothing has been charged.</strong> We&rsquo;re looking over the details now.
-          You&rsquo;ll get an invoice from Stripe by email within 48 hours of your order.
+          <strong>Nothing has been charged.</strong> We are looking over the details now.
+          You will get an invoice from Stripe by email within 48 hours of your order.
           {quote.dueLaterCents > 0 ? (
             <>
               {' '}
@@ -422,7 +422,7 @@ export default function CheckoutClient({ recommendations, couponPrefill }: Props
         */}
         {quote.confirmationSent ? (
           <p className="body-md">
-            We&rsquo;ve emailed a copy to{' '}
+            We have emailed a copy to{' '}
             {/* ph-mask: session recording is on, and input masking covers
                 what is typed IN, not an email printed back out as text. */}
             <strong className="ph-mask">{confirmationEmail}</strong>.
@@ -574,7 +574,7 @@ export default function CheckoutClient({ recommendations, couponPrefill }: Props
             </fieldset>
 
             <fieldset className="checkout-fieldset deposit-choice" disabled={submitting || !deliveryQuoted}>
-              <legend className="headline-md">How you&rsquo;d like to pay</legend>
+              <legend className="headline-md">How you would like to pay</legend>
               {(
                 [
                   ...(affirmOffered
@@ -891,7 +891,7 @@ function DeliveryNote({ status }: { status: DeliveryAreaStatus }) {
   }
   return (
     <p className="checkout-hint" role="status">
-      We don&rsquo;t publish delivery pricing for this area. Please{' '}
+      We do not publish delivery pricing for this area. Please{' '}
       <Link href="/contact">contact us</Link> for delivery options.
     </p>
   );

@@ -92,7 +92,7 @@ test('Brand v2 copy is present verbatim, without [builder-quote] tags', () => {
     "What Old Town Oak's instructions say",
     "What Fisher's Quality Products' instructions say",
     "What Kids Comfort's instructions say",
-    "While you're cleaning, check the bolts",
+    "While you are cleaning, check the bolts",
     'Where to go next',
   ];
   for (const h of h2s) {

@@ -54,7 +54,7 @@ export default function ConversionPage() {
       </p>
       <p>
         The stages and kits vary by model. Each product page lists the conversion kits for that
-        crib. If anything is unclear, ask us before you order and we&rsquo;ll confirm which kits fit
+        crib. If anything is unclear, ask us before you order and we will confirm which kits fit
         your model.
       </p>
       <GuideMoneyLinks lead={GUIDE_MONEY_LEADS.conversion} />
@@ -143,7 +143,7 @@ export default function ConversionPage() {
       <hr className="doc-rule" />
       <section>
         <h2 className="headline-md">How ordering works</h2>
-        <p>Nothing is charged when you place an order. Here&rsquo;s the path from order to delivery:</p>
+        <p>Nothing is charged when you place an order. Here is the path from order to delivery:</p>
         <ol className="doc-list">
           <li>
             <strong>Choose and Customize.</strong> Choose your crib model and finish. The product
@@ -157,7 +157,7 @@ export default function ConversionPage() {
           <li>
             <strong>Made to Order.</strong> Every piece is made to order. Lead times are estimates
             that we confirm when you order: Old Town Oak about 6–8 weeks, Kids Comfort about 8 weeks,
-            and Fisher&rsquo;s 10–14 weeks. We&rsquo;ll collect the remaining balance before we
+            and Fisher&rsquo;s 10–14 weeks. We will collect the remaining balance before we
             schedule final delivery.
           </li>
           <li>

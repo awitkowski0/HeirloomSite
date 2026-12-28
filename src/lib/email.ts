@@ -253,7 +253,7 @@ export function sendQuoteConfirmation(
 
   /* Sentences rather than paragraphs, so the deposit path can continue the
      first one instead of opening a second block to add one clause to it. */
-  const invoiceIsComing = `To get production started, we&rsquo;ll email you a secure Stripe
+  const invoiceIsComing = `To get production started, we will email you a secure Stripe
     invoice within 48 hours of your order.`;
 
   /* Identical in all three paths: Affirm decides the terms, we never do, and
@@ -269,9 +269,9 @@ export function sendQuoteConfirmation(
          <p>Prefer not to? The same invoice takes a card, and nothing about the order
          changes if you pay it that way instead.</p>`
       : takingDeposit
-        ? `<p>${invoiceIsComing} A minimum 50% deposit is all that&rsquo;s needed to begin;
+        ? `<p>${invoiceIsComing} A minimum 50% deposit is all that is needed to begin;
            the remaining balance is invoiced once staining is complete.</p>
-           <p>Would you rather spread the cost? Reply to this email and we&rsquo;ll send a
+           <p>Would you rather spread the cost? Reply to this email and we will send a
            single pay-in-full invoice instead, which lets you check out with Affirm.
            ${affirmTerms}</p>`
         : `<p>${invoiceIsComing}</p>
@@ -280,7 +280,7 @@ export function sendQuoteConfirmation(
 
   const html = `
     <p>Thank you from the bottom of our hearts for entrusting us with this special piece
-    for your nursery, and for letting us be part of your family&rsquo;s story. We&rsquo;re
+    for your nursery, and for letting us be part of your family&rsquo;s story. We are
     carefully reviewing your order right now.</p>
 
     <p>Your reference is <strong>${esc(quote.orderRef)}</strong>.
@@ -288,13 +288,13 @@ export function sendQuoteConfirmation(
 
     ${paymentPath}
 
-    <p>Once we receive your ${takingDeposit ? 'deposit' : 'payment'}, we&rsquo;ll look at the
+    <p>Once we receive your ${takingDeposit ? 'deposit' : 'payment'}, we will look at the
     details you provided and confirm an estimated delivery window along with the shipping
-    method that best fits your location and preferences. We&rsquo;ll also give you a call on
+    method that best fits your location and preferences. We will also give you a call on
     <strong>${esc(shipping.phone)}</strong> to confirm everything before your piece goes
     into production.</p>
 
-    <p>We&rsquo;re truly happy to walk with you through this part of the journey and help
+    <p>We are truly happy to walk with you through this part of the journey and help
     this heirloom find its way safely into your home.</p>
 
     <table cellpadding="6">${itemRows(priced)}${totalsRows(priced, quote, shipping.state)}</table>
@@ -660,7 +660,7 @@ export function sendInquiryAck(inquiry: InquiryDetails): Promise<boolean> {
     <ul>
       <li>Solid hardwood, US-made convertible cribs built for the long term</li>
       <li>50% deposit; production starts after your ${CANCEL_WINDOW_NAME}; balance due before shipping</li>
-      <li>We&rsquo;ll confirm current lead time and delivery options for your location</li>
+      <li>We will confirm current lead time and delivery options for your location</li>
       <li>You can cancel in writing until the end of the next business day after we receive your deposit (as stated on the product page)</li>
     </ul>
 

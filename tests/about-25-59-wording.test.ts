@@ -23,7 +23,7 @@ const ADDRESS_LINE =
 const ABOUT_LOCATION_1 =
   'Orders ship from our warehouse in Bethlehem, Pennsylvania, with our professional furniture delivery partner, blanket-wrapped and strapped in transit.';
 const ABOUT_LOCATION_2 =
-  "The warehouse has no showroom, and we don't offer walk-in visits.";
+  "The warehouse has no showroom, and we do not offer walk-in visits.";
 
 const META_DESCRIPTION =
   'Heirloom Cribs & More sells nursery furniture made to order by independent builders, made in the U.S. by craftspeople. See how ordering works.';
@@ -57,7 +57,7 @@ test('About contains the #59 location sentences and key #25 lines', () => {
   assert.ok(about.includes(Q10_B), 'missing Q10 phrase "made in the U.S. by craftspeople"');
   assert.ok(
     about.includes(
-      "we don't bill you until we've confirmed the details with you, and nothing is built until your ${CANCEL_WINDOW_NAME} ends.",
+      "we do not bill you until we have confirmed the details with you, and nothing is built until your ${CANCEL_WINDOW_NAME} ends.",
     ),
     'missing accepted #25 order-intro wording',
   );
@@ -115,7 +115,7 @@ const PACKAGE_STRINGS: { id: string; text: string }[] = [
   { id: 'story-3-served', text: STORY_3_SERVED },
   {
     id: 'story-4',
-    text: "Because we believe a crib is more than just furniture. It's where memories begin, and we hope the pieces we offer will be treasured for generations to come.",
+    text: "Because we believe a crib is more than just furniture. It is where memories begin, and we hope the pieces we offer will be treasured for generations to come.",
   },
   {
     id: 'story-5',
@@ -127,12 +127,12 @@ const PACKAGE_STRINGS: { id: string; text: string }[] = [
   },
   {
     id: 'who-we-are-2',
-    text: "We don't build furniture. Old Town Oak, Fisher's Quality Products and Kids Comfort do, and we resell their work. Everything between you and the workshop is ours: the questions before you order, the confirmation call, the invoice, the delivery and any damage claim after your furniture arrives.",
+    text: "We do not build furniture. Old Town Oak, Fisher's Quality Products and Kids Comfort do, and we resell their work. Everything between you and the workshop is ours: the questions before you order, the confirmation call, the invoice, the delivery and any damage claim after your furniture arrives.",
   },
   { id: 'who-we-are-3', text: 'Heirloom Cribs & More is a woman-owned business.' },
   {
     id: 'order-intro',
-    text: "Every piece is made to order. Placing an order is a commitment, not a charge: we don't bill you until we've confirmed the details with you, and nothing is built until your 1-business-day cancel window ends.",
+    text: "Every piece is made to order. Placing an order is a commitment, not a charge: we do not bill you until we have confirmed the details with you, and nothing is built until your 1-business-day cancel window ends.",
   },
   {
     id: 'order-step-1',
@@ -174,7 +174,7 @@ const PACKAGE_STRINGS: { id: string; text: string }[] = [
   },
   {
     id: 'damage',
-    text: "Check the furniture before the driver leaves, and note any visible damage on the delivery receipt when you sign it. If you find hidden damage later, please tell us in writing within 5 business days. We arrange the repair or replacement with the builder and handle the claim with the carrier, so you won't have to chase anyone.",
+    text: "Check the furniture before the driver leaves, and note any visible damage on the delivery receipt when you sign it. If you find hidden damage later, please tell us in writing within 5 business days. We arrange the repair or replacement with the builder and handle the claim with the carrier, so you will not have to chase anyone.",
   },
   { id: 'warranty', text: "The builder's warranty passes through to you." },
   {
@@ -191,7 +191,7 @@ const PACKAGE_STRINGS: { id: string; text: string }[] = [
   },
   {
     id: 'builders-kc',
-    text: "Kids Comfort pieces aren't listed on our site yet; they are available on request. Kids Comfort is introduced in its own words on its own page.",
+    text: "Kids Comfort pieces are not listed on our site yet; they are available on request. Kids Comfort is introduced in its own words on its own page.",
   },
   {
     id: 'builders-close',
@@ -199,12 +199,12 @@ const PACKAGE_STRINGS: { id: string; text: string }[] = [
   },
   {
     id: 'help',
-    text: "Use Get Personal Assistance if you're between two cribs or unsure which stain suits the room. Tell us the style you like, your finish ideas, your ZIP code and your timing, and send inspiration photos if you have them. A real person follows up with options. We reply the same or next business day.",
+    text: "Use Get Personal Assistance if you are between two cribs or unsure which stain suits the room. Tell us the style you like, your finish ideas, your ZIP code and your timing, and send inspiration photos if you have them. A real person follows up with options. We reply the same or next business day.",
   },
-  { id: 'gifts', text: "Gift orders are arranged by hand. Call or email us, and we'll set it up." },
+  { id: 'gifts', text: "Gift orders are arranged by hand. Call or email us, and we will set it up." },
   {
     id: 'babylist',
-    text: "If you're building a baby registry, you can add pieces from our site to a Babylist registry, and we can also create a custom order to add to your personal Babylist registry.",
+    text: "If you are building a baby registry, you can add pieces from our site to a Babylist registry, and we can also create a custom order to add to your personal Babylist registry.",
   },
   { id: 'talk-email', text: 'Email: heirloomcribs.care@heirloomcribsandmore.com' },
   { id: 'talk-area', text: 'Pennsylvania, New Jersey and Maryland' },

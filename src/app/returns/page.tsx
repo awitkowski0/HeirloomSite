@@ -96,7 +96,7 @@ export default function ReturnsPage() {
           </li>
           <li>
             Concealed defects: report them to us in writing within 5 business days of delivery.
-            Include photos if you can, and please don&rsquo;t assemble a damaged piece.
+            Include photos if you can, and please do not assemble a damaged piece.
           </li>
           <li>
             What we do: we coordinate the repair or replacement with the builder, and handle the

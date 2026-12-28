@@ -46,7 +46,7 @@ export default function ShippingPage() {
         </p>
         <p>
           <strong>Curbside:</strong> a one-person crew brings your furniture to the curb at your
-          address, at the back of the truck. Because it&rsquo;s a one-person crew, you (or someone
+          address, at the back of the truck. Because it is a one-person crew, you (or someone
           at the address) must be able to help unload the item from the truck and carry it from the
           curb into the home. Curbside does not include carrying items indoors, upstairs, or to
           individual units in an apartment building, and does not include unpacking, assembly or

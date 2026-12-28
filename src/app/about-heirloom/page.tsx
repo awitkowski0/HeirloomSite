@@ -23,7 +23,7 @@ const OUR_STORY = [
   `When we found out we were going to become grandparents, we began searching for a crib for our first grandchild. We wanted something special: beautiful, well-made, and built to last for generations.`,
   `Twenty-eight years ago, when we were expecting our own daughter, we found a solid wood crib that became a cherished part of our family's story. As we searched for that same quality for our grandson, we realized how difficult it was to find heirloom-quality nursery furniture in the Lehigh Valley.`,
   `That realization inspired us to create a place where families can find beautifully made, solid wood cribs designed to become part of their family's story.`,
-  `Because we believe a crib is more than just furniture. It's where memories begin, and we hope the pieces we offer will be treasured for generations to come.`,
+  `Because we believe a crib is more than just furniture. It is where memories begin, and we hope the pieces we offer will be treasured for generations to come.`,
   `Thank you for letting us be a small part of your family's story.`,
 ];
 
@@ -90,7 +90,7 @@ export default function AboutHeirloomPage() {
             {`Heirloom Cribs & More brings nursery furniture made to order by independent builders, made in the U.S. by craftspeople, to families in Pennsylvania, New Jersey and Maryland.`}
           </p>
           <p>
-            {`We don't build furniture. Old Town Oak, Fisher's Quality Products and Kids Comfort do, and we resell their work. Everything between you and the workshop is ours: the questions before you order, the confirmation call, the invoice, the delivery and any damage claim after your furniture arrives.`}
+            {`We do not build furniture. Old Town Oak, Fisher's Quality Products and Kids Comfort do, and we resell their work. Everything between you and the workshop is ours: the questions before you order, the confirmation call, the invoice, the delivery and any damage claim after your furniture arrives.`}
           </p>
           {Q.q3WomanOwned ? <p>{Q.q3WomanOwned}</p> : null}
         </section>
@@ -98,7 +98,7 @@ export default function AboutHeirloomPage() {
         <section>
           <h2 className="headline-md" id="how-an-order-works">How an order works</h2>
           <p>
-            {`Every piece is made to order. Placing an order is a commitment, not a charge: we don't bill you until we've confirmed the details with you, and nothing is built until your ${CANCEL_WINDOW_NAME} ends.`}
+            {`Every piece is made to order. Placing an order is a commitment, not a charge: we do not bill you until we have confirmed the details with you, and nothing is built until your ${CANCEL_WINDOW_NAME} ends.`}
           </p>
           <ol>
             <li>
@@ -131,7 +131,7 @@ export default function AboutHeirloomPage() {
         <section>
           <h2 className="headline-md">Delivery</h2>
           <p>
-            {`Orders ship from our warehouse in Bethlehem, Pennsylvania, with our professional furniture delivery partner, blanket-wrapped and strapped in transit. The warehouse has no showroom, and we don't offer walk-in visits. We ship in PA, NJ and MD. `}
+            {`Orders ship from our warehouse in Bethlehem, Pennsylvania, with our professional furniture delivery partner, blanket-wrapped and strapped in transit. The warehouse has no showroom, and we do not offer walk-in visits. We ship in PA, NJ and MD. `}
             <Link href="/contact" className="doc-link">Contact us</Link>
             {` for shipping in other states. Delivery to some Newark, NJ ZIP codes is quoted individually.`}
           </p>
@@ -160,7 +160,7 @@ export default function AboutHeirloomPage() {
         <section>
           <h2 className="headline-md">If something arrives damaged</h2>
           <p>
-            {`Check the furniture before the driver leaves, and note any visible damage on the delivery receipt when you sign it. If you find hidden damage later, please tell us in writing within 5 business days. We arrange the repair or replacement with the builder and handle the claim with the carrier, so you won't have to chase anyone.`}
+            {`Check the furniture before the driver leaves, and note any visible damage on the delivery receipt when you sign it. If you find hidden damage later, please tell us in writing within 5 business days. We arrange the repair or replacement with the builder and handle the claim with the carrier, so you will not have to chase anyone.`}
           </p>
           <p>{`The builder's warranty passes through to you.`}</p>
         </section>
@@ -179,7 +179,7 @@ export default function AboutHeirloomPage() {
             </li>
             <li>
               <Link href="/builders/kids-comfort" className="doc-link">Kids Comfort</Link>
-              {` pieces aren't listed on our site yet; they are available on request. Kids Comfort is introduced in its own words on its own page.`}
+              {` pieces are not listed on our site yet; they are available on request. Kids Comfort is introduced in its own words on its own page.`}
             </li>
           </ul>
           <p>
@@ -212,11 +212,11 @@ export default function AboutHeirloomPage() {
         <section>
           <h2 className="headline-md">Help before you order</h2>
           <p>
-            {`Use Get Personal Assistance if you're between two cribs or unsure which stain suits the room. Tell us the style you like, your finish ideas, your ZIP code and your timing, and send inspiration photos if you have them. A real person follows up with options. We reply the same or next business day.`}
+            {`Use Get Personal Assistance if you are between two cribs or unsure which stain suits the room. Tell us the style you like, your finish ideas, your ZIP code and your timing, and send inspiration photos if you have them. A real person follows up with options. We reply the same or next business day.`}
           </p>
-          <p>{`Gift orders are arranged by hand. Call or email us, and we'll set it up.`}</p>
+          <p>{`Gift orders are arranged by hand. Call or email us, and we will set it up.`}</p>
           <p>
-            {`If you're building a baby registry, you can add pieces from our site to a Babylist registry, and we can also create a custom order to add to your personal Babylist registry.`}
+            {`If you are building a baby registry, you can add pieces from our site to a Babylist registry, and we can also create a custom order to add to your personal Babylist registry.`}
           </p>
         </section>
 
