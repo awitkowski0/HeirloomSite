@@ -1701,10 +1701,19 @@ main {
     grid-area: auto;
     order: -2;
   }
-  .product-layout .config-section {
-    order: -1;
+  /* Phil t3228u (CoS ask-6jflsf): on a phone the column follows the desktop
+     right-column order: title, photograph, price, description, finish selector
+     or stain swatch row, options and add-ons, then add to cart. The pickers are
+     no longer lifted above the photograph. */
+  .product-showcase > .bundle {
+    order: 2;
   }
-
+  .product-layout .config-section {
+    order: 1;
+  }
+  .configuration-panel > .action-section {
+    order: 3;
+  }
   /*
    * With a bundle, the flattened phone column ran: bundle box (ending in its
    * Bundle Total), the bundle's copy of the add button, the crib-only price,
@@ -1718,6 +1727,13 @@ main {
   .product-layout--bundle .bundle-cta,
   .product-layout--bundle .pricing-section {
     display: none;
+  }
+
+  /* Phil t3228u (CoS ask-6jflsf): the main "Starting at" price stays visible on
+     a phone even with a bundle, directly under the photograph and above the
+     description, as in the desktop right column. */
+  .product-layout--bundle .configuration-panel > .pricing-section {
+    display: flex;
   }
 
   .stain-strip .stain-swatch {
@@ -3317,7 +3333,10 @@ a.product-inline-link:focus-visible {
   padding: 0 0 6px;
   border: 0;
   border-radius: 0;
-  background: transparent;
+  /* CoS ask-bscxl2: a thumbnail that is not current has opacity below 1, which
+     isolates it, so its image multiplies against this background instead of the
+     page. Paper (#f7f2e7) here makes the white photo plate blend to the page color. */
+  background: var(--paper);
   cursor: pointer;
   opacity: 0.6;
   transition: opacity 160ms ease;
@@ -4288,13 +4307,17 @@ a.product-inline-link:focus-visible {
   width: 48px;
   height: 48px;
   overflow: hidden;
-  background: var(--plate);
+  /* Phil t3217u: transparent, so the thumbnail blends into the row behind it. */
+  background: transparent;
 }
 .bundle-thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  /* Phil t3217u: same treatment as the gallery photos; multiply drops the white
+     plate the photo was shot on into the row background. */
+  mix-blend-mode: multiply;
 }
 
 .bundle-name {
@@ -6053,4 +6076,35 @@ a.product-inline-link:focus-visible {
   .ch-builder-img img {
     max-width: 300px;
   }
+}
+
+/* Phil t3226u: builder stain swatches with finish names on pages without a finish selector. */
+.finish-swatch-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.finish-swatch-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 64px;
+  text-align: center;
+}
+.finish-swatch-name {
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--on-surface-variant);
+}
+
+/* Per-product imageBlend: "normal" (product.json) skips multiply for products
+   whose image files already carry the #f7f2e7 page background. */
+.product-page--image-blend-normal .image-container img,
+.product-page--image-blend-normal .photo-thumb img,
+.product-page--image-blend-normal .lightbox-slide img {
+  mix-blend-mode: normal;
 }
