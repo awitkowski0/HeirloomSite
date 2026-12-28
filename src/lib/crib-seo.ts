@@ -118,6 +118,12 @@ export const CRIB_SEO: Readonly<Record<string, CribSeo>> = {
     description:
       "Princeton convertible crib in solid brown maple with raised-panel style, made to order in PA by Fisher's Quality Products. Ships in PA, NJ and MD.",
   },
+  'monterey-crib': {
+    builder: 'OTO',
+    title: "Monterey Convertible Crib, Solid Hardwood",
+    description:
+      "Monterey solid hardwood convertible crib, the start of the Monterey collection. Converts to a toddler bed and a bed. Shown in Brown Maple.",
+  },
 };
 
 /** slug -> base <title> (before " | Heirloom Cribs & More"). */
