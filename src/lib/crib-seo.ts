@@ -116,7 +116,7 @@ export const CRIB_SEO: Readonly<Record<string, CribSeo>> = {
     builder: 'FQP',
     title: "Princeton Convertible Crib, Made in PA",
     description:
-      "Princeton convertible crib in solid brown maple with raised-panel style, made to order in PA by Fisher's Quality Products. Ships in PA, NJ and MD.",
+      "Princeton convertible crib in solid hardwood, made in PA, with timeless raised-panel style. Shown in Brown Maple, other woods available.",
   },
 };
 
