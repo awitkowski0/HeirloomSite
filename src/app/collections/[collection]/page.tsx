@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { socialMeta } from '@/lib/social-meta';
 import { notFound, permanentRedirect } from 'next/navigation';
 import {
   getCollections,
@@ -40,11 +41,11 @@ export async function generateMetadata({
       title: { absolute: intro.title },
       description: intro.metaDescription,
       alternates: { canonical: `/collections/${slug}` },
-      openGraph: {
+      ...socialMeta({
+        path: `/collections/${slug}`,
         title: intro.title,
         description: intro.metaDescription,
-        url: `/collections/${slug}`,
-      },
+      }),
     };
   }
 
@@ -56,11 +57,11 @@ export async function generateMetadata({
     title: `${collection.name} Collection`,
     description,
     alternates: { canonical: `/collections/${slug}` },
-    openGraph: {
+    ...socialMeta({
+      path: `/collections/${slug}`,
       title: `${collection.name} Collection`,
       description,
-      url: `/collections/${slug}`,
-    },
+    }),
   };
 }
 

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/social-meta';
 import Link from 'next/link';
 import GuideMoneyLinks from '@/components/guides/GuideMoneyLinks';
 import { GUIDE_MONEY_LEADS } from '@/lib/guide-schema';
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
   description:
     'What our cribs are made of, which standards cover cribs, the finishes we offer, and safe-sleep guidance for setting up your nursery.',
   alternates: { canonical: '/safety' },
-  openGraph: { url: '/safety' },
+  ...socialMeta({ path: '/safety' }),
 };
 
 export default function SafetyPage() {

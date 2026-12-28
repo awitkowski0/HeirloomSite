@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/social-meta';
 import Link from 'next/link';
 import { CANCEL_WINDOW_NAME } from '@/lib/return-policy-text';
 import BrandSketch from '@/components/marketing/BrandSketch';
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   description:
     'How a 4-in-1 convertible crib converts to a toddler bed and a full-size bed, what Old Town Oak and Fisher\'s say, and what to check before you buy.',
   alternates: { canonical: '/how-conversion-works' },
-  openGraph: { url: '/how-conversion-works' },
+  ...socialMeta({ path: '/how-conversion-works' }),
 };
 
 export default function ConversionPage() {

@@ -56,7 +56,7 @@ test('#56 collection page uses the intro on /collections/french-country and keep
   assert.match(page, /title:\s*\{\s*absolute:\s*intro\.title\s*\}/);
   assert.match(page, /description:\s*intro\.metaDescription/);
   assert.match(page, /canonical:\s*`\/collections\/\$\{slug\}`/);
-  assert.match(page, /url:\s*`\/collections\/\$\{slug\}`/);
+  assert.match(page, /path:\s*`\/collections\/\$\{slug\}`/);
   assert.match(page, /intro\.h1/);
   assert.match(page, /intro\.introParagraphs/);
   assert.match(page, /href=\{link\.href\}/);

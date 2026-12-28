@@ -2,6 +2,8 @@ import type { Metadata, MetadataRoute } from 'next';
 import type { Guide } from '@/content/guides/types';
 import { GUIDES_INDEX } from '@/content/guides';
 import {
+  DEFAULT_OG_IMAGE,
+  DEFAULT_OG_IMAGE_URL,
   SITE_NAME,
   SITE_URL,
   articleJsonLd,
@@ -107,13 +109,13 @@ export function guidesIndexMetadata(guides: { ogImage?: Guide['ogImage'] }[]): M
       url: GUIDES_PATH,
       title,
       description: GUIDES_INDEX.metaDescription,
-      images: image ? [{ url: image.src, width: image.width, height: image.height, alt: image.alt }] : undefined,
+      images: image ? [{ url: image.src, width: image.width, height: image.height, alt: image.alt }] : [DEFAULT_OG_IMAGE],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description: GUIDES_INDEX.metaDescription,
-      images: image ? [image.src] : undefined,
+      images: image ? [image.src] : [DEFAULT_OG_IMAGE_URL],
     },
   };
 }

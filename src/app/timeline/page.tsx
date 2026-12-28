@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/social-meta';
 import Link from 'next/link';
 import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 import { CANCEL_AFTER_DEPOSIT_TEXT, CANCEL_BEFORE_DEPOSIT_TEXT, CANCEL_WINDOW_NAME } from '@/lib/return-policy-text';
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   description:
     'How a made-to-order hardwood crib moves from Choose to Confirm Order, deposit, hand finishing, and regional delivery—with a planning estimate for your order.',
   alternates: { canonical: '/timeline' },
-  openGraph: { url: '/timeline' },
+  ...socialMeta({ path: '/timeline' }),
 };
 
 export default function TimelinePage() {

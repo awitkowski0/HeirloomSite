@@ -12,6 +12,7 @@ import {
   jsonLdScript,
 } from '@/lib/seo';
 import { galleryImagesFor } from '@/lib/images';
+import { itemColor, itemMaterial } from '@/lib/merchant-feed';
 import { humanizeWood, stainLabel, variantLabel } from '@/lib/labels';
 import { resolveVariant, variantPathsFor, variantHref, productCanonicalPath } from '@/lib/variants';
 import { TYPED_TITLE_NAMES, productTitleName } from '@/lib/product-title';
@@ -146,7 +147,18 @@ function load(slug: string, variant: string[] | undefined) {
     config.stains.find(s => s.inStock) ||
     config.stains[0];
 
-  return { product, resolved, config, stain };
+  /*
+   * AI shopping (HPA #666 Instinct S1, #65 Muse): Product JSON-LD material and
+   * color come from the same functions the feed uses for g:material and
+   * g:color. On a Fisher stain page (/product/<slug>/brown_maple/<stain>) the
+   * feed has one row per crib, so color is the stain that page shows.
+   */
+  const shownStain = resolved.stain ? config.stains.find(s => s.name === resolved.stain) : undefined;
+  const jsonLdColor =
+    shownStain && shownStain.image ? stainLabel(shownStain.name) || null : itemColor(config);
+  const jsonLdMaterial = itemMaterial(config);
+
+  return { product, resolved, config, stain, jsonLdColor, jsonLdMaterial };
 }
 
 /**
@@ -154,6 +166,18 @@ function load(slug: string, variant: string[] | undefined) {
  * titles. Page only; feed.xml titles do not read either map (SYNC-1).
  */
 const PAGE_BASE_TITLES: Readonly<Record<string, string>> = { ...FIRST_RECS_BASE_TITLES, ...CRIB_SEO_TITLES };
+
+/** The price ProductConfigurator shows on first paint, as the JSON-LD Offer uses it. */
+function productSharePrice(
+  config: { basePrice: number; stains: { name: string; inStock?: boolean; priceAddition?: number }[] },
+  resolvedStain: string | null
+): number {
+  const priced =
+    (resolvedStain && config.stains.find(s => s.name === resolvedStain && s.inStock !== false)) ||
+    config.stains.find(s => s.inStock !== false) ||
+    config.stains[0];
+  return (Number(config.basePrice) || 0) + (Number(priced?.priceAddition) || 0);
+}
 
 export async function generateMetadata({
   params,
@@ -203,7 +227,6 @@ export async function generateMetadata({
     description,
     alternates: { canonical },
     openGraph: {
-      type: 'website',
       title,
       description,
       url: canonical,
@@ -223,7 +246,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   const data = load(slug, variant);
   if (!data) notFound();
 
-  const { product, resolved } = data;
+  const { product, resolved, jsonLdColor, jsonLdMaterial } = data;
   const primary = product.configurations[0];
   const images = galleryImagesFor(product.configurations);
   const category = primary.category;
@@ -317,6 +340,13 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
 
   return (
     <div className="container product-page">
+      {/* AI shopping (HPA #65): Open Graph product type. Next rejects "product"
+          in metadata.openGraph.type and writes metadata.other as name=, so the
+          tag is rendered here; React hoists it into <head>. */}
+      <meta property="og:type" content="product" />
+      {/* Price tags use the same first-paint price the page and JSON-LD Offer show. */}
+      <meta property="product:price:amount" content={productSharePrice(data.config, resolved.stain).toFixed(2)} />
+      <meta property="product:price:currency" content="USD" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -329,6 +359,8 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
               sku: offer.sku,
               priceDollars: offer.priceDollars,
               inStock: offer.inStock,
+              material: jsonLdMaterial,
+              color: jsonLdColor,
             })
           ),
         }}

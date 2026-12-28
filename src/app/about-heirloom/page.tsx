@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/social-meta';
 import Link from 'next/link';
 import { SUPPORT_INBOX } from '@/lib/email';
 import { CANCEL_WINDOW_NAME, PRODUCT_NOTE_TEXT, orderGoesToBuilderText } from '@/lib/return-policy-text';
@@ -32,8 +33,7 @@ export const metadata: Metadata = {
   description:
     'Heirloom Cribs & More sells nursery furniture made to order by independent builders, made in the U.S. by craftspeople. See how ordering works.',
   alternates: { canonical: '/about-heirloom' },
-  openGraph: { title: 'About Heirloom Cribs & More | How We Work', url: '/about-heirloom' },
-  twitter: { title: 'About Heirloom Cribs & More | How We Work' },
+  ...socialMeta({ path: '/about-heirloom', title: 'About Heirloom Cribs & More | How We Work' }),
 };
 
 export default function AboutHeirloomPage() {

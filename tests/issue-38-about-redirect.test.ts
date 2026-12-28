@@ -53,5 +53,5 @@ test('sitemap lists /about-heirloom and does not list /about', () => {
 test('/about-heirloom canonical and og:url are self (brand path)', () => {
   const src = read('src/app/about-heirloom/page.tsx');
   assert.match(src, /alternates:\s*\{\s*canonical:\s*'\/about-heirloom'\s*\}/);
-  assert.match(src, /openGraph:[\s\S]*url:\s*'\/about-heirloom'/);
+  assert.match(src, /socialMeta\(\{\s*path:\s*'\/about-heirloom'/);
 });

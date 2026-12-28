@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/social-meta';
 import Link from 'next/link';
 import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 import { CANCELLATION_POLICY_TEXT, NO_RETURNS_TERMS_TEXT, REFUND_LINE_TEXT } from '@/lib/return-policy-text';
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   description:
     'Terms of Sale for custom made-to-order furniture from Heirloom Cribs & More, including deposits, cancellation, delivery and warranty.',
   alternates: { canonical: '/terms' },
-  openGraph: { url: '/terms' },
+  ...socialMeta({ path: '/terms' }),
 };
 
 export default function TermsPage() {

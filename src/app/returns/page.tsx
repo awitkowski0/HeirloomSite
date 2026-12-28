@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/social-meta';
 import Link from 'next/link';
 import { jsonLdScript, returnPolicyPageJsonLd } from '@/lib/seo';
 import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
   description:
     'When you can cancel a custom order, how deposits and balances work, and what we do if furniture arrives damaged.',
   alternates: { canonical: '/returns' },
-  openGraph: { url: '/returns' },
+  ...socialMeta({ path: '/returns' }),
 };
 
 export default function ReturnsPage() {

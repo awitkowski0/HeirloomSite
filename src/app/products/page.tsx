@@ -3,6 +3,7 @@ import { assertNoOrphanedCategories, getBrowsableProducts, getCategories } from 
 import { itemListJsonLd,
   jsonLdScript,
 } from '@/lib/seo';
+import { socialMeta } from '@/lib/social-meta';
 import CategoryPills from '@/components/products/CategoryPills';
 import ShopBrowser from '@/components/shop/ShopBrowser';
 import { toShopItems } from '@/lib/shop';
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   description:
     'Browse the full collection of cribs, dressers, nightstands, and nursery furniture, made to order by independent builders.',
   alternates: { canonical: '/products' },
-  openGraph: { url: '/products' },
+  ...socialMeta({ path: '/products' }),
 };
 
 export default function ProductsPage() {
