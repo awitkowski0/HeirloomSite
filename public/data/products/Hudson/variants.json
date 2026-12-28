@@ -17,7 +17,7 @@
     ],
     "basePrice": 1950,
     "sku": "FQP-301",
-    "dimensions": null,
+    "dimensions": "58½\"w x 46¼\"h x 31¼\"d",
     "weight": null
   },
   {
@@ -38,7 +38,7 @@
     ],
     "basePrice": 2499,
     "sku": "FQP-301",
-    "dimensions": null,
+    "dimensions": "58½\"w x 46¼\"h x 31¼\"d",
     "weight": null,
     "hidden": true
   },
@@ -60,7 +60,7 @@
     ],
     "basePrice": 2499,
     "sku": "FQP-301",
-    "dimensions": null,
+    "dimensions": "58½\"w x 46¼\"h x 31¼\"d",
     "weight": null,
     "hidden": true
   }

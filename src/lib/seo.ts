@@ -354,6 +354,8 @@ export function productJsonLd(opts: {
   /** The price this page displays, in dollars. */
   priceDollars: number;
   inStock: boolean;
+  /** HCC-134 M3: finish shown, same source as feed g:color. Omitted when the product has none. */
+  color?: string;
 }): JsonLd {
   const sku = opts.sku || null;
   const handling = handlingBusinessDays(sku);
@@ -363,6 +365,7 @@ export function productJsonLd(opts: {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: opts.name,
+    ...(opts.color ? { color: opts.color } : {}),
     description: opts.description,
     image: opts.images.map(absoluteUrl),
     ...(sku ? { sku } : {}),

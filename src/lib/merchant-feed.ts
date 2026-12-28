@@ -414,8 +414,16 @@ function renderItem(item: InventoryItem, isDefault: boolean): string {
   ].join('\n');
 }
 
+/* HCC-134 M3 (CoS ask-itbfhk): the three FQP conversion kits are unlisted add-ons,
+   so they are not browsable, but the feed lists them by SKU. No other unlisted item is added. */
+const FEED_KIT_SKUS = new Set(['FQP-102', 'FQP-103', 'FQP-103SR']);
+
+function feedKitItems(): InventoryItem[] {
+  return getInventory().filter(item => item.sku != null && FEED_KIT_SKUS.has(item.sku) && Boolean(pickDefaultImage(item.stains)));
+}
+
 export function merchantFeedXml(inventory: InventoryItem[] = browsableInventory()): string {
-  const items = feedItems(inventory);
+  const items = [...feedItems(inventory), ...feedKitItems()];
   const defaults = defaultConfigurations(inventory);
   const body = items.map(item => renderItem(item, defaults.has(item))).join('\n');
   return (
