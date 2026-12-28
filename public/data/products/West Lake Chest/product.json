@@ -2,14 +2,14 @@
   "productName": "West Lake Chest",
   "category": "Chests",
   "variantType": "none",
-  "description": "Make the most of your nursery space with the West Lake Chest. This tall, graceful storage piece offers generous drawer space in a vertical footprint that fits beautifully in any room.\n\nDovetailed drawers with full-extension glides keep clothing and accessories organized and accessible. Solid Brown Maple construction ensures lasting beauty. Coordinates with the full West Lake collection.\n\nIf you would like help choosing a finish, confirming timing or picturing how this piece fits your nursery plans, use Get Personal Assistance. We reply the same or next business day so you can decide with full information, at your own pace.",
+  "description": "The West Lake Chest is a tall, graceful nursery chest that offers generous drawer space in a vertical footprint, helping you make the most of your nursery space. Dovetailed drawers with full-extension glides keep clothing and accessories organized and accessible. Solid hardwood construction gives it lasting beauty and strength. It coordinates with the full West Lake collection, and its slim footprint leaves floor space open for the crib and glider. The photos show this piece in Brown Maple. It is also available in other hardwoods, so please contact us for other woods.\n\nIf you would like help choosing a finish, confirming timing, or picturing how this piece fits your nursery plans, use Get Personal Assistance. We reply the same or next business day so you can decide with full information, at your own pace.",
   "extendedDescription": null,
   "tags": [],
   "addons": [],
   "defaultVariant": "Default Title",
   "slug": "west-lake-chest",
-  "title": "West Lake Chest",
-  "metaDescription": "West Lake Chest: solid hardwood nursery furniture for your family.",
+  "title": "West Lake Chest, Solid Hardwood Nursery Chest",
+  "metaDescription": "West Lake Chest, a tall solid hardwood nursery chest with dovetailed drawers and full-extension glides. Shown in Brown Maple, other woods available.",
   "related": [
     "west-lake-crib",
     "west-lake-7-drawer-dresser",
@@ -17,5 +17,17 @@
     "west-lake-4-drawer-dresser",
     "west-lake-3-drawer-nightstand"
   ],
-  "collection": "West Lake"
+  "collection": "West Lake",
+  "swatches": {
+    "Natural": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Natural.webp",
+    "Almond": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Almond-D22N11670.webp",
+    "Asbury Brown": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Asbury-Brown-D22N11672.webp",
+    "Carbon": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Carbon-D22N11676.webp",
+    "Earthtone": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Earthtone-D22N11678.webp",
+    "Ebony": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Ebony-D22K00585.webp",
+    "Harvest": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Harvest-D22N12826.webp",
+    "Manchester": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Manchester-D22N11686.webp",
+    "Michaels Cherry": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Michaels-Cherry-D22R01217.webp",
+    "Sandstone": "/data/swatches/oto/Spectrum-Finishing-Brown-Maple-PCL-Sandstone-D22N08963.webp"
+  }
 }
