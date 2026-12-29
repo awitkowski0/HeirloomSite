@@ -4,7 +4,7 @@ Audience: Brand (G8 WRITE). These are source facts, not customer copy.
 Hold: do not publish. The product stays held out (publish no, preview 404) until Phil approves the price in the review view.
 Price: PA Suggest is a proposal only. priceFlag stays UNAPPROVED. Do not state a price as approved.
 Copy rules for the later customer text: no contractions, no blunt refusal wording, none of the banned customer-copy words in the product-load checklist, no builder name, no address.
-Dimensions rule: use the KC catalog or price list and cite file and page. The estimate rule t3546u was not found in the product-load skill, HPA knowledge, or recall, so no estimate is written. No source and no rule fit means NOT FOUND.
+Dimensions rule: use the KC catalog or price list and cite file and page. When neither gives dimensions, Phil t3546u allows estimating dimensions based on standard or most likely. Prefix every estimate with "approx." and mark it estimated (CoS ask-kz5cjf).
 Images: Heirloom vendor-ingest Kids Comfort folders only. A file with printed text is not a usable product image. Do not set imageBlend normal on a white plate.
 
 ## Facts
@@ -15,7 +15,7 @@ Images: Heirloom vendor-ingest Kids Comfort folders only. A file with printed te
 - PA Suggest proposal: $187. Publish: no. Approved price: null (proposed).
 
 ## Dimensions
-NOT FOUND. The name states a 2 inch thickness only. Length and width are not printed in the KC catalog page 72, handbook page 23, or price list. t3546u wording was not found, so no estimate is applied.
+Estimated: approx. 32" x approx. 16" x approx. 2". Basis: 2" from the item name; 32x16 standard changing-table pad size. Estimated under Phil t3546u, CoS ask-kz5cjf. Recorded in /workspace/heirloom/lookbook-dims/DIMS-ESTIMATED.csv.
 
 ## Images
 NOT FOUND as a usable product image. Candidate vendor-ingest Kids Comfort/photos/unzipped/KCU-Detail-Changing-Pad.jpg was viewed full size and has printed text "Flat Changing Pad (1290)". It is not used.

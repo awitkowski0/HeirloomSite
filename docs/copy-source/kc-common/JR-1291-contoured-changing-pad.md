@@ -4,7 +4,7 @@ Audience: Brand (G8 WRITE). These are source facts, not customer copy.
 Hold: do not publish. The product stays held out (publish no, preview 404) until Phil approves the price in the review view.
 Price: PA Suggest is a proposal only. priceFlag stays UNAPPROVED. Do not state a price as approved.
 Copy rules for the later customer text: no contractions, no blunt refusal wording, none of the banned customer-copy words in the product-load checklist, no builder name, no address.
-Dimensions rule: use the KC catalog or price list and cite file and page. The estimate rule t3546u was not found in the product-load skill, HPA knowledge, or recall, so no estimate is written. No source and no rule fit means NOT FOUND.
+Dimensions rule: use the KC catalog or price list and cite file and page. When neither gives dimensions, Phil t3546u allows estimating dimensions based on standard or most likely. Prefix every estimate with "approx." and mark it estimated (CoS ask-kz5cjf).
 Images: Heirloom vendor-ingest Kids Comfort folders only. A file with printed text is not a usable product image. Do not set imageBlend normal on a white plate.
 
 ## Facts
@@ -14,7 +14,7 @@ Images: Heirloom vendor-ingest Kids Comfort folders only. A file with printed te
 - PA Suggest proposal: $223. Publish: no. Approved price: null (proposed).
 
 ## Dimensions
-NOT FOUND. KC catalog page 72, KC handbook page 23, and price list sheet "Kids Comfort" do not print dimensions. t3546u wording was not found, so no estimate is applied.
+Estimated: approx. 32" x approx. 16" x approx. 4". Basis: standard contoured pad. Estimated under Phil t3546u, CoS ask-kz5cjf. Recorded in /workspace/heirloom/lookbook-dims/DIMS-ESTIMATED.csv.
 
 ## Images
 NOT FOUND. No standalone text-free photo of the contoured pad is in vendor-ingest Kids Comfort photos. Catalog page 72 shows a contour pad in the labeled accessories collage. KCU-Detail-Changing-Pad.jpg is the flat pad labeled 1290, not JR-1291.
