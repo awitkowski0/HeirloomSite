@@ -15,5 +15,6 @@
   "metaDescription": null,
   "related": [],
   "collection": "KC Common",
-  "priceFlag": "UNAPPROVED"
+  "priceFlag": "UNAPPROVED",
+  "hidden": true
 }
