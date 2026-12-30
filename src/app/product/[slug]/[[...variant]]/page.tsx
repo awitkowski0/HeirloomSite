@@ -12,6 +12,7 @@ import {
   jsonLdScript,
 } from '@/lib/seo';
 import { galleryImagesFor } from '@/lib/images';
+import { itemGroupId, structuredMaterial } from '@/lib/merchant-feed';
 import { humanizeWood, stainLabel, variantLabel } from '@/lib/labels';
 import { resolveVariant, variantPathsFor, variantHref, productCanonicalPath } from '@/lib/variants';
 import { TYPED_TITLE_NAMES, productTitleName } from '@/lib/product-title';
@@ -296,6 +297,39 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
     };
   })();
 
+  const pageColor = (() => {
+    const config = data.config;
+    if (config.variantType === 'finish') {
+      const label = variantLabel(config.wood, '');
+      return label || null;
+    }
+    if (config.variantType !== 'wood') return null;
+    const stain =
+      (resolved.stain && config.stains.find(s => s.name === resolved.stain && s.inStock !== false)) ||
+      config.stains.find(s => s.inStock !== false) ||
+      config.stains[0];
+    return stain?.name ? stainLabel(stain.name) || null : null;
+  })();
+
+  const availableFinishes = (() => {
+    const config = data.config;
+    if (config.variantType === 'finish') {
+      const names = product.configurations
+        .filter(c => c.stains.some(s => s.inStock !== false))
+        .map(c => variantLabel(c.wood, ''))
+        .filter(Boolean);
+      return [...new Set(names)];
+    }
+    if (config.variantType === 'wood') {
+      const names = config.stains
+        .filter(s => s.inStock !== false && s.name)
+        .map(s => stainLabel(s.name))
+        .filter(Boolean);
+      return [...new Set(names)];
+    }
+    return [];
+  })();
+
   // #56: collection, sibling cribs and conversion guides on crib and kit pages.
   const collectionName = primary.collection ?? null;
   const relatedLinks = productRelatedLinks({
@@ -329,6 +363,10 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
               sku: offer.sku,
               priceDollars: offer.priceDollars,
               inStock: offer.inStock,
+              color: pageColor,
+              material: structuredMaterial(data.config),
+              itemGroupId: offer.sku ? itemGroupId(offer.sku) : null,
+              availableFinishes,
             })
           ),
         }}

@@ -46,8 +46,8 @@ test('offers is a single Offer with the page price, USD, availability and NewCon
 test('brand is the builder (same table as the feed g:brand); Heirloom is the seller', () => {
   assert.deepEqual(ld().brand, { '@type': 'Brand', name: 'Old Town Oak' });
   const fisher = ld({ sku: 'FQP-201-BrownMaple_OCS_100_Seely', name: 'Arched Top in Seely' });
-  assert.deepEqual(fisher.brand, { '@type': 'Brand', name: 'Fisher' });
-  assert.equal(builderBrand('FQP 112 Madison Nightstand 2 Drawer'), 'Fisher');
+  assert.deepEqual(fisher.brand, { '@type': 'Brand', name: "Fisher's Quality Products" });
+  assert.equal(builderBrand('FQP 112 Madison Nightstand 2 Drawer'), "Fisher's Quality Products");
   const seller = ld().offers.seller as Record<string, unknown>;
   assert.equal(seller['@type'], 'Organization');
   assert.equal(seller.name, SITE_NAME);

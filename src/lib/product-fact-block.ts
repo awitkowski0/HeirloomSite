@@ -87,7 +87,10 @@ export function productFactLines(
   const lines: FactLine[] = [{ label: 'Made to order', text: FACT_MADE_TO_ORDER }];
 
   const brand = builderBrand(config.sku);
-  if (brand) lines.push({ label: 'Builder', text: brand });
+  // Visible Builder line stays as it was. The exact builder name is for
+  // JSON-LD brand and feed g:brand only (HCC-178).
+  const shown = brand === "Fisher's Quality Products" ? 'Fisher' : brand;
+  if (shown) lines.push({ label: 'Builder', text: shown });
 
   const code = skuBuilderCode(config.sku);
   if (code === 'OTO') lines.push({ label: 'Lead time', text: FACT_LEAD_TIME_OTO });

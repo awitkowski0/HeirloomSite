@@ -210,3 +210,25 @@ edit is where they bite.
 - **Copy:** follow the house style for descriptions: plain shop wording and no
   defensive disclaimers. Don't invent origin or materials claims the shop
   hasn't confirmed.
+
+## S12 Structured data
+
+Every product page emits one Product JSON-LD block from `productJsonLd` in `src/lib/seo.ts`. The page passes the configuration it renders. There is no manual JSON-LD in product data.
+
+The block keeps a single Product and a single Offer. It does not use ProductGroup. Made-to-order pieces stay `InStock`. Dollar `shippingRate` values stay omitted.
+
+Fields added for Merchant Center parity:
+
+- `brand.name` is the builder's exact name: `Fisher's Quality Products`, `Old Town Oak`, or `Kids Comfort`. The feed `g:brand` reads the same table. The visible Builder line on the product fact block is unchanged.
+- `productID` is the page SKU, the same value as feed `g:id`.
+- `inProductGroupWithID` and the `item_group_id` additionalProperty match feed `g:item_group_id`.
+- `color` is the finish this page shows.
+- `material` is `Solid hardwood, <species>` for wood furniture only. The species comes from the price-book wood. It is omitted when the piece is not wood furniture or the species is unknown. Feed `g:material` uses the same phrase so the two stay in sync.
+- `Available finishes` is an additionalProperty (`PropertyValue`) listing the finishes a customer can choose.
+- A missing or zero price omits the Offer. The feed drops an item whose price is missing or zero, so it does not advertise `0.00 USD`.
+
+The Organization address block is unchanged.
+
+After `npm run build`, run `npm run check:product-jsonld`. It compares every built product page with the built `feed.xml` on SKU, price, availability, brand, color and material. `npm run check:local` runs build-data, typecheck, lint, the production build, tests and this parity check. It is a local check, not a GitHub workflow.
+
+Product-load gate S12: G7 BUILD requires `npm run check:product-jsonld` to pass. G9 QC records that result plus Rich Results Test and Schema Markup Validator results for the preview base page and one finish page. A failure returns the load to BUILD.

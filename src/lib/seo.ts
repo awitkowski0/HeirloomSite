@@ -182,7 +182,7 @@ export function webSiteJsonLd(): JsonLd {
  */
 export const BUILDERS = {
   OTO: { name: 'Old Town Oak', handling: { minValue: 30, maxValue: 40 } },
-  FQP: { name: 'Fisher', handling: { minValue: 50, maxValue: 70 } },
+  FQP: { name: "Fisher's Quality Products", handling: { minValue: 50, maxValue: 70 } },
   KC: { name: 'Kids Comfort', handling: { minValue: 40, maxValue: 40 } },
 } as const;
 
@@ -351,24 +351,51 @@ export function productJsonLd(opts: {
   images: string[];
   /** SKU of the configuration this page renders. */
   sku: string | null;
-  /** The price this page displays, in dollars. */
+  /** The price this page displays, in dollars. Missing or zero omits the Offer. */
   priceDollars: number;
   inStock: boolean;
+  /** Finish shown on this page, the same value the feed sends as g:color. */
+  color?: string | null;
+  /** "Solid hardwood, <species>" for wood furniture; omitted when unknown. */
+  material?: string | null;
+  /** Feed g:item_group_id for this SKU. */
+  itemGroupId?: string | null;
+  /** Finishes a customer can choose on this product. */
+  availableFinishes?: string[];
 }): JsonLd {
   const sku = opts.sku || null;
   const handling = handlingBusinessDays(sku);
   const url = absoluteUrl(opts.path);
   const brand = builderBrand(sku) ?? SITE_NAME;
+  const price = opts.priceDollars;
+  const hasPrice = typeof price === 'number' && Number.isFinite(price) && price > 0;
+  const groupId = opts.itemGroupId || sku;
+  const finishes = (opts.availableFinishes ?? []).filter(Boolean);
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: opts.name,
     description: opts.description,
     image: opts.images.map(absoluteUrl),
-    ...(sku ? { sku } : {}),
+    ...(sku ? { sku, productID: sku } : {}),
+    ...(groupId ? { inProductGroupWithID: groupId } : {}),
+    ...(opts.color ? { color: opts.color } : {}),
+    ...(opts.material ? { material: opts.material } : {}),
+    ...(groupId || finishes.length
+      ? {
+          additionalProperty: [
+            ...(groupId
+              ? [{ '@type': 'PropertyValue', propertyID: 'item_group_id', name: 'item_group_id', value: groupId }]
+              : []),
+            ...(finishes.length
+              ? [{ '@type': 'PropertyValue', name: 'Available finishes', value: finishes }]
+              : []),
+          ],
+        }
+      : {}),
     brand: { '@type': 'Brand', name: brand },
     url,
-    offers: {
+    ...(hasPrice ? { offers: {
       '@type': 'Offer',
       url,
       price: opts.priceDollars,
@@ -397,7 +424,7 @@ export function productJsonLd(opts: {
         offerShippingDetails(handling, 'White Glove'),
       ],
       hasMerchantReturnPolicy: merchantReturnPolicyJsonLd(),
-    },
+    } } : {}),
   };
 }
 
