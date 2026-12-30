@@ -1,11 +1,14 @@
 {
-  "summary": "High chair in Brown Maple with the eleven stains. Tray and cushion are separate add-on options.",
+  "summary": "High chair in Red Oak only, with the eleven stains. Tray and cushion are separate add-on options.",
   "notes": [
     "category is High Chairs; the category stays out of the nav until a published product uses it",
-    "one variant (BrownMaple), eleven stains: media.json keys are \"BrownMaple||<stain>\"",
+    "one variant (RedOak, label Red Oak), eleven stains: Red Oak is the default and only wood; media.json keys are \"RedOak||<stain>\"",
     "each finish normally has exactly one photo in media.json; shared room shots go in page.gallery",
-    "highChair.backStyle, wood and finish come only from vendor data; leave TODO until confirmed",
+    "highChair.wood is Red Oak; highChair.backStyle and finish come only from vendor data; leave TODO until confirmed",
     "addons lists the tray and the cushion as separate options, each with its own approved price; never fold them into the title or the chair price",
-    "the existing product page and Product JSON-LD read the same fields as every other product; highChair is stored for the loader and is not rendered yet"
+    "the existing product page and Product JSON-LD read the same fields as every other product; highChair is stored for the loader and is not rendered yet",
+    "highChair.brand stays TODO until CoS confirms the exact builder name; do not guess",
+    "a real high-chair product pulls the Red Oak wood-type price from the Pricing App (philwitkowski/Heirloom-Pricing-App, High Chairs tab, #757); use only an approved price, never a hand-set or estimated number",
+    "basePrice is TODO/UNCONFIRMED: no approved Red Oak high-chair price was found in Pricing App data/pa-suggest-history.json or the high-chair product-load records as of Dec 30, 2026"
   ]
 }

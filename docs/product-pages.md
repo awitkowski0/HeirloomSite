@@ -109,7 +109,7 @@ page Google has indexed. To pull a live product, see "Hiding" below.
 | `crib-finishes` | A collection crib sold in the ten named finishes, like Newport or Addison. |
 | `furniture` | A dresser, chest, nightstand or changing table: one configuration, one price. |
 | `conversion-kit` | A toddler bed, bed rail kit or guard rail that goes in a crib's bundle. |
-| `high-chair` | A high chair in Brown Maple with the eleven stains. Tray and cushion are separate add-on options in `addons`, each with its own price. The `highChair` block records back style, wood and finish from vendor data. |
+| `high-chair` | A high chair in Red Oak only, with the eleven stains. Tray and cushion are separate add-on options in `addons`, each with its own price. The `highChair` block records back style, wood and finish from vendor data. |
 
 - `npm run product -- new "<Name>" --template <name>` copies one into a new
   folder as a draft, with the name, slug and title filled in.
@@ -136,12 +136,26 @@ on its own when the first published high chair declares that category.
 
 The template uses the same three files and the same per-finish photos as the
 crib template: one photo per finish in `media.json`
-(`"BrownMaple||<stain>"`), and shared photos in `page.gallery`. The existing
+(`"RedOak||<stain>"`), and shared photos in `page.gallery`. The existing
 product page and Product JSON-LD read those fields, so no new page component
 is needed.
 
-`highChair` holds `backStyle`, `wood`, `finish` and `accessories`. Fill them
-only from vendor data. The storefront does not render this block yet.
+Red Oak is the default and the only wood for high chairs. `variants.json`
+has one variant, `RedOak`, labeled `Red Oak`, with the eleven stains.
+`defaultVariant` is `RedOak` and `highChair.wood` is `Red Oak`.
+
+A real high-chair product pulls the Red Oak wood-type price from the Pricing App
+(`philwitkowski/Heirloom-Pricing-App`, High Chairs tab,
+[#757](https://github.com/philwitkowski/Heirloom-Pricing-App/pull/757)).
+Use only the approved price for that product; do not set or estimate a price by
+hand. The template `basePrice` is `TODO/UNCONFIRMED` because no approved Red
+Oak high-chair price was found in `data/pa-suggest-history.json` or the
+high-chair records under `data/product-loads/` as of Dec 30, 2026.
+
+`highChair` holds `brand`, `backStyle`, `wood`, `finish` and `accessories`.
+`highChair.brand` stays `TODO` until CoS confirms the exact builder name.
+Fill `backStyle` and `finish` only from vendor data.
+The storefront does not render this block yet.
 Tray and cushion are separate `addons` entries with their own approved
 prices. Do not put them in the title or add them to the chair price.
 

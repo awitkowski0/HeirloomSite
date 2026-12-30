@@ -1,7 +1,7 @@
 [
   {
-    "variant": "BrownMaple",
-    "label": "Brown Maple",
+    "variant": "RedOak",
+    "label": "Red Oak",
     "stains": [
       "Antique Slate",
       "Driftwood",
@@ -15,9 +15,10 @@
       "Smoke",
       "Washington"
     ],
-    "basePrice": 0,
+    "basePrice": "TODO/UNCONFIRMED",
     "sku": "TODO",
     "dimensions": null,
-    "weight": null
+    "weight": null,
+    "priceSource": "Pricing App (philwitkowski/Heirloom-Pricing-App), High Chairs tab (#757): approved Red Oak price for this product"
   }
 ]

@@ -24,7 +24,7 @@
       "category": "High Chair Accessories"
     }
   ],
-  "defaultVariant": "BrownMaple",
+  "defaultVariant": "RedOak",
   "slug": "TODO",
   "title": "TODO",
   "metaDescription": "TODO: one sentence for search results, under 155 characters.",
@@ -32,11 +32,12 @@
   "collection": null,
   "highChair": {
     "backStyle": "TODO: back style from the vendor data",
-    "wood": "Brown Maple",
+    "wood": "Red Oak",
     "finish": "TODO: finish shown on the landing photo",
     "accessories": [
       "tray",
       "cushion"
-    ]
+    ],
+    "brand": "TODO"
   }
 }
