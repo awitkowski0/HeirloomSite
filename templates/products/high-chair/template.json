@@ -1,0 +1,11 @@
+{
+  "summary": "High chair in Brown Maple with the eleven stains. Tray and cushion are separate add-on options.",
+  "notes": [
+    "category is High Chairs; the category stays out of the nav until a published product uses it",
+    "one variant (BrownMaple), eleven stains: media.json keys are \"BrownMaple||<stain>\"",
+    "each finish normally has exactly one photo in media.json; shared room shots go in page.gallery",
+    "highChair.backStyle, wood and finish come only from vendor data; leave TODO until confirmed",
+    "addons lists the tray and the cushion as separate options, each with its own approved price; never fold them into the title or the chair price",
+    "the existing product page and Product JSON-LD read the same fields as every other product; highChair is stored for the loader and is not rendered yet"
+  ]
+}
