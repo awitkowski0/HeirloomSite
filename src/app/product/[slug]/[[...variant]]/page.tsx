@@ -361,6 +361,8 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
               description: truncate(primary.description || primary.metaDescription, 300),
               images: offer.images,
               sku: offer.sku,
+              builder: data.config.builder,
+              vendor: data.config.vendor,
               priceDollars: offer.priceDollars,
               inStock: offer.inStock,
               color: pageColor,

@@ -6,8 +6,8 @@ import { toCents } from './format';
 import {
   BRAND_SITE_URL,
   SITE_NAME,
-  builderBrand,
-  skuBuilderCode,
+  resolveBuilderBrand,
+  resolveBuilderCode,
   type BuilderCode,
   handlingBusinessDays,
   stripSiteSuffix,
@@ -248,7 +248,7 @@ export function itemMaterial(item: InventoryItem): string | null {
     const key = Object.keys(WOOD_SPECIES).find(k => k.toLowerCase() === skuWood.toLowerCase());
     if (key) return WOOD_SPECIES[key];
   }
-  const code = skuBuilderCode(item.sku);
+  const code = resolveBuilderCode(item);
   return code ? BUILDER_BASE_MATERIAL[code] : null;
 }
 
@@ -354,7 +354,9 @@ export function feedItems(inventory: InventoryItem[]): InventoryItem[] {
   return inventory.filter(item => {
     if (!item.slug || !item.sku) return false;
     if (!item.category || !FEED_CATEGORIES.has(item.category)) return false;
-    if (!builderBrand(item.sku)) return false;
+    // Held items stay out, including drafts shown only in local preview data.
+    if (item.draft === true) return false;
+    if (!resolveBuilderBrand(item)) return false;
     if (!pickDefaultImage(item.stains)) return false;
     // A missing or zero price must not be advertised as 0.00 USD.
     const price = itemPriceDollars(item);
@@ -394,13 +396,13 @@ export const RETURN_POLICY_INFO = '{"is_final_sale":"true","return_policy_days":
 
 function renderItem(item: InventoryItem, isDefault: boolean): string {
   const sku = item.sku;
-  const brand = sku ? builderBrand(sku) : null;
+  const brand = sku ? resolveBuilderBrand(item) : null;
   const image = pickDefaultImage(item.stains);
   if (!sku || !brand || !image) return '';
   const priceDollars = itemPriceDollars(item);
   const priceCents = toCents(priceDollars);
   const price = merchantPrice(priceCents);
-  const handling = handlingBusinessDays(sku);
+  const handling = handlingBusinessDays(sku, resolveBuilderCode(item));
   // Option B step 2: do not emit <g:shipping> rows. Account-level Merchant
   // Center shipping (Curbside + White Glove, PA/NJ/MD, transit 1–10) now
   // carries the rates. Item-level handling stays on the feed so builder

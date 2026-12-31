@@ -308,6 +308,8 @@ for (const dirName of productDirs) {
       basePrice: bp,
       tags: meta.tags || [],
       sku: v.sku || null,
+      ...(typeof meta.builder === "string" && meta.builder.trim() ? { builder: meta.builder.trim() } : {}),
+      ...(typeof meta.vendor === "string" && meta.vendor.trim() ? { vendor: meta.vendor.trim() } : {}),
       slug: meta.slug || null,
       dimensions: v.dimensions || null,
       weight: v.weight ?? null,
