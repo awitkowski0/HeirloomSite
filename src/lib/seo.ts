@@ -182,7 +182,7 @@ export function webSiteJsonLd(): JsonLd {
  */
 export const BUILDERS = {
   OTO: { name: 'Old Town Oak', handling: { minValue: 30, maxValue: 40 } },
-  FQP: { name: 'Fisher', handling: { minValue: 50, maxValue: 70 } },
+  FQP: { name: "Fisher's Quality Products", handling: { minValue: 50, maxValue: 70 } },
   KC: { name: 'Kids Comfort', handling: { minValue: 40, maxValue: 40 } },
 } as const;
 
@@ -190,14 +190,42 @@ export type BuilderCode = keyof typeof BUILDERS;
 
 /** First token of a SKU (`OTO`, `FQP`, `KC`), or null when it is not a builder. */
 export function skuBuilderCode(sku: string | null | undefined): BuilderCode | null {
-  const prefix = (sku ?? '').trim().split(/[\s-]/, 1)[0]?.toUpperCase() ?? '';
-  return prefix in BUILDERS ? (prefix as BuilderCode) : null;
+  const value = (sku ?? '').trim();
+  // Kids Comfort also uses JR- SKUs (for example JR-3202).
+  if (/^JR-/i.test(value)) return 'KC';
+  const prefix = value.split(/[\s-]/, 1)[0]?.toUpperCase() ?? '';
+  return Object.prototype.hasOwnProperty.call(BUILDERS, prefix) ? (prefix as BuilderCode) : null;
+}
+
+export interface BuilderSource {
+  sku: string | null | undefined;
+  builder?: string | null;
+  vendor?: string | null;
+}
+
+function declaredBuilder(value: string | null | undefined): BuilderCode | null {
+  if (typeof value !== 'string') return null;
+  const v = value.trim().toLowerCase();
+  if (!v) return null;
+  for (const code of Object.keys(BUILDERS) as BuilderCode[]) {
+    if (v === code.toLowerCase() || v === BUILDERS[code].name.toLowerCase()) return code;
+  }
+  return null;
+}
+
+/** Shared by Product JSON-LD and the merchant feed: product.json builder, then vendor, then SKU prefix. */
+export function resolveBuilderCode(source: BuilderSource): BuilderCode | null {
+  return declaredBuilder(source.builder) ?? declaredBuilder(source.vendor) ?? skuBuilderCode(source.sku);
+}
+
+export function resolveBuilderBrand(source: BuilderSource): string | null {
+  const code = resolveBuilderCode(source);
+  return code ? BUILDERS[code].name : null;
 }
 
 /** Builder display name for a SKU, or null. Never the store name. */
 export function builderBrand(sku: string | null | undefined): string | null {
-  const code = skuBuilderCode(sku);
-  return code ? BUILDERS[code].name : null;
+  return resolveBuilderBrand({ sku });
 }
 
 /**
@@ -207,9 +235,10 @@ export function builderBrand(sku: string | null | undefined): string | null {
  * six-to-eight week window. Google reads unitCode DAY as business days.
  */
 export function handlingBusinessDays(
-  sku: string | null | undefined
+  sku: string | null | undefined,
+  resolvedCode?: BuilderCode | null
 ): { minValue: number; maxValue: number } {
-  const code = skuBuilderCode(sku);
+  const code = resolvedCode !== undefined ? resolvedCode : skuBuilderCode(sku);
   return code ? BUILDERS[code].handling : { minValue: 42, maxValue: 56 };
 }
 
@@ -351,24 +380,56 @@ export function productJsonLd(opts: {
   images: string[];
   /** SKU of the configuration this page renders. */
   sku: string | null;
-  /** The price this page displays, in dollars. */
+  /** Builder declared in product.json; takes priority over vendor and SKU. */
+  builder?: string | null;
+  /** Vendor declared in product.json. */
+  vendor?: string | null;
+  /** The price this page displays, in dollars. Missing or zero omits the Offer. */
   priceDollars: number;
   inStock: boolean;
+  /** Finish shown on this page, the same value the feed sends as g:color. */
+  color?: string | null;
+  /** "Solid hardwood, <species>" for wood furniture; omitted when unknown. */
+  material?: string | null;
+  /** Feed g:item_group_id for this SKU. */
+  itemGroupId?: string | null;
+  /** Finishes a customer can choose on this product. */
+  availableFinishes?: string[];
 }): JsonLd {
   const sku = opts.sku || null;
-  const handling = handlingBusinessDays(sku);
+  const builderCode = resolveBuilderCode(opts);
+  const handling = handlingBusinessDays(sku, builderCode);
   const url = absoluteUrl(opts.path);
-  const brand = builderBrand(sku) ?? SITE_NAME;
+  const brand = (builderCode ? BUILDERS[builderCode].name : null) ?? SITE_NAME;
+  const price = opts.priceDollars;
+  const hasPrice = typeof price === 'number' && Number.isFinite(price) && price > 0;
+  const groupId = opts.itemGroupId || sku;
+  const finishes = (opts.availableFinishes ?? []).filter(Boolean);
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: opts.name,
     description: opts.description,
     image: opts.images.map(absoluteUrl),
-    ...(sku ? { sku } : {}),
+    ...(sku ? { sku, productID: sku } : {}),
+    ...(groupId ? { inProductGroupWithID: groupId } : {}),
+    ...(opts.color ? { color: opts.color } : {}),
+    ...(opts.material ? { material: opts.material } : {}),
+    ...(groupId || finishes.length
+      ? {
+          additionalProperty: [
+            ...(groupId
+              ? [{ '@type': 'PropertyValue', propertyID: 'item_group_id', name: 'item_group_id', value: groupId }]
+              : []),
+            ...(finishes.length
+              ? [{ '@type': 'PropertyValue', name: 'Available finishes', value: finishes }]
+              : []),
+          ],
+        }
+      : {}),
     brand: { '@type': 'Brand', name: brand },
     url,
-    offers: {
+    ...(hasPrice ? { offers: {
       '@type': 'Offer',
       url,
       price: opts.priceDollars,
@@ -397,7 +458,7 @@ export function productJsonLd(opts: {
         offerShippingDetails(handling, 'White Glove'),
       ],
       hasMerchantReturnPolicy: merchantReturnPolicyJsonLd(),
-    },
+    } } : {}),
   };
 }
 

@@ -6,8 +6,8 @@ import { toCents } from './format';
 import {
   BRAND_SITE_URL,
   SITE_NAME,
-  builderBrand,
-  skuBuilderCode,
+  resolveBuilderBrand,
+  resolveBuilderCode,
   type BuilderCode,
   handlingBusinessDays,
   stripSiteSuffix,
@@ -248,7 +248,7 @@ export function itemMaterial(item: InventoryItem): string | null {
     const key = Object.keys(WOOD_SPECIES).find(k => k.toLowerCase() === skuWood.toLowerCase());
     if (key) return WOOD_SPECIES[key];
   }
-  const code = skuBuilderCode(item.sku);
+  const code = resolveBuilderCode(item);
   return code ? BUILDER_BASE_MATERIAL[code] : null;
 }
 
@@ -354,10 +354,41 @@ export function feedItems(inventory: InventoryItem[]): InventoryItem[] {
   return inventory.filter(item => {
     if (!item.slug || !item.sku) return false;
     if (!item.category || !FEED_CATEGORIES.has(item.category)) return false;
-    if (!builderBrand(item.sku)) return false;
+    // Held items stay out, including drafts shown only in local preview data.
+    if (item.draft === true) return false;
+    if (!resolveBuilderBrand(item)) return false;
     if (!pickDefaultImage(item.stains)) return false;
+    // A missing or zero price must not be advertised as 0.00 USD.
+    const price = itemPriceDollars(item);
+    if (!Number.isFinite(price) || price <= 0) return false;
     return true;
   });
+}
+
+/** Categories whose pieces are wood furniture (rails included; mattresses, rugs and lamps are not). */
+const WOOD_FURNITURE_CATEGORIES = new Set([
+  ...FEED_CATEGORIES,
+  'Guard Rails & Conversions',
+]);
+
+export function isWoodFurniture(item: InventoryItem): boolean {
+  const category = item.category || '';
+  if (WOOD_FURNITURE_CATEGORIES.has(category)) return true;
+  if (category !== 'Accessories') return false;
+  const name = item.productName || '';
+  return /rail|kit|conversion/i.test(name) && !/mattress|rug|lamp/i.test(name);
+}
+
+/**
+ * Structured-data and feed material: "Solid hardwood, <species>" for wood
+ * furniture. The species comes from itemMaterial (the price-book wood).
+ * Omitted when the piece is not wood furniture or the species is unknown.
+ * The visible fact-block Wood line keeps itemMaterial unchanged.
+ */
+export function structuredMaterial(item: InventoryItem): string | null {
+  if (!isWoodFurniture(item)) return null;
+  const species = itemMaterial(item);
+  return species ? 'Solid hardwood, ' + species : null;
 }
 
 /** Meta Commerce Manager return_policy_info: final sale, 0 return days (matches Merchant Center returns "Never"). */
@@ -365,13 +396,13 @@ export const RETURN_POLICY_INFO = '{"is_final_sale":"true","return_policy_days":
 
 function renderItem(item: InventoryItem, isDefault: boolean): string {
   const sku = item.sku;
-  const brand = sku ? builderBrand(sku) : null;
+  const brand = sku ? resolveBuilderBrand(item) : null;
   const image = pickDefaultImage(item.stains);
   if (!sku || !brand || !image) return '';
   const priceDollars = itemPriceDollars(item);
   const priceCents = toCents(priceDollars);
   const price = merchantPrice(priceCents);
-  const handling = handlingBusinessDays(sku);
+  const handling = handlingBusinessDays(sku, resolveBuilderCode(item));
   // Option B step 2: do not emit <g:shipping> rows. Account-level Merchant
   // Center shipping (Curbside + White Glove, PA/NJ/MD, transit 1–10) now
   // carries the rates. Item-level handling stays on the feed so builder
@@ -381,7 +412,7 @@ function renderItem(item: InventoryItem, isDefault: boolean): string {
   const category = item.category ? GOOGLE_PRODUCT_CATEGORY[item.category] : undefined;
   const productType = itemProductType(item);
   const color = itemColor(item);
-  const material = itemMaterial(item);
+  const material = structuredMaterial(item);
 
   return [
     '    <item>',

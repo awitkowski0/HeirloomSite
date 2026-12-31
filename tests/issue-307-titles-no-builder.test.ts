@@ -139,7 +139,7 @@ test('the 17 previously prefixed Fisher crib titles and their brand/link stay co
     const item = byLink.get(link);
     assert.ok(item, `missing feed item for ${link}`);
     assert.equal(tags(item!, 'g:title')[0], wantTitle[link]);
-    assert.equal(tags(item!, 'g:brand')[0], 'Fisher');
+    assert.equal(tags(item!, 'g:brand')[0], "Fisher&apos;s Quality Products");
     assert.equal(tags(item!, 'g:link')[0], link);
   }
 });

@@ -73,8 +73,8 @@ function configuration(overrides: Partial<InventoryItem> = {}): InventoryItem {
 
 test('builder table maps OTO / FQP / KC and never the store name', () => {
   assert.equal(builderBrand('OTO-1201'), 'Old Town Oak');
-  assert.equal(builderBrand('FQP-301'), 'Fisher');
-  assert.equal(builderBrand('FQP 112 Madison Nightstand 2 Drawer'), 'Fisher');
+  assert.equal(builderBrand('FQP-301'), "Fisher's Quality Products");
+  assert.equal(builderBrand('FQP 112 Madison Nightstand 2 Drawer'), "Fisher's Quality Products");
   assert.equal(builderBrand('KC-10'), 'Kids Comfort');
   assert.equal(builderBrand('rdir-1'), null);
   assert.equal(BUILDERS.KC.name, 'Kids Comfort');
@@ -142,7 +142,7 @@ test('feed lists every sellable crib and case-good variant, and nothing else', (
     'hidden rugs/lamps must not appear'
   );
   for (const brand of tags(xml, 'g:brand')) {
-    assert.ok(['Old Town Oak', 'Fisher', 'Kids Comfort'].includes(brand), brand);
+    assert.ok(['Old Town Oak', "Fisher&apos;s Quality Products", 'Kids Comfort'].includes(brand), brand);
   }
 });
 
@@ -175,7 +175,7 @@ test('Addison Natural and Hudson match the product-page price, URL, brand and ha
   assert.ok(hudson?.slug);
   const hudsonItem = itemWithId(xml, 'FQP-301');
   assert.match(hudsonItem, /<g:item_group_id>FQP-301<\/g:item_group_id>/);
-  assert.match(hudsonItem, /<g:brand>Fisher<\/g:brand>/);
+  assert.match(hudsonItem, /<g:brand>Fisher&apos;s Quality Products<\/g:brand>/);
   assert.equal(tags(hudsonItem, 'g:price')[0], '1950.00 USD');
   assert.equal(tags(hudsonItem, 'g:min_handling_time')[0], '50');
   assert.equal(tags(hudsonItem, 'g:max_handling_time')[0], '70');
@@ -260,18 +260,18 @@ test('color only for single-finish items; material from the builder price book b
   const xml = merchantFeedXml(inventory);
   const carbon = itemWithId(xml, 'OTO-1301-BrownMaple_OCS_100_Carbon');
   assert.deepEqual(tags(carbon, 'g:color'), ['Carbon']);
-  assert.deepEqual(tags(carbon, 'g:material'), ['Brown Maple']);
+  assert.deepEqual(tags(carbon, 'g:material'), ['Solid hardwood, Brown Maple']);
   assert.deepEqual(tags(itemWithId(xml, 'OTO-1201-BrownMaple_OCS_100_Asbury-Brown'), 'g:color'), ['Asbury Brown']);
   const mission = itemWithId(xml, 'FQP-101');
   // #411 S2: a `wood` crib shows the stain its page opens on (Antique Slate), and
   // its main image is that stain's photo.
   assert.deepEqual(tags(mission, 'g:color'), ['Antique Slate']);
-  assert.deepEqual(tags(mission, 'g:material'), ['Brown Maple']);
+  assert.deepEqual(tags(mission, 'g:material'), ['Solid hardwood, Brown Maple']);
   assert.deepEqual(tags(itemWithId(xml, 'OTO-1303'), 'g:color'), []);
   // Price book base column, not the product copy: OTO "Brown Maple (unfinished)",
   // FQP "Maple/Oak" (sold as Brown Maple), KC "Oak, B.Maple, Sap Cherry".
-  assert.deepEqual(tags(itemWithId(xml, 'OTO-410'), 'g:material'), ['Brown Maple']);
-  assert.deepEqual(tags(itemWithId(xml, 'FQP-201-BrownMaple_OCS_100_Seely'), 'g:material'), ['Brown Maple']);
+  assert.deepEqual(tags(itemWithId(xml, 'OTO-410'), 'g:material'), ['Solid hardwood, Brown Maple']);
+  assert.deepEqual(tags(itemWithId(xml, 'FQP-201-BrownMaple_OCS_100_Seely'), 'g:material'), ['Solid hardwood, Brown Maple']);
   assert.deepEqual(BUILDER_BASE_MATERIAL, { OTO: 'Brown Maple', FQP: 'Brown Maple', KC: 'Brown Maple' });
   assert.equal(itemMaterial(configuration({ description: 'Solid hardwood.', sku: 'KC-10' })), 'Brown Maple');
   assert.equal(itemMaterial(configuration({ sku: 'OTO-1201-CherryWood_OCS_100_Natural' })), 'Cherry');

@@ -105,7 +105,7 @@ test('#535 Phil-gated attributes stay out of the feed', () => {
   }
   // Material is untouched: still the builder base column wherever it was emitted.
   for (const item of items) {
-    for (const m of tag(item, 'g:material')) assert.equal(m, 'Brown Maple');
+    for (const m of tag(item, 'g:material')) assert.equal(m, 'Solid hardwood, Brown Maple');
   }
 });
 

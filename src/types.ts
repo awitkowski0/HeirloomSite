@@ -73,6 +73,10 @@ export interface InventoryItem {
   basePrice: number;
   tags: string[];
   sku: string | null;
+  /** Declared builder from product.json, for structured data and the feed. */
+  builder?: string;
+  /** Declared vendor from product.json. */
+  vendor?: string;
   slug: string | null;
   dimensions: string | null;
   weight: number | null;
