@@ -1,0 +1,24 @@
+[
+  {
+    "variant": "RedOak",
+    "label": "Red Oak",
+    "stains": [
+      "Antique Slate",
+      "Driftwood",
+      "Frost",
+      "Fruitwood",
+      "Harvest",
+      "Mx",
+      "Natural",
+      "Provincial",
+      "Seely",
+      "Smoke",
+      "Washington"
+    ],
+    "basePrice": "TODO/UNCONFIRMED",
+    "sku": "TODO",
+    "dimensions": null,
+    "weight": null,
+    "priceSource": "Pricing App (philwitkowski/Heirloom-Pricing-App), High Chairs tab (#757): approved Red Oak price for this product"
+  }
+]

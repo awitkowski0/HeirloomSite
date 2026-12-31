@@ -132,6 +132,18 @@ export const TAXONOMY: readonly TaxonomyNode[] = [
     ],
   },
   {
+    name: 'High Chairs',
+    slug: 'high-chairs',
+    description:
+      'Hardwood high chairs for mealtime, with tray and cushion options sold separately.',
+    /*
+     * HCC-179: declared ahead of stock. With no product in this category the
+     * node is pruned by getTaxonomy(), so it is not in the nav, not a route
+     * and not in the sitemap until a published product declares "High Chairs".
+     */
+    sources: ['High Chairs'],
+  },
+  {
     name: 'Clothing',
     slug: 'clothing',
     description:
